@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<meta name="description" content="श्रीमद्भगवद्गीता द्वादश अध्याय — भक्तियोग। 20 संस्कृत श्लोक, सरल हिन्दी अर्थ और भावार्थ।">
+<title>द्वादश अध्याय — भक्तियोग | Bhaktirangam</title>
+<style>
+:root{--bg:#101b2d;--panel:#192941;--gold:#e7bd69;--text:#f5f0e5;--muted:#c5cbd5;--line:#35445a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Noto Serif Devanagari",serif;line-height:1.8}
+header{text-align:center;padding:30px 16px 22px;background:linear-gradient(135deg,#101b2d,#263b56);border-bottom:1px solid var(--gold)}
+h1{color:var(--gold);font-size:27px;margin:8px 0}
+.subtitle{color:#e8d7b2}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:15px}
+nav a,.btn{color:var(--gold);border:1px solid #8e7547;border-radius:8px;padding:8px 13px;text-decoration:none;background:#192941;font-size:14px}
+main{max-width:900px;margin:auto;padding:12px}
+.intro,.verse{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:15px 0}
+.intro h2,.verse h2{color:var(--gold);margin-top:0}
+.verse h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sanskrit{font-size:21px;line-height:2.1;color:#fff4dc;text-align:center;white-space:pre-line}
+.meaning{color:#e8e4da;font-size:16px}
+.bhav{color:#d6c49c;font-size:15px;border-left:3px solid var(--gold);padding-left:12px;margin-top:12px}
+.label{color:var(--gold);font-weight:bold}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+input{flex:1;min-width:180px;background:#192941;color:white;border:1px solid #68778c;border-radius:8px;padding:12px;font-size:16px}
+button{cursor:pointer}
+.copy-btn{color:var(--gold);border:1px solid #8e7547;border-radius:6px;padding:4px 10px;background:#101b2d;font-size:13px;font-family:inherit}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.hidden{display:none}
+#toast{visibility:hidden;min-width:190px;background:#0b1320;color:var(--gold);border:1px solid var(--gold);text-align:center;border-radius:8px;padding:9px 14px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;z-index:99}
+#toast.show{visibility:visible}
+@media(max-width:600px){h1{font-size:23px}.sanskrit{font-size:19px}.intro,.verse{padding:13px}}
+@media print{body{background:white;color:black}.verse,.intro{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.sanskrit,.meaning,.bhav{color:black}nav,.controls,.copy-btn,#toast,footer{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div style="color:#e7bd69">॥ श्रीमद्भगवद्गीतायै नमः ॥</div>
+<h1>द्वादशोऽध्यायः — भक्तियोगः</h1>
+<div class="subtitle">भक्ति योग • 20 श्लोक</div>
+<div>श्रीमद्भगवानुवाच</div>
+</header>
+
+<nav>
+<a href="index.html">मुख्य पृष्ठ</a>
+<a href="geeta.html">गीता अध्याय सूची</a>
+<a href="adhyay11.html">← अध्याय 11</a>
+<a href="adhyay13.html">अध्याय 13 →</a>
+</nav>
+
+<main>
+<section class="intro">
+<h2>अध्याय का सार</h2>
+<p>इस अध्याय में भगवान श्रीकृष्ण सगुण साकार उपासना और निर्गुण निराकार साधना की तुलना करते हुए स्पष्ट करते हैं कि अनन्य भक्ति से युक्त साधक अत्यंत श्रेष्ठ और सहजता से परम पद को प्राप्त करते हैं।</p>
+<p>भगवान भक्ति के सोपान—मन-बुद्धि का समर्पण, अभ्यास, कर्म-अर्पण और फल-त्याग—बताते हुए उन भक्तों के लक्षणों का वर्णन करते हैं जो द्वेषरहित, करुणामय, समदर्शी, संतुष्ट और स्थिर-चित्त हैं।</p>
+<p><b style="color:#e7bd69">मुख्य शिक्षा:</b> निर्मल प्रेम, समता, करुणा और सर्व-समर्पण ही सच्ची भक्ति की पहचान है।</p>
+</section>
+
+<div class="controls">
+<input id="search" type="search" placeholder="श्लोक संख्या या शब्द खोजें..." oninput="filterVerses()">
+<button class="btn" onclick="toggleMeanings()">अर्थ दिखाएँ / छिपाएँ</button>
+<button class="btn" onclick="window.print()">प्रिंट / PDF</button>
+</div>
+
+<div id="verses"></div>
+
+<nav>
+<a href="geeta.html">अध्याय सूची</a>
+<a href="adhyay11.html">← पूर्व अध्याय</a>
+<a href="adhyay13.html">अगला अध्याय →</a>
+</nav>
+</main>
+
+<footer>
+॥ हरिः ॐ तत्सत् ॥
+<br>Bhaktirangam Global Sanatan Digital Library
+</footer>
+
+<div id="toast">श्लोक कॉपी हो गया</div>
+
+<script>
+const data = [
+["अर्जुन उवाच । एवं सततयुक्ता ये भक्तास्त्वां पर्युपासते ।\nये चाप्यक्षरमव्यक्तं तेषां के योगवित्तमाः ॥ १ ॥","अर्जुन बोले—इस प्रकार निरन्तर युक्त होकर जो भक्त आपका भजन करते हैं, और जो अक्षर अव्यक्त ब्रह्म की उपासना करते हैं—उनमें से योग को सबसे अच्छा जानने वाले कौन हैं?","सगुण भक्ति और निर्गुण उपासना की तुलना का प्रश्न।"],
+["श्रीभगवानुवाच । मय्यावेश्य मनो ये मां नित्ययुक्ता उपासते ।\nश्रद्धया परयोपेतास्ते मे युक्ततमा मताः ॥ २ ॥","श्रीभगवान बोले—मुझमें मन को लगाकर जो निरन्तर युक्त हुए भक्त परम श्रद्धा से युक्त होकर मेरी उपासना करते हैं, वे मेरे मत में सबसे अधिक योगयुक्त हैं।","श्रद्धा और अनन्य चित्त से की गई सगुण भक्ति सर्वश्रेष्ठ है।"],
+["ये त्वक्षरमनिर्देश्यमव्यक्तं पर्युपासते ।\nसर्वत्रगमचिन्त्यं च कूटस्थमचलं ध्रुवम् ॥ ३ ॥","परन्तु जो पुरुष इंद्रियों से परे, अवर्णनीय, अव्यक्त, सर्वव्यापी, अचिन्त्य, कूटस्थ, अचल और ध्रुव अक्षर ब्रह्म की उपासना करते हैं।","निराकार साधना का स्वरूप।"],
+["सन्नियम्येन्द्रियग्रामं सर्वत्र समबुद्धयः ।\nते प्राप्नुवन्ति मामेव सर्वभूतहिते रताः ॥ ४ ॥","वे संपूर्ण इंद्रिय-समूह को वश में करके, सब में समबुद्धि वाले और सब प्राणियों के हित में रत रहकर मुझको ही प्राप्त होते हैं।","मार्ग भिन्न हो सकता है, पर लक्ष्य एक ही है।"],
+["क्लेशोऽधिकतरस्तेषामव्यक्तासक्तचेतसाम् ।\nअव्यक्ता हि गतिर्दुःखं देहवद्भििरवाप्यते ॥ ५ ॥","अव्यक्त में आसक्त चित्त वाले उन साधकों का क्लेश अधिक है; क्योंकि देहधारियों के द्वारा अव्यक्त की गति दुःख से प्राप्त की जाती है।","निराकार मार्ग की व्यावहारिक कठिनाई।"],
+["ये तु सर्वाणि कर्माणि मयि संन्यस्य मत्पराः ।\nअनन्येनैव योगेन मां ध्यायन्त उपासते ॥ ६ ॥","परन्तु जो मेरे परायण होकर सब कर्मों को मुझमें अर्पण करके, अनन्य योग से मेरा ध्यान करते हुए मेरी उपासना करते हैं।","पूर्ण समर्पण और ध्यान का मार्ग।"],
+["तेषामहं समुद्धर्ता मृत्युसंसारसागरात् ।\nभवामि नचिरात्पार्थ मय्यावेशितचेतसाम् ॥ ७ ॥","हे पार्थ! मुझमें चित्त लगाने वाले उन भक्तों का मैं शीघ्र ही मृत्यु-संसार-सागर से उद्धार करने वाला होता हूँ।","भक्त के उद्धार का सीधा आश्वासन।"],
+["मय्येव मन आधत्स्व मयि बुद्धिं निवेशय ।\nनिवसिष्यसि मय्येव अत ऊर्ध्वं न संशयः ॥ ८ ॥","मुझमें ही मन को लगा और मुझमें ही बुद्धि को स्थिर कर; इसके बाद तू मुझमें ही निवास करेगा, इसमें कोई संदेह नहीं है।","मन और बुद्धि का भगवान में विलय।"],
+["अथ चित्तं समाधातुं न शक्नोषि मयि स्थिरम् ।\nअभ्यासयोगेन ततो मामिच्छाप्तुं धनञ्जय ॥ ९ ॥","यदि तू मुझमें चित्त को स्थिर करने में समर्थ नहीं है, तो हे धनंजय! अभ्यासयोग के द्वारा मुझे प्राप्त करने की इच्छा कर।","अभ्यास-योग पहला सोपान।"],
+["अभ्यासेऽप्यसमर्थोऽसि मत्कर्मपरमो भव ।\nमदर्थमपि कर्माणि कुर्वन्सत्त्वमवाप्स्यसि ॥ १० ॥","यदि तू अभ्यास में भी असमर्थ है, तो मेरे लिए कर्म करने वाला बन; मेरे लिए कर्म करता हुआ भी तू सिद्धि को प्राप्त कर लेगा।","सेवा और समर्पित कर्म का मार्ग।"],
+["अथैतदप्यशक्तोऽसि कर्तुं मद्योगमाश्रितः ।\nसर्वकर्मफलत्यागं ततः कुरु यतात्मवान् ॥ ११ ॥","यदि तू मेरे योग का आश्रय लेकर यह भी करने में असमर्थ है, तो संयमी होकर सब कर्मों के फलों का त्याग कर।","फल-त्याग द्वारा चित्त की शुद्धि।"],
+["श्रेयो हि ज्ञानमभ्यासाज्ज्ञानाद्ध्यानं विशिष्यते ।\nध्यानात्कर्मफलत्यागस्त्यागाच्छान्तिरनन्तरम् ॥ १२ ॥","अभ्यास से ज्ञान श्रेष्ठ है, ज्ञान से ध्यान बढ़कर है, ध्यान से कर्मफल का त्याग श्रेष्ठ है और त्याग से तुरंत शांति मिलती है।","साधना के सोपानों का क्रम।"],
+["अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च ।\nनिर्ममो निरहङ्कारः समदुःखसुखः क्षमी ॥ १३ ॥","जो सब प्राणियों में द्वेषभाव से रहित, मित्र और करुणावान है, ममता और अहंकार से रहित, सुख-दुःख में समान और क्षमाशील है।","भक्त के आंतरिक गुण।"],
+["सन्तुष्टः सततं योगी यतात्मा दृढनिश्चयः ।\nमय्यर्पितमनोबुद्धिर्यो मद्भक्तः स मे प्रियः ॥ १४ ॥","जो योगी सदा संतुष्ट, संयमी, दृढ़ निश्चयी है और मुझमें मन-बुद्धि अर्पण किए हुए है—ऐसा मेरा भक्त मुझे प्रिय है।","संतोष और समर्पण की महिमा।"],
+["यस्मान्नोद्विजते लोको लोकान्नोद्विजते च यः ।\nहर्षामर्षभयोद्वेगैर्मुक्तो यः स च मे प्रियः ॥ १५ ॥","जिससे संसार उद्विग्न नहीं होता और जो संसार से उद्विग्न नहीं होता, तथा हर्ष, क्रोध, भय और उद्वेग से मुक्त है, वह मुझे प्रिय है।","सामाजिक और मानसिक समता।"],
+["अनपेक्षः शुचिर्दक्ष उदासीनो गतव्यथः ।\nसर्वारम्भपरित्यागी यो मद्भक्तः स मे प्रियः ॥ १६ ॥","जो अपेक्षा रहित, शुद्ध, दक्ष, उदासीन (पक्षपातरहित), व्यथा से रहित और सब आरंभों का त्यागी है, वह भक्त मुझे प्रिय है।","निष्काम और निर्मल साधक।"],
+["यो न हृष्यति न द्वेष्टि न शोचति न काङ्क्षति ।\nशुभाशुभपरित्यागी भक्तिमान्यः स मे प्रियः ॥ १७ ॥","जो न हर्षित होता है, न द्वेष करता है, न शोक करता है और न कामना करता है, तथा शुभ-अशुभ का त्यागी और भक्तिमान है, वह मुझे प्रिय है।","द्वंद्वों से परे भक्ति।"],
+["समः शत्रौ च मित्रे च तथा मानापमानयोः ।\nशीतोष्णसुखदुःखेषु समः सङ्गविवर्जितः ॥ १८ ॥","जो शत्रु और मित्र में तथा मान-अपमान में समान है, सर्दी-गर्मी और सुख-दुःख में सम है और आसक्ति से रहित है।","अडिग समदर्शिता।"],
+["तुल्यनिन्दास्तुतिर्मौनी सन्तुष्टो येन केनचित् ।\nअनिकेतः स्थिरमतिर्भक्तिमान्मे प्रियो नरः ॥ १९ ॥","जो निंदा और स्तुति को समान मानने वाला, मननशील, किसी भी प्रकार से संतुष्ट, घर-बार के प्रति अनासक्त और स्थिर बुद्धि वाला भक्तिमान पुरुष मुझे प्रिय है।","मौन, संतोष और अकिंचनता।"],
+["ये तु धर्म्यामृतमिदं यथोक्तं पर्युपासते ।\nश्रद्दधाना मत्परमा भक्तास्तेऽतीव मे प्रियाः ॥ २० ॥","परन्तु जो श्रद्धायुक्त और मेरे परायण होकर इस धर्ममय अमृत को—जैसा कहा गया है—सेवन करते हैं, वे भक्त मुझे अत्यंत प्रिय हैं।","अध्याय का सार: श्रद्धा और शरणागति से युक्त भक्त भगवान के अतिप्रिय हैं।"]
+];
+
+const container=document.getElementById("verses");
+data.forEach((v,i)=>{
+ const card=document.createElement("section");
+ card.className="verse";
+ card.dataset.search=(i+1)+" "+v.join(" ");
+ card.innerHTML=`
+ <h2><span>॥ श्लोक 12.${i+1} ॥</span><button class="copy-btn" onclick="copyVerse(${i})">कॉपी</button></h2>
+ <div class="sanskrit">${v[0]}</div>
+ <div class="meaning">
+ <p><span class="label">सरल हिन्दी अर्थ:</span><br>${v[1]}</p>
+ <p class="bhav"><span class="label">भावार्थ:</span> ${v[2]}</p>
+ </div>`;
+ container.appendChild(card);
+});
+
+function filterVerses(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ document.querySelectorAll(".verse").forEach(card=>{
+ card.style.display=card.dataset.search.toLowerCase().includes(q)?"block":"none";
+ });
+}
+let meaningsVisible=true;
+function toggleMeanings(){
+ meaningsVisible=!meaningsVisible;
+ document.querySelectorAll(".meaning").forEach(el=>{
+ el.classList.toggle("hidden",!meaningsVisible);
+ });
+}
+function copyVerse(i){
+ const v=data[i];
+ const txt=`श्रीमद्भगवद्गीता 12.${i+1}\n${v[0]}\nअर्थ: ${v[1]}\nभावार्थ: ${v[2]}`;
+ navigator.clipboard?.writeText(txt).catch(()=>{});
+ const toast=document.getElementById("toast");
+ toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),1800);
+}
+</script>
+</body>
+</html>
