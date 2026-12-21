@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<meta name="description" content="श्रीमद्भगवद्गीता — Bhaktirangam Global Sanatan Digital Library">
+<title>अध्याय — Bhaktirangam</title>
+<style>
+:root{--bg:#101b2d;--panel:#192941;--gold:#e7bd69;--text:#f5f0e5;--muted:#c5cbd5;--line:#35445a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Noto Serif Devanagari",serif;line-height:1.8}
+header{text-align:center;padding:30px 16px 22px;background:linear-gradient(135deg,#101b2d,#263b56);border-bottom:1px solid var(--gold)}
+h1{color:var(--gold);font-size:27px;margin:8px 0}
+.subtitle{color:#e8d7b2}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:15px}
+nav a,.btn{color:var(--gold);border:1px solid #8e7547;border-radius:8px;padding:8px 13px;text-decoration:none;background:#192941;font-size:14px}
+main{max-width:900px;margin:auto;padding:12px}
+.intro,.verse{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:15px 0}
+.intro h2,.verse h2{color:var(--gold);margin-top:0}
+.verse h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sanskrit{font-size:20px;line-height:2;color:#fff4dc;text-align:center;white-space:pre-line}
+.meaning{color:#e8e4da;font-size:16px}
+.bhav{color:#d6c49c;font-size:15px;border-left:3px solid var(--gold);padding-left:12px;margin-top:12px}
+.label{color:var(--gold);font-weight:bold}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+input{flex:1;min-width:180px;background:#192941;color:white;border:1px solid #68778c;border-radius:8px;padding:12px;font-size:16px}
+button{cursor:pointer}
+.copy-btn{color:var(--gold);border:1px solid #8e7547;border-radius:6px;padding:4px 10px;background:#101b2d;font-size:13px;font-family:inherit}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.hidden{display:none}
+#toast{visibility:hidden;min-width:190px;background:#0b1320;color:var(--gold);border:1px solid var(--gold);text-align:center;border-radius:8px;padding:9px 14px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;z-index:99}
+#toast.show{visibility:visible}
+@media print{body{background:white;color:black}.verse,.intro{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.sanskrit,.meaning,.bhav{color:black}nav,.controls,.copy-btn,#toast,footer{display:none}}
+</style>
+</head>
+<body data-chapter="8">
+<header>
+  <div style="color:#e7bd69">॥ श्रीमद्भगवद्गीतायै नमः ॥</div>
+  <h1 id="ch-title">अष्टमोऽध्यायः — अक्षरब्रह्मयोगः</h1>
+  <div class="subtitle" id="ch-sub">श्लोक संख्या: 28</div>
+</header>
+
+<nav id="top-nav"></nav>
+
+<main>
+  <section class="intro">
+    <h2>अध्याय का परिचय और मुख्य सार</h2>
+    <p id="ch-summary">यहाँ अध्याय का संक्षिप्त परिचय और मुख्य दार्शनिक संदेश रखें।</p>
+  </section>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="श्लोक संख्या या विषय खोजें..." oninput="filterVerses()">
+    <button class="btn" type="button" onclick="toggleMeanings()">अर्थ दिखाएँ / छिपाएँ</button>
+    <button class="btn" type="button" onclick="window.print()">प्रिंट / PDF</button>
+  </div>
+
+  <div id="verses"></div>
+  <nav id="bottom-nav"></nav>
+</main>
+
+<footer>
+  ॥ हरिः ॐ तत्सत् ॥<br>Bhaktirangam Global Sanatan Digital Library
+</footer>
+<div id="toast">कॉपी हो गया</div>
+
+<script>
+const CHAPTER_META = {
+  8:  { title: "अष्टमोऽध्यायः — अक्षरब्रह्मयोगः", count: 28, summary: "ब्रह्म, अध्यात्म, कर्म, अधिभूत, अधिदैव, अधियज्ञ तथा अंतकाल के स्मरण का महत्त्व।" },
+  9:  { title: "नवमोऽध्यायः — राजविद्याराजगुह्ययोगः", count: 34, summary: "राजविद्या और राजगुह्य ज्ञान, अनन्य भक्ति, शरणागति तथा सर्वव्यापी ईश्वर का स्वरूप।" },
+  10: { title: "दशमोऽध्यायः — विभूतियोगः", count: 42, summary: "सृष्टि के मूल कारण भगवान की विभूतियाँ और योगऐश्वर्य का वर्णन।" },
+  11: { title: "एकादशोऽध्यायः — विश्वरूपदर्शनयोगः", count: 55, summary: "अर्जुन को दिव्य दृष्टि देकर भगवान के विश्वरूप का दर्शन और स्तुति।" },
+  12: { title: "द्वादशोऽध्यायः — भक्तियोगः", count: 20, summary: "सगुण-साकार और निर्गुण-निराकार उपासना की तुलना तथा भक्त के लक्षण।" },
+  13: { title: "त्रयोदशोऽध्यायः — क्षेत्रक्षेत्रज्ञविभागयोगः", count: 35, summary: "शरीर (क्षेत्र), आत्मा/परमात्मा (क्षेत्रज्ञ), ज्ञान के साधन और प्रकृति-पुरुष विवेक।" },
+  14: { title: "चतुर्दशोऽध्यायः — गुणत्रयविभागयोगः", count: 27, summary: "सत्त्व, रज और तम गुणों के प्रभाव, लक्षण तथा गुणातीत होने की साधना।" },
+  15: { title: "पञ्चदशोऽध्यायः — पुरुषोत्तमयोगः", count: 20, summary: "संसार-वृक्ष का रूपक, वैराग्य का शस्त्र तथा क्षर-अक्षर से परे पुरुषोत्तम तत्त्व।" },
+  16: { title: "षोडशोऽध्यायः — दैवासुरसम्पद्विभागयोगः", count: 24, summary: "दैवी और आसुरी संपदा के लक्षण तथा शास्त्रविधि के अनुसार आचरण का निर्देश।" },
+  17: { title: "सप्तदशोऽध्यायः — श्रद्धात्रयविभागयोगः", count: 28, summary: "सात्त्विक, राजस और तामस श्रद्धा, आहार, यज्ञ, तप, दान तथा ॐ तत् सत् का अर्थ।" },
+  18: { title: "अष्टदशोऽध्यायः — मोक्षसंन्यासयोगः", count: 78, summary: "त्याग और संन्यास का भेद, कर्म-स्वभाव विश्लेषण, शरणागति और गीता का उपसंहार।" }
+};
+
+// हर फ़ाइल में इस ऐरे को उस अध्याय के [श्लोक_क्रमांक, संस्कृत_पाठ, सरल_अर्थ, भावार्थ] से भरें
+const VERSES = [];
+
+const ch = Number(document.body.dataset.chapter) || 8;
+const meta = CHAPTER_META[ch] || CHAPTER_META[8];
+document.title = `${meta.title} | Bhaktirangam`;
+document.getElementById("ch-title").textContent = meta.title;
+document.getElementById("ch-sub").textContent = `श्लोक संख्या: ${meta.count}`;
+document.getElementById("ch-summary").textContent = meta.summary;
+
+const navHtml = `
+  <a href="index.html">मुख्य पृष्ठ</a>
+  <a href="geeta.html">गीता अध्याय सूची</a>
+  ${ch > 1 ? `<a href="adhyay${ch - 1}.html">← अध्याय ${ch - 1}</a>` : ""}
+  ${ch < 18 ? `<a href="adhyay${ch + 1}.html">अध्याय ${ch + 1} →</a>` : ""}
+`;
+document.getElementById("top-nav").innerHTML = navHtml;
+document.getElementById("bottom-nav").innerHTML = navHtml;
+
+const container = document.getElementById("verses");
+VERSES.forEach((v, i) => {
+  const sec = document.createElement("section");
+  sec.className = "verse";
+  sec.dataset.search = `${v[0]} ${v[1]} ${v[2]} ${v[3]}`.toLowerCase();
+  sec.innerHTML = `
+    <h2><span>॥ श्लोक ${v[0]} ॥</span><button class="copy-btn" type="button" onclick="copyVerse(${i})">कॉपी</button></h2>
+    <div class="sanskrit">${v[1]}</div>
+    <div class="meaning">
+      <p><span class="label">सरल हिन्दी अर्थ:</span><br>${v[2]}</p>
+      <p class="bhav"><span class="label">भावार्थ:</span> ${v[3]}</p>
+    </div>`;
+  container.appendChild(sec);
+});
+
+function filterVerses() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  document.querySelectorAll(".verse").forEach(el => {
+    el.style.display = el.dataset.search.includes(q) ? "block" : "none";
+  });
+}
+let showMeaning = true;
+function toggleMeanings() {
+  showMeaning = !showMeaning;
+  document.querySelectorAll(".meaning").forEach(el => el.classList.toggle("hidden", !showMeaning));
+}
+function copyVerse(i) {
+  const v = VERSES[i];
+  const txt = `गीता ${v[0]}\n${v[1]}\nअर्थ: ${v[2]}\nभावार्थ: ${v[3]}`;
+  navigator.clipboard?.writeText(txt).catch(() => {});
+  const t = document.getElementById("toast");
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1700);
+}
+</script>
+</body>
+</html>
