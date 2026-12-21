@@ -494,4 +494,98 @@
         <div class="om-badge">ॐ</div>
         <div>
           <div class="brand-title">Bhaktirangam Digital Library</div>
-          <div class="brand-sub">श्रीमद्भगवद्
+          <div class="brand-sub">श्रीमद्भगवद्गीता • अध्याय 13 (क्षेत्र-क्षेत्रज्ञ विभाग योग)</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="searchInput" class="search-box" type="search" placeholder="श्लोक, विषय या अर्थ खोजें..." aria-label="खोजें" />
+        <button id="btnSanskrit" class="chip-btn active" type="button">संस्कृत</button>
+        <button id="btnTranslit" class="chip-btn" type="button">लिप्यंतरण</button>
+        <button id="btnMeaning" class="chip-btn active" type="button">भावार्थ</button>
+        <button id="btnSavedFilter" class="chip-btn" type="button">सहेजे (0)</button>
+        <button id="btnPrint" class="chip-btn" type="button">PDF / Print</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="chapter-strip" aria-label="अध्याय सूची">
+      <a class="ch-pill" href="index.html">मुखपृष्ठ</a>
+      <a class="ch-pill" href="geeta.html">गीता सार</a>
+      <a class="ch-pill" href="adhyay8.html">अध्याय 8</a>
+      <a class="ch-pill" href="adhyay9.html">अध्याय 9</a>
+      <a class="ch-pill" href="adhyay10.html">अध्याय 10</a>
+      <a class="ch-pill" href="adhyay11.html">अध्याय 11</a>
+      <a class="ch-pill" href="adhyay12.html">अध्याय 12</a>
+      <a class="ch-pill active" href="adhyay13.html">अध्याय 13</a>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">✦ प्रकृति व आत्मा का विवेक • 35 श्लोक • ज्ञान व साक्षी भाव</div>
+      <h1>अध्याय 13: क्षेत्र-क्षेत्रज्ञ विभाग योग</h1>
+      <p class="hero-lead">
+        इस अध्याय में शरीर और प्रकृति को 'क्षेत्र' तथा उसके जानने वाले चेतन तत्व को 'क्षेत्रज्ञ' कहा गया है।
+        विनम्रता, अहिंसा और समत्व जैसे ज्ञान के साधनों से साधक प्रकृति और पुरुष के भेद को जानकर परमात्मा को पाता है।
+      </p>
+      <div class="hero-grid">
+        <div class="stat-card">
+          <div class="stat-k">प्रमुख संदेश</div>
+          <div class="stat-v">शरीर (क्षेत्र) व आत्मा (क्षेत्रज्ञ) का भेद</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">अमृत श्लोक</div>
+          <div class="stat-v">13.2, 13.7–13.11, 13.22, 13.27–13.29</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">संपूर्ण पाठ</div>
+          <div class="stat-v">सभी 35 श्लोक + त्वरित संदर्भ</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-title">
+        <span>अध्याय के प्रमुख सूत्र (क्लिक करके श्लोक पर जाएं)</span>
+        <span class="result-meta">त्वरित संदर्भ</span>
+      </div>
+      <div class="highlight-grid" id="highlightGrid"></div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-pills" id="categoryPills"></div>
+      <div class="result-meta" id="resultCount">35 श्लोक प्रदर्शित</div>
+    </div>
+
+    <section class="verses-grid" id="versesGrid"></section>
+
+    <footer class="footer">
+      Bhaktirangam Global Sanatan Digital Library • श्रीमद्भगवद्गीता — अध्याय 13 (क्षेत्र-क्षेत्रज्ञ विभाग योग)
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const HIGHLIGHTS = [
+      { cat: "क्षेत्रज्ञ", val: "सर्वक्षेत्रेषु भारत", ref: "श्लोक 2", jump: 2 },
+      { cat: "ज्ञान साधन", val: "अमानित्वम् व अहिंसा", ref: "श्लोक 7–9", jump: 7 },
+      { cat: "ज्ञेय तत्व", val: "परब्रह्म का स्वरूप", ref: "श्लोक 12–17", jump: 12 },
+      { cat: "साक्षी पुरुष", val: "उपद्रष्टा व अनुमन्ता", ref: "श्लोक 22", jump: 22 },
+      { cat: "समदर्शन", val: "संपूर्ण भूतों में ईश्वर", ref: "श्लोक 27", jump: 27 },
+      { cat: "कर्म-अकर्म", val: "प्रकृति ही कर्ता है", ref: "श्लोक 29", jump: 29 }
+    ];
+
+    const VERSES = [
+      { num: 1, cat: "परिचय", topic: "क्षेत्र व क्षेत्रज्ञ", translit: "prakṛtiṁ puruṣaṁ caiva kṣetraṁ kṣetrajñam eva ca", sanskrit: "अर्जुन उवाच।\nप्रकृतिं पुरुषं चैव क्षेत्रं क्षेत्रज्ञमेव च।\nएतद्वेदितुमिच्छामि ज्ञानं ज्ञेयं च केशव।।13.1।।", meaning: "अर्जुन कहते हैं—हे केशव! मैं प्रकृति, पुरुष, क्षेत्र, क्षेत्रज्ञ, ज्ञान और ज्ञेय—इन सबको जानना चाहता हूँ।" },
+      { num: 2, cat: "परिचय", topic: "सर्वक्षेत्रज्ञ", translit: "idaṁ śarīraṁ kaunteya kṣetram ity abhidhīyate", sanskrit: "श्रीभगवानुवाच।\nइदं शरीरं कौन्तेय क्षेत्रमित्यभिधीयते।\nएतद्यो वेत्ति तं प्राहुः क्षेत्रज्ञ इति तद्विदः।।13.2।।", meaning: "श्रीकृष्ण कहते हैं—हे कौन्तेय! यह शरीर 'क्षेत्र' कहलाता है, और जो इसे जानता है उसे तत्त्वज्ञ 'क्षेत्रज्ञ' कहते हैं।" },
+      { num: 3, cat: "परिचय", topic: "क्षेत्रज्ञ का ज्ञान", translit: "kṣetrajñaṁ cāpi māṁ viddhi sarvakṣetreṣu bhārata", sanskrit: "क्षेत्रज्ञं चापि मां विद्धि सर्वक्षेत्रेषु भारत।\nक्षेत्रक्षेत्रज्ञयोर्ज्ञानं यत्तज्ज्ञानं मतं मम।।13.3।।", meaning: "हे भारत! सब क्षेत्रों में क्षेत्रज्ञ मुझे ही जानो; क्षेत्र और क्षेत्रज्ञ का जो ज्ञान है, वही मेरा मत है।" },
+      { num: 4, cat: "परिचय", topic: "शास्त्र प्रमाण", translit: "tat kṣetraṁ yac ca yādṛk ca yadvikāri yataś ca yat", sanskrit: "तत्क्षेत्रं यच्च यादृक्च यद्विकारि यतश्च यत्।\nस च यो यत्प्रभावश्च तत्समासेन मे शृणु।।13.4।।", meaning: "वह क्षेत्र क्या है, कैसा है, किस विकार वाला है, कहाँ से उत्पन्न हुआ है तथा क्षेत्रज्ञ कौन और किस प्रभाव वाला है—यह संक्षेप में सुनो।" },
+      { num: 5, cat: "क्षेत्र", topic: "ऋषि व सूत्र", translit: "ṛṣibhir bahudhā gītaṁ chandobhir vividhaiḥ pṛthak", sanskrit: "ऋषिभिर्बहुधा गीतं छन्दोभिर्विविधैः पृथक्।\nब्रह्मसूत्रपदैश्चैव हेतुमद्भिर्विनिश्चितैः।।13.5।।", meaning: "यह ऋषियों द्वारा अनेक प्रकार से, विविध छंदों में तथा युक्तियुक्त ब्रह्मसूत्र के पदों द्वारा निश्चित रूप से कहा गया है।" },
+      { num: 6, cat: "क्षेत्र", topic: "क्षेत्र के तत्व", translit: "mahābhūtāny ahaṅkāro buddhir avyaktam eva ca", sanskrit: "महाभूतान्यहङ्कारो बुद्धिरव्यक्तमेव च।\nइन्द्रियाणि दशैकं च पञ्च चेन्द्रियगोचराः।।13.6।।", meaning: "पाँच महाभूत, अहंकार, बुद्धि, अव्यक्त प्रकृति, दस इंद्रियाँ, एक मन और पाँच इंद्रिय-विषय—ये क्षेत्र के अंग हैं।" },
+      { num: 7, cat: "ज्ञान साधन", topic: "विनम्रता व अहिंसा", translit: "icchā dveṣaḥ sukhaṁ duḥkhaṁ saṅghātaś cetanā dhṛtiḥ", sanskrit: "इच्छा द्वेषः सुखं दुःखं सङ्घातश्चेतना धृतिः।\nएतत्क्षेत्रं समासेन सविकारमुदाहृतम्।।13.7।।", meaning: "इच्छा, द्वेष, सुख, दुःख, शरीर-संघात, चेतना और धृति—विकार सहित यह संक्षेप में क्षेत्र कहा गया है।" },
+      { num: 8, cat: "ज्ञान साधन", topic: "आत्म-संयम", translit: "amānitvam adambhitvam ahiṁsā kṣāntir ārjavam", sanskrit: "अमानित्वमदम्भित्वमहिंसा क्षान्तिरार्जवम्।\nआचार्योपासनं शौचं स्थैर्यमात्मविनिग्रहः।।13.8।।", meaning: "मान का अभाव, दंभ का अभाव, अहिंसा, क्षमा, सरलता, गुरु-सेवा, शुचिता, स्थिरता और आत्म-संयम—ये ज्ञान के लक्षण हैं।" },
+      { num: 9, cat: "ज्ञान साधन", topic: "वैराग्य व समता", translit: "indriyārtheṣu vairāgyam anahaṅkāra eva ca", sanskrit: "इन्द्रियार्थेषु वैराग्यमनहङ्कार एव च।\nजन्ममृत्युजराव्याधिदुःखदोषानुदर्शनम्।।13.9।।", meaning: "विषयों में वैराग्य, अहंकार का अभाव, जन्म-मृत्यु-जरा-व्याधि के दुःखों का दर्शन और आसक्तिरहितता ज्ञान है।" },
+      { num: 10, cat: "ज्ञान साधन", topic: "अद्वैत निष्ठा", translit: "asaktir anabhiṣvaṅgaḥ putradāragṛhādiṣu", sanskrit: "असक्तिरनभिष्वङ्गः पुत्रदारगृहादिषु।\nनित्यं च समचित्तत्वमिष्टानिष्टोपपत्तिषु।।13.10।।", meaning: "पुत्र, स्त्री व घर आदि में आसक्ति का अभाव, प्रिय-अप्रिय की प्राप्ति में सदा समभाव और मुझमें अनन्य भक्ति ज्ञान है।" },
+      { num: 11, cat: "ज्ञान साधन", topic: "ज्ञान व अज्ञान", translit: "mayi cānanyayogena bhaktir avyabhicāriṇī", sanskrit: "मयि चानन्ययोगेन भक्तिरव्यभिचारिणी।\nविविक्तदेशसेवित्वमरतिर्जनसंसदि।।13.11।।", meaning: "मुझमें अनन्य भक्ति, एकांत स्थान का सेवन, जनसंसद में अरति, अध्यात्म-ज्ञान में स्थिरता और तत्त्वदर्शन—यह ज्ञान है; इससे विपरीत अज्ञान है।" },
+      { num: 12, cat: "ज्ञेय तत्व", topic: "परब्रह्म", translit: "jñeyaṁ yat tat pravakṣyāmi yaj jñātvāmṛtam aśnute", sanskrit: "ज्ञेयं यत्तत्प्रवक्ष्यामि यज्ज्ञात्वामृतमश्नुते।\nअनादिमत्परं ब्रह्म न सत्तन्नासदुच्यते।।13.12।।", meaning: "अब मैं ज्ञेय तत्व का वर्णन करता हूँ, जिसे जानकर अमृतत्व प्राप्त होता है—वह अनादि परब्रह्म न सत कहा जाता है और न असत।" },
+      { num: 13, cat: "ज्ञेय तत्व", topic: "सर्वव्यापी स्वरूप", translit: "sarvataḥ pāṇipādaṁ tat sarvato 'kṣiśiromukham", sanskrit: "सर्वतः पाणिपादं तत्सर्वतोऽक्षिशीरोमुखम्।\nसर्वतः श्रुतिमल्लोके सर्वमावृत्य तिष्ठति।।1
