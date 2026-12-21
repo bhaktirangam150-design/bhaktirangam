@@ -1,207 +1,138 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>श्रीमद्भगवद्गीता - अध्याय 18 (मोक्षसंन्यासयोगः)</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>श्रीमद्भगवद्गीता — अध्याय 18</title>
+  <style>
+    :root {
+      --bg: #170d08;
+      --card: #24140c;
+      --gold: #e0b84c;
+      --text: #f8ebd2;
+      --muted: #d6be96;
+    }
 
-        body {
-            font-family: 'Noto Serif Devanagari', serif;
-            background: radial-gradient(circle at top, #3e2723, #1a0f0a 80%);
-            color: #fce8c5;
-            min-height: 100vh;
-            padding: 30px 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .container {
-            max-width: 850px;
-            width: 100%;
-            background: rgba(35, 20, 12, 0.92);
-            border: 3px solid #d4af37;
-            border-radius: 18px;
-            padding: 40px 30px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.25);
-            text-align: center;
-        }
+    body {
+      font-family: "Noto Serif Devanagari", Georgia, serif;
+      background: radial-gradient(circle at top, #361d11, var(--bg) 70%);
+      color: var(--text);
+      padding: 28px 16px;
+      line-height: 1.7;
+    }
 
-        .header-decor {
-            color: #ffd700;
-            font-size: 1.5rem;
-            letter-spacing: 8px;
-            margin-bottom: 10px;
-        }
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 32px 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
 
-        h1 {
-            font-size: 2.8rem;
-            color: #ffd700;
-            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
-            margin-bottom: 8px;
-        }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(224, 184, 76, 0.45);
+      padding-bottom: 16px;
+    }
 
-        h2 {
-            font-size: 1.6rem;
-            color: #f3c669;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #d4af37;
-            padding-bottom: 12px;
-            display: inline-block;
-        }
+    header h1 {
+      font-size: 2rem;
+      color: var(--gold);
+    }
 
-        .image-section {
-            margin: 25px 0;
-            background: #1f110a;
-            border: 2px solid #c5a059;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
-        }
+    header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
 
-        .image-section img {
-            width: 100%;
-            max-width: 500px;
-            height: auto;
-            display: block;
-            margin: 0 auto;
-            border-radius: 8px;
-            padding: 10px;
-        }
+    .frame {
+      margin: 22px 0;
+      text-align: center;
+    }
 
-        .caption {
-            background: rgba(212, 175, 55, 0.15);
-            padding: 12px;
-            font-size: 1.25rem;
-            color: #ffd700;
-            font-weight: 600;
-            border-top: 1px solid #c5a059;
-        }
+    .frame img {
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      display: block;
+      margin: 0 auto;
+    }
 
-        .shloka-box {
-            margin: 35px 0;
-            padding: 25px;
-            background: rgba(212, 175, 55, 0.08);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-left: 6px solid #ffd700;
-            border-right: 6px solid #ffd700;
-            border-radius: 10px;
-        }
+    .caption {
+      margin-top: 10px;
+      color: var(--gold);
+      font-weight: 600;
+    }
 
-        .shloka {
-            font-size: 1.6rem;
-            color: #ffe082;
-            font-weight: 700;
-            line-height: 1.7;
-            margin-bottom: 15px;
-        }
+    .shloka {
+      margin: 26px 0;
+      padding: 20px;
+      background: rgba(224, 184, 76, 0.08);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      text-align: center;
+    }
 
-        .meaning {
-            font-size: 1.15rem;
-            color: #f5deb3;
-            line-height: 1.6;
-        }
+    .shloka p:first-child {
+      font-size: 1.25rem;
+      color: #ffe399;
+      margin-bottom: 10px;
+    }
 
-        .highlight-list {
-            text-align: left;
-            margin: 25px auto;
-            max-width: 700px;
-            background: rgba(0, 0, 0, 0.3);
-            padding: 20px 30px;
-            border-radius: 10px;
-            border: 1px solid #c5a059;
-        }
+    .shloka p:last-child {
+      color: var(--muted);
+      font-size: 1rem;
+    }
 
-        .highlight-list h3 {
-            color: #ffd700;
-            text-align: center;
-            margin-bottom: 15px;
-            font-size: 1.35rem;
-        }
-
-        .highlight-list ul {
-            list-style-type: none;
-        }
-
-        .highlight-list li {
-            margin-bottom: 12px;
-            font-size: 1.1rem;
-            padding-left: 25px;
-            position: relative;
-            line-height: 1.5;
-        }
-
-        .highlight-list li::before {
-            content: "ॐ";
-            position: absolute;
-            left: 0;
-            color: #ffd700;
-            font-weight: bold;
-        }
-
-        footer {
-            margin-top: 35px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(212, 175, 55, 0.4);
-            font-size: 1.5rem;
-            color: #ffd700;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-    </style>
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(224, 184, 76, 0.35);
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+  </style>
 </head>
 <body>
+  <main class="page">
+    <header>
+      <h1>श्रीमद्भगवद्गीता</h1>
+      <p>अध्याय 18 — मोक्षसंन्यासयोगः</p>
+    </header>
 
-    <div class="container">
-        <div class="header-decor">✦ ॐ ✦</div>
-        <h1>श्रीमद्भगवद्गीता</h1>
-        <h2>अध्याय १८: मोक्षसंन्यासयोगः</h2>
+    <section class="frame">
+      <img src="watermarked_img_2200115156386057076.png" alt="श्रीमद्भगवद्गीता अध्याय 18">
+      <div class="caption">अध्याय 18 — मोक्षसंन्यासयोगः</div>
+    </section>
 
-        <!-- अध्याय 18 का मुख्य चित्र -->
-        <div class="image-section">
-            <img src="watermarked_img_2200115156386057076.png" alt="श्रीमद्भगवद्गीता अध्याय 18">
-            <div class="caption">अर्जुन को गीता का अंतिम उपदेश देते श्रीकृष्ण</div>
-        </div>
+    <section class="shloka">
+      <p>
+        सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।<br>
+        अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥
+      </p>
+      <p>
+        अर्थ: सम्पूर्ण धर्मों को त्यागकर केवल मेरी शरण में आ जाओ; मैं तुम्हें सब पापों से मुक्त कर दूँगा, शोक मत करो।
+      </p>
+    </section>
 
-        <!-- अध्याय 18 के प्रमुख बिंदु -->
-        <div class="highlight-list">
-            <h3>अध्याय १८ का सार</h3>
-            <ul>
-                <li><strong>संन्यास और त्याग:</strong> काम्य कर्मों का त्याग संन्यास है, और सभी कर्मों के फल की इच्छा का त्याग असली 'त्याग' है।</li>
-                <li><strong>तीन गुण:</strong> ज्ञान, कर्म, कर्ता, बुद्धि, धृति और सुख—ये सभी सत्व, रज और तम गुणों के आधार पर तीन प्रकार के होते हैं।</li>
-                <li><strong>स्वधर्म पालन:</strong> अपने स्वभाव के अनुसार कर्म करना और उसे ईश्वर को अर्पित कर देना ही सिद्धि का मार्ग है।</li>
-                <li><strong>परम शरण:</strong> अंत में श्रीकृष्ण ने अर्जुन को सभी चिंताएँ छोड़कर केवल उनकी शरण में आने का सबसे गुप्त और परम उपदेश दिया।</li>
-            </ul>
-        </div>
+    <section class="frame">
+      <img src="watermarked_img_2091726107998025112.png" alt="जय श्री ठाकुर जी">
+      <div class="caption">॥ जय श्री ठाकुर जी ॥</div>
+    </section>
 
-        <!-- अंतिम और सबसे प्रमुख श्लोक -->
-        <div class="shloka-box">
-            <p class="shloka">
-                सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।<br>
-                अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥
-            </p>
-            <p class="meaning">
-                <strong>अर्थ:</strong> सम्पूर्ण धर्मों को त्यागकर तुम केवल मेरी ही शरण में आ जाओ। मैं तुम्हें समस्त पापों से मुक्त कर दूँगा, तुम शोक मत करो। (अध्याय 18, श्लोक 66)
-            </p>
-        </div>
-
-        <!-- अंत में ठाकुर जी का चित्र -->
-        <div class="image-section">
-            <img src="watermarked_img_2091726107998025112.png" alt="जय श्री ठाकुर जी">
-            <div class="caption">॥ जय श्री ठाकुर जी ॥</div>
-        </div>
-
-        <footer>
-            ॥ जय श्री कृष्ण ॥
-        </footer>
-    </div>
-
+    <footer>॥ जय श्री कृष्ण ॥</footer>
+  </main>
 </body>
 </html>
