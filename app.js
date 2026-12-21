@@ -1,22 +1,11 @@
-const groups = [
- ["scriptures","शास्त्र"],["mantras","मंत्र"],["deities","देवता"],["devotees","भक्त"],["arts","कला"]
-];
-function card(item,kind){
- const [title,tag,desc,extra,source] = item;
- const d=document.createElement("article"); d.className="card"; d.dataset.kind=kind;
- d.innerHTML=`<div class="tag">${tag}</div><h3>${title}</h3><p>${desc}</p>${extra?`<details><summary>अर्थ / विवरण देखें</summary><p>${extra}</p>${source?`<p class="muted">स्रोत / टिप्पणी: ${source}</p>`:""}</details>`:""}${source&&!extra?`<p class="muted">${source}</p>`:""}`;
- return d;
-}
-for(const [key,kind] of groups){
- const target=document.getElementById(key);
- DATA[key].forEach(x=>target.appendChild(card(x,kind)));
-}
-function filterCards(){
- const q=document.getElementById("search").value.trim().toLowerCase();
- const f=document.getElementById("filter").value;
- document.querySelectorAll(".card").forEach(c=>{
-   c.classList.toggle("hidden",!(c.innerText.toLowerCase().includes(q)&&(f==="all"||c.dataset.kind===f)));
- });
-}
-document.getElementById("search").addEventListener("input",filterCards);
-document.getElementById("filter").addEventListener("change",filterCards);
+(()=>{
+const C=BR_CATALOG,T=BR_TEXTS;let category='all',query='';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawNav(){$('nav').innerHTML=C.categories.map(x=>`<button data-id="${x.id}" class="${category===x.id?'active':''}">${esc(x.name)}</button>`).join('');$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{category=b.dataset.id;drawNav();drawCards()})}
+function drawCards(){let arr=C.items.filter(x=>(category==='all'||x.cat===category)&&(!query||Object.values(x).join(' ').toLowerCase().includes(query)));$('heading').textContent=C.categories.find(x=>x.id===category).name;$('count').textContent=arr.length+' विषय';$('cards').innerHTML=arr.length?arr.map((x,i)=>`<article class="card"><span class="pill">${esc(C.categories.find(c=>c.id===x.cat).name)}</span><h3>${esc(x.title)}</h3><div class="meta">${esc(x.subtitle)}</div><p>${esc(x.desc)}</p><div class="meta">${esc(x.scope)} • ${esc(x.status)}</div><button aria-expanded="false">विस्तार पढ़ें</button><div class="detail">${esc(x.detail)}</div></article>`).join(''):'<div class="empty">इस खोज में कोई विषय नहीं मिला।</div>';$('cards').querySelectorAll('button').forEach(b=>b.onclick=()=>{let el=b.closest('.card');el.classList.toggle('open');b.textContent=el.classList.contains('open')?'विवरण बंद करें':'विस्तार पढ़ें';b.setAttribute('aria-expanded',el.classList.contains('open'))})}
+function drawTexts(){$('texts').innerHTML=T.map(x=>`<article class="textcard"><div class="source">${esc(x.source)}</div><h3>${esc(x.title)}</h3><div class="sanskrit">${esc(x.text)}</div><p><strong>सरल अर्थ:</strong> ${esc(x.meaning)}</p><div class="meta">${esc(x.note)}</div></article>`).join('')}
+$('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();drawCards()});$('clear').onclick=()=>{$('search').value='';query='';drawCards()};
+$('stats').textContent=`${C.items.length} अध्ययन-विषय • ${T.length} चयनित मूल पाठ`;
+$('roadmap').innerHTML=[['खंड 1 — वैदिक साहित्य','चारों वेदों की चुनी हुई संहिताएँ, शाखा-संदर्भ, पदपाठ और अर्थ।'],['खंड 2 — उपनिषद् एवं दर्शन','प्रमुख उपनिषद्, षड्दर्शन, ब्रह्मसूत्र और आचार्य-भाष्य।'],['खंड 3 — गीता एवं इतिहास','गीता के 700 श्लोक, वाल्मीकि रामायण और महाभारत के संदर्भित पाठ।'],['खंड 4 — भागवत एवं पुराण','भागवत के 12 स्कंध और पुराणों के प्रमाणित पाठ/आख्यान।'],['खंड 5 — मंत्र एवं उपासना','वैदिक मंत्र, स्तोत्र, कवच, सहस्रनाम; उच्चारण और परंपरा-संदर्भ।'],['खंड 6 — भक्त एवं कला','भक्त-चरित्र, प्रमाणित पद, राग-ताल, संस्कृत और ज्योतिष पाठ्यक्रम।']].map(x=>`<article class="road"><b>${x[0]}</b><p>${x[1]}</p></article>`).join('');
+drawNav();drawCards();drawTexts();
+})();

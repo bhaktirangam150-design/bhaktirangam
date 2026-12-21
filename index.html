@@ -1,31 +1,28 @@
 <!doctype html>
-<html lang="hi">
-<head>
+<html lang="hi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
-<meta name="description" content="Bhaktirangam — सनातन शास्त्र, मंत्र, भक्ति, संगीत, संस्कृत और ज्योतिष का अध्ययन मंच">
-<title>ॐ भक्तिरंगम् | सनातन ज्ञानकोश</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+<meta name="description" content="Bhaktirangam — सनातन शास्त्रों का संदर्भयुक्त अध्ययन मंच">
+<title>Bhaktirangam | सनातन ज्ञानपीठ</title><link rel="stylesheet" href="style.css">
+</head><body>
 <header class="hero">
-  <div class="om">ॐ</div>
-  <p class="eyebrow">भक्तिरंगम्</p>
-  <h1>सनातन ज्ञान • साधना • संस्कृति</h1>
-  <p class="lead">शास्त्रों को पढ़ें, समझें और आत्मसात करें</p>
-  <p>मूल पाठ से सरल अर्थ तक — एक व्यवस्थित अध्ययन-यात्रा</p>
-  <nav><a href="#knowledge">ज्ञानकोश</a><a href="#mantra">मंत्रकोश</a><a href="#devata">देव-परंपरा</a><a href="#bhakt">भक्त चरित्र</a><a href="#arts">संगीत एवं साधना</a></nav>
+ <div class="brand">भक्तिरंगम्</div><div class="topline">सनातन शास्त्र • मूल पाठ • सरल अर्थ • भावार्थ</div>
+ <h1>सनातन ज्ञानपीठ</h1>
+ <p>वेद से वेदांत तक, पुराण से भक्तिकाव्य तक — अध्ययन, संदर्भ और साधना का सुव्यवस्थित मंच।</p>
+ <div class="searchbox"><span>⌕</span><input id="search" placeholder="श्लोक, मंत्र, ग्रंथ, भक्त या विषय खोजें…" type="search"><button id="clear">×</button></div>
+ <div class="stats"><span id="stats">सामग्री लोड हो रही है…</span><span>मोबाइल-अनुकूल • ऑफलाइन सामग्री</span></div>
 </header>
+<nav id="nav" class="nav"></nav>
 <main>
-  <div class="notice"><b>पाठ-संबंधी सूचना:</b> यह एक विस्तृत अध्ययन मंच का प्रारंभिक संयुक्त संस्करण है। जहाँ नमूना मूल पाठ दिया गया है वहाँ संदर्भ भी दिया गया है। शेष ग्रंथों के लिए विषयवार अध्ययन-सूची है; इसे सम्पूर्ण मूल ग्रंथ-संग्रह न समझें। मंत्र-जप, दीक्षा और अनुष्ठान-विधान अपनी परंपरा के योग्य आचार्य से सत्यापित करें।</div>
-  <section class="search"><input id="search" placeholder="मंत्र, ग्रंथ, देवता, भक्त या विषय खोजें…"><select id="filter"><option value="all">सभी विभाग</option><option value="शास्त्र">शास्त्र</option><option value="मंत्र">मंत्र एवं स्तोत्र</option><option value="देवता">देवी-देवता</option><option value="भक्त">भक्त चरित्र</option><option value="कला">अभ्यास एवं कला</option></select></section>
-  <section id="knowledge"><h2>शास्त्र एवं दर्शन</h2><p class="sub">वेद, वेदांग, उपनिषद, दर्शन, इतिहास, पुराण और स्मृति-ग्रंथ</p><div id="scriptures" class="grid"></div></section>
-  <section id="mantra"><h2>मंत्र एवं स्तोत्र</h2><p class="sub">मूल पाठ, शब्दार्थ, सरल अर्थ और भावार्थ सहित उपलब्ध नमूने</p><div id="mantras" class="grid"></div></section>
-  <section id="devata"><h2>देवी-देवता एवं अवतार</h2><div id="deities" class="grid"></div></section>
-  <section id="bhakt"><h2>भक्त चरित्र एवं पदावली</h2><div id="devotees" class="grid"></div></section>
-  <section id="arts"><h2>संगीत, संस्कृत और ज्योतिष</h2><div id="artslist" class="grid"></div></section>
-  <section><h2>अध्ययन की पद्धति</h2><div class="panel"><ol><li>पहले मूल पाठ और उसका प्रमाणित संस्करण देखें।</li><li>पदच्छेद, अन्वय और शब्दार्थ समझें।</li><li>सरल अर्थ के बाद भावार्थ और भाष्य पढ़ें।</li><li>पाठांतर होने पर शाखा/संस्करण का उल्लेख करें।</li><li>उच्चारण और अनुष्ठान-विधान योग्य आचार्य से जाँचें।</li></ol></div></section>
+ <aside class="notice"><b>पाठ-शुद्धता का नियम</b><p>मूल पाठ, पाठ-भेद, शाखा और संस्करण का संदर्भ जहाँ उपलब्ध है वहीं दिया जाएगा। विषय-सूची को पूर्ण ग्रंथ नहीं कहा जाएगा। किसी मंत्र के दीक्षा/अनुष्ठान-विधान के लिए अपनी परंपरा के योग्य आचार्य से पुष्टि करें।</p></aside>
+ <section class="welcome"><div><small>अध्ययन-पद्धति</small><h2>पाठ को समझने के सात चरण</h2><p>मूल पाठ → पदच्छेद → अन्वय → शब्दार्थ → सरल अर्थ → भावार्थ → स्रोत/भाष्य।</p></div><div class="welcome-mark">ॐ</div></section>
+ <section class="head"><div><small>ज्ञान-संग्रह</small><h2 id="heading">सभी विभाग</h2></div><span id="count"></span></section>
+ <section id="cards" class="cards"></section>
+ <section class="head"><div><small>पाठ-अभ्यास</small><h2>चयनित मंत्र एवं श्लोक</h2></div></section>
+ <section id="texts" class="texts"></section>
+ <section class="head"><div><small>कैसे आगे बढ़ेगा</small><h2>पूर्ण ज्ञानकोश की संरचना</h2></div></section>
+ <section class="roadmap" id="roadmap"></section>
 </main>
-<footer><div class="om small">ॐ</div><b>भक्तिरंगम्</b><p>श्रद्धा के साथ अध्ययन • प्रमाण के साथ प्रस्तुति</p><small>© Bhaktirangam — अध्ययन हेतु संयुक्त संस्करण</small></footer>
-<script src="data.js"></script><script src="app.js"></script>
+<footer><b>भक्तिरंगम्</b><p>ज्ञान, भक्ति और शास्त्र-अध्ययन — स्रोतसम्मत और क्रमबद्ध।</p><small>यह मंच सार्वजनिक-डोमेन/अनुमत पाठ और मौलिक हिंदी व्याख्या के आधार पर विस्तारित किया जाना है।</small></footer>
+<script src="data/catalog.js"></script><script src="data/texts.js"></script><script src="app.js"></script>
 </body></html>
