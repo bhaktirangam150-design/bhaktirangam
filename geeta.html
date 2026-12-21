@@ -4,62 +4,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>भगवद्गीता | भक्तिरंगम्</title>
+<title>श्रीमद्भगवद्गीता | भक्तिरंगम्</title>
 <style>
-body{margin:0;background:#fffaf2;color:#30231c;font-family:Arial,sans-serif}
-header{background:#702d1c;color:white;text-align:center;padding:25px}
-main{max-width:850px;margin:auto;padding:16px}
-.chapter{display:block;width:100%;padding:16px;margin:10px 0;background:white;border:1px solid #e4cdb2;border-radius:12px;text-align:left;color:#702d1c;font-size:17px;font-weight:bold}
-.chapter:active{background:#f7e4c8}
-#content{display:none;background:white;padding:18px;border-radius:12px;margin-top:20px;line-height:1.8}
-.back{padding:10px;background:#702d1c;color:white;border:0;border-radius:8px}
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf2;color:#30231c;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#702d1c;color:white;text-align:center;padding:25px 12px}
+header a{color:#ffe8bd}
+main{max-width:900px;margin:auto;padding:16px}
+.chapter{display:block;width:100%;text-align:left;background:white;color:#702d1c;border:1px solid #ead9c5;border-radius:12px;padding:15px;margin:10px 0;font-size:16px;font-weight:bold;cursor:pointer}
+.chapter:active{background:#f6e5ce}
+#reader{display:none;background:white;border-radius:12px;padding:18px}
+.back{background:#702d1c;color:white;border:0;border-radius:8px;padding:10px 15px}
+.verse{border-bottom:1px solid #ead9c5;padding:15px 0}
+.sanskrit{font-size:20px;color:#702d1c;font-weight:bold}
 </style>
 </head>
 <body>
 <header>
+<a href="index.html">← मुख्य पुस्तकालय</a>
 <h1>श्रीमद्भगवद्गीता</h1>
-<p>सम्पूर्ण 18 अध्याय</p>
+<p>18 अध्याय • मूल श्लोक • हिन्दी अर्थ</p>
 </header>
 <main>
-<div id="list"></div>
-<div id="content">
-<button class="back" onclick="showList()">← अध्याय सूची</button>
-<h2 id="heading"></h2>
-<div id="details"></div>
+<div id="list">
+<h2>अध्याय चुनें</h2>
+<div id="chapters"></div>
+</div>
+<div id="reader">
+<button class="back" onclick="backToList()">← वापस अध्याय सूची</button>
+<h2 id="title"></h2>
+<p id="intro"></p>
+<div id="verses"></div>
 </div>
 </main>
 <script>
 const names=[
-"अर्जुनविषादयोग","सांख्ययोग","कर्मयोग",
-"ज्ञानकर्मसंन्यासयोग","कर्मसंन्यासयोग","आत्मसंयमयोग",
-"ज्ञानविज्ञानयोग","अक्षरब्रह्मयोग","राजविद्याराजगुह्ययोग",
-"विभूतियोग","विश्वरूपदर्शनयोग","भक्तियोग",
+"अर्जुनविषादयोग","सांख्ययोग","कर्मयोग","ज्ञानकर्मसंन्यासयोग",
+"कर्मसंन्यासयोग","आत्मसंयमयोग","ज्ञानविज्ञानयोग","अक्षरब्रह्मयोग",
+"राजविद्याराजगुह्ययोग","विभूतियोग","विश्वरूपदर्शनयोग","भक्तियोग",
 "क्षेत्रक्षेत्रज्ञविभागयोग","गुणत्रयविभागयोग","पुरुषोत्तमयोग",
 "दैवासुरसम्पद्विभागयोग","श्रद्धात्रयविभागयोग","मोक्षसंन्यासयोग"
 ];
 
-function showList(){
-document.getElementById("list").style.display="block";
-document.getElementById("content").style.display="none";
-}
+document.getElementById("chapters").innerHTML=names.map((name,i)=>
+`<button class="chapter" onclick="openChapter(${i})">
+अध्याय ${i+1} — ${name}　➜
+</button>`).join("");
 
 function openChapter(i){
 document.getElementById("list").style.display="none";
-document.getElementById("content").style.display="block";
-document.getElementById("heading").innerText=
-"अध्याय "+(i+1)+" — "+names[i];
-
-document.getElementById("details").innerHTML=
-"<p>इस अध्याय के श्लोक और हिन्दी अर्थ यहाँ क्रमशः जोड़े जाएँगे।</p>"+
-"<p>कुल अध्याय: 18</p>"+
-"<p>अध्याय "+(i+1)+" का प्रमाणित पाठ तैयार किया जा रहा है।</p>";
+document.getElementById("reader").style.display="block";
+document.getElementById("title").textContent="अध्याय "+(i+1)+" — "+names[i];
+document.getElementById("intro").textContent=
+i===0?"कुरुक्षेत्र की युद्धभूमि में अर्जुन के विषाद और मोह का वर्णन।":"इस अध्याय का मूल पाठ और हिन्दी अर्थ प्रमाणित स्रोत से जोड़ा जाएगा।";
+document.getElementById("verses").innerHTML=
+i===0?`<div class="verse"><h3>श्लोक 1.1</h3>
+<div class="sanskrit">धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।<br>मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय॥</div>
+<p><b>हिन्दी अर्थ:</b> धृतराष्ट्र बोले—हे संजय! धर्मभूमि कुरुक्षेत्र में युद्ध की इच्छा से एकत्र हुए मेरे और पाण्डु के पुत्रों ने क्या किया?</p>
+</div>
+<div class="verse"><h3>श्लोक 1.2</h3>
+<div class="sanskrit">दृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा।<br>आचार्यमुपसङ्गम्य राजा वचनमब्रवीत्॥</div>
+<p><b>हिन्दी अर्थ:</b> संजय बोले—पाण्डवों की सेना को व्यूहबद्ध देखकर राजा दुर्योधन अपने आचार्य द्रोण के पास गया और उनसे यह बात कही।</p>
+</div>
+<p>शेष श्लोक प्रमाणित पाठ से जोड़े जाने बाकी हैं।</p>`
+:`<div class="verse">इस अध्याय के श्लोक और हिन्दी अर्थ यहाँ जोड़े जाएँगे। अभी इस अध्याय की सामग्री तैयार नहीं हुई है।</div>`;
 window.scrollTo(0,0);
 }
-
-document.getElementById("list").innerHTML=names.map((n,i)=>
-`<button class="chapter" onclick="openChapter(${i})">
-अध्याय ${i+1} — ${n}　›
-</button>`).join("");
+function backToList(){
+document.getElementById("reader").style.display="none";
+document.getElementById("list").style.display="block";
+window.scrollTo(0,0);
+}
 </script>
 </body>
 </html>
