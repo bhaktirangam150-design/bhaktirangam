@@ -3,65 +3,63 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>अर्जुनविषादयोग | भक्तिरंगम्</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>भगवद्गीता | भक्तिरंगम्</title>
 <style>
-*{box-sizing:border-box}
 body{margin:0;background:#fffaf2;color:#30231c;font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#4b1e16,#8c3c20);color:white;text-align:center;padding:25px 12px}
-header a{color:#ffe5bd;text-decoration:none}
-main{max-width:1000px;margin:auto;padding:18px}
-.card{background:white;padding:18px;border:1px solid #ead9c5;border-radius:12px;margin:15px 0}
-h2{color:#80351e}
-iframe{width:100%;height:75vh;min-height:650px;border:1px solid #e5d5c2;border-radius:10px;background:white}
-button{background:#80351e;color:white;border:0;padding:13px 18px;border-radius:8px;font-size:16px}
-a{color:#80351e}
+header{background:#702d1c;color:white;text-align:center;padding:25px}
+main{max-width:850px;margin:auto;padding:16px}
+.chapter{display:block;width:100%;padding:16px;margin:10px 0;background:white;border:1px solid #e4cdb2;border-radius:12px;text-align:left;color:#702d1c;font-size:17px;font-weight:bold}
+.chapter:active{background:#f7e4c8}
+#content{display:none;background:white;padding:18px;border-radius:12px;margin-top:20px;line-height:1.8}
+.back{padding:10px;background:#702d1c;color:white;border:0;border-radius:8px}
 </style>
 </head>
 <body>
 <header>
-<a href="index.html">← मुख्य पुस्तकालय</a>
 <h1>श्रीमद्भगवद्गीता</h1>
-<h2 style="color:#ffe5bd">अध्याय 1 — अर्जुनविषादयोग</h2>
-<p>सम्पूर्ण 47 श्लोक • संस्कृत मूल • हिन्दी अर्थ</p>
+<p>सम्पूर्ण 18 अध्याय</p>
 </header>
-
 <main>
-<div class="card">
-<h2>अध्याय परिचय</h2>
-<p>इस अध्याय में कुरुक्षेत्र की युद्धभूमि में अर्जुन अपने स्वजनों, गुरुजनों और सम्बन्धियों को देखकर मोह एवं शोक से व्याकुल हो जाते हैं।</p>
-<p><b>कुल श्लोक:</b> 47</p>
-</div>
-
-<div class="card">
-<h2>सम्पूर्ण अध्याय पढ़ें</h2>
-<p>नीचे दिए गए पाठ में सभी 47 श्लोक और हिन्दी भावार्थ उपलब्ध हैं।</p>
-
-<iframe
-src="https://dharmagranth.dev/scripture/bhagavadgita/chapter/1/"
-title="भगवद्गीता अध्याय 1 के 47 श्लोक"
-loading="lazy">
-</iframe>
-
-<p>यदि पाठ यहाँ नहीं खुले तो नीचे दिए गए बटन से मूल स्रोत खोलें।</p>
-<a href="https://dharmagranth.dev/scripture/bhagavadgita/chapter/1/" target="_blank">
-<button>47 श्लोक पढ़ें</button>
-</a>
-</div>
-
-<div class="card">
-<h2>प्रमाण एवं सन्दर्भ</h2>
-<p>मूल संस्कृत पाठ के लिए:</p>
-<a href="https://granthvani.com/scriptures/bhagavad-gita/1" target="_blank">GranthVani — अध्याय 1</a>
-<p>हिन्दी अर्थ और भावार्थ के लिए:</p>
-<a href="https://files.readgita.com/downloads/bhagavad-gita-hindi.pdf" target="_blank">भगवद्गीता हिन्दी पाठ</a>
+<div id="list"></div>
+<div id="content">
+<button class="back" onclick="showList()">← अध्याय सूची</button>
+<h2 id="heading"></h2>
+<div id="details"></div>
 </div>
 </main>
+<script>
+const names=[
+"अर्जुनविषादयोग","सांख्ययोग","कर्मयोग",
+"ज्ञानकर्मसंन्यासयोग","कर्मसंन्यासयोग","आत्मसंयमयोग",
+"ज्ञानविज्ञानयोग","अक्षरब्रह्मयोग","राजविद्याराजगुह्ययोग",
+"विभूतियोग","विश्वरूपदर्शनयोग","भक्तियोग",
+"क्षेत्रक्षेत्रज्ञविभागयोग","गुणत्रयविभागयोग","पुरुषोत्तमयोग",
+"दैवासुरसम्पद्विभागयोग","श्रद्धात्रयविभागयोग","मोक्षसंन्यासयोग"
+];
 
-<footer style="text-align:center;padding:20px">
-Bhaktirangam Global Sanatan Digital Library
-</footer>
+function showList(){
+document.getElementById("list").style.display="block";
+document.getElementById("content").style.display="none";
+}
+
+function openChapter(i){
+document.getElementById("list").style.display="none";
+document.getElementById("content").style.display="block";
+document.getElementById("heading").innerText=
+"अध्याय "+(i+1)+" — "+names[i];
+
+document.getElementById("details").innerHTML=
+"<p>इस अध्याय के श्लोक और हिन्दी अर्थ यहाँ क्रमशः जोड़े जाएँगे।</p>"+
+"<p>कुल अध्याय: 18</p>"+
+"<p>अध्याय "+(i+1)+" का प्रमाणित पाठ तैयार किया जा रहा है।</p>";
+window.scrollTo(0,0);
+}
+
+document.getElementById("list").innerHTML=names.map((n,i)=>
+`<button class="chapter" onclick="openChapter(${i})">
+अध्याय ${i+1} — ${n}　›
+</button>`).join("");
+</script>
 </body>
 </html>
-
-HTML
