@@ -1,623 +1,152 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>श्रीमद्भगवद्गीता — अध्याय 18: मोक्षसंन्यासयोग | Bhaktirangam</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-deep: #050d1d;
-      --bg-navy: #0a1730;
-      --bg-card: #102246;
-      --bg-card-hover: #142a56;
-      --gold: #e6be6a;
-      --gold-light: #f6e2b3;
-      --gold-dim: rgba(230, 190, 106, 0.28);
-      --gold-glow: rgba(230, 190, 106, 0.14);
-      --text-main: #f5f0e6;
-      --text-muted: #b9c5d9;
-      --accent-teal: #5eead4;
-      --radius: 16px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
-      --sanskrit-size: 1.28rem;
-      --body-size: 1rem;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>श्रीमद्भगवद्गीता - अध्याय 18 (मोक्षसंन्यासयोगः)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&display=swap');
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    body {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      background:
-        radial-gradient(ellipse at top center, rgba(230, 190, 106, 0.12), transparent 52%),
-        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-navy) 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      line-height: 1.8;
-    }
+        body {
+            font-family: 'Noto Serif Devanagari', serif;
+            background: linear-gradient(135deg, #2b1810, #1a0f0a);
+            color: #fce8c5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-    /* Progress Bar */
-    .progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, #b88a2a, var(--gold), var(--gold-light));
-      z-index: 100;
-      transition: width 0.1s linear;
-    }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(45, 25, 15, 0.9);
+            border: 3px solid #d4af37;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.2);
+            text-align: center;
+        }
 
-    /* Sticky Topbar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(5, 13, 29, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--gold-dim);
-    }
+        h1 {
+            font-size: 2.5rem;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            margin-bottom: 10px;
+        }
 
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+        h2 {
+            font-size: 1.6rem;
+            color: #f3c669;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #d4af37;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--gold);
-      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.4px;
-    }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
 
-    .brand-om {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-dim);
-      background: var(--gold-glow);
-      font-family: 'Tiro Devanagari Sanskrit', serif;
-      font-size: 1.05rem;
-      color: var(--gold-light);
-    }
+        .card {
+            background: #1f110a;
+            border: 2px solid #c5a059;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease;
+        }
 
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+        .card:hover {
+            transform: translateY(-5px);
+        }
 
-    .nav-links a {
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.88rem;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(255, 255, 255, 0.03);
-      transition: 0.2s ease;
-    }
+        .card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-bottom: 2px solid #c5a059;
+        }
 
-    .nav-links a:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-      background: var(--gold-glow);
-    }
+        .card-caption {
+            padding: 15px;
+            font-size: 1.2rem;
+            color: #ffd700;
+            font-weight: 600;
+        }
 
-    /* Main Container */
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 28px 18px 72px;
-    }
+        .shloka-box {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 5px solid #ffd700;
+            border-right: 5px solid #ffd700;
+            border-radius: 8px;
+        }
 
-    /* Hero Section */
-    .hero {
-      text-align: center;
-      background: linear-gradient(160deg, rgba(230, 190, 106, 0.12), rgba(16, 34, 70, 0.96));
-      border: 1px solid var(--gold-dim);
-      border-radius: 20px;
-      padding: 36px 24px 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
+        .shloka {
+            font-size: 1.5rem;
+            color: #ffe082;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
 
-    .hero-om {
-      font-family: 'Tiro Devanagari Sanskrit', serif;
-      font-size: 2.2rem;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 10px;
-      text-shadow: 0 0 18px rgba(230, 190, 106, 0.35);
-    }
+        .meaning {
+            font-size: 1.1rem;
+            color: #f5deb3;
+            line-height: 1.6;
+        }
 
-    .eyebrow {
-      color: var(--gold);
-      font-size: 0.92rem;
-      font-weight: 600;
-      letter-spacing: 0.6px;
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
-      color: var(--gold-light);
-      margin-bottom: 8px;
-      font-weight: 700;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 760px;
-      margin: 0 auto 20px;
-    }
-
-    .summary-box {
-      text-align: left;
-      background: rgba(5, 13, 29, 0.65);
-      border-left: 4px solid var(--gold);
-      border-radius: 10px;
-      padding: 16px 20px;
-      font-size: 0.96rem;
-      color: var(--text-main);
-    }
-
-    .summary-box strong { color: var(--gold-light); }
-
-    /* Overview Grid */
-    .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .overview-card {
-      background: rgba(16, 34, 70, 0.72);
-      border: 1px solid var(--gold-dim);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-
-    .overview-card h3 {
-      color: var(--gold);
-      font-size: 0.95rem;
-      margin-bottom: 4px;
-    }
-
-    .overview-card p {
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      line-height: 1.55;
-    }
-
-    /* Controls Panel */
-    .toolbar {
-      background: rgba(10, 23, 48, 0.88);
-      border: 1px solid var(--gold-dim);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 22px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .topic-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .chip {
-      color: var(--text-main);
-      font-size: 0.85rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(255, 255, 255, 0.04);
-      cursor: pointer;
-      transition: 0.2s ease;
-      font-family: inherit;
-    }
-
-    .chip:hover {
-      border-color: var(--gold);
-      background: var(--gold-glow);
-    }
-
-    .chip.active {
-      background: var(--gold);
-      color: #050d1d;
-      border-color: var(--gold);
-      font-weight: 700;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .search-input {
-      flex: 1 1 240px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-dim);
-      background: var(--bg-deep);
-      color: var(--text-main);
-      font-size: 0.95rem;
-      font-family: inherit;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .btn {
-      color: var(--text-main);
-      font-size: 0.86rem;
-      padding: 9px 13px;
-      border-radius: 9px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(255, 255, 255, 0.04);
-      cursor: pointer;
-      transition: 0.2s ease;
-      font-family: inherit;
-    }
-
-    .btn:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-      background: var(--gold-glow);
-    }
-
-    .result-count {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    /* Verse Cards */
-    .verses {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .verse-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-dim);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      box-shadow: var(--shadow);
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .verse-card:hover {
-      border-color: var(--gold);
-      background: var(--bg-card-hover);
-    }
-
-    .verse-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid rgba(230, 190, 106, 0.18);
-    }
-
-    .verse-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .verse-badge {
-      background: var(--gold-glow);
-      border: 1px solid var(--gold-dim);
-      color: var(--gold-light);
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 3px 12px;
-      border-radius: 999px;
-    }
-
-    .verse-topic {
-      font-size: 0.8rem;
-      color: var(--accent-teal);
-      border: 1px solid rgba(94, 234, 212, 0.3);
-      background: rgba(94, 234, 212, 0.08);
-      padding: 2px 10px;
-      border-radius: 999px;
-    }
-
-    .speaker {
-      font-family: 'Tiro Devanagari Sanskrit', serif;
-      color: var(--gold);
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .sanskrit {
-      font-family: 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif;
-      font-size: var(--sanskrit-size);
-      line-height: 1.85;
-      color: #fff8e7;
-      background: rgba(5, 13, 29, 0.45);
-      border-left: 3px solid var(--gold);
-      border-radius: 8px;
-      padding: 14px 18px;
-      white-space: pre-line;
-      margin-bottom: 16px;
-    }
-
-    .meaning-section.hidden {
-      display: none;
-    }
-
-    .block {
-      margin-bottom: 12px;
-    }
-
-    .block:last-child { margin-bottom: 0; }
-
-    .block-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 3px;
-    }
-
-    .hindi-meaning {
-      font-size: var(--body-size);
-      color: var(--text-main);
-    }
-
-    .bhavarth {
-      font-size: calc(var(--body-size) - 0.04rem);
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.03);
-      padding: 10px 14px;
-      border-radius: 8px;
-    }
-
-    .copy-btn {
-      font-size: 0.82rem;
-      padding: 5px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--gold-dim);
-      background: var(--gold-glow);
-      color: var(--gold-light);
-      cursor: pointer;
-      font-family: inherit;
-      transition: 0.2s ease;
-    }
-
-    .copy-btn:hover {
-      background: var(--gold);
-      color: #050d1d;
-    }
-
-    /* Footer Navigation */
-    .chapter-footer {
-      margin-top: 34px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 20px;
-      border-top: 1px solid var(--gold-dim);
-    }
-
-    .footer-link {
-      text-decoration: none;
-      color: var(--gold-light);
-      border: 1px solid var(--gold-dim);
-      background: rgba(16, 34, 70, 0.8);
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 600;
-      transition: 0.2s ease;
-    }
-
-    .footer-link:hover {
-      border-color: var(--gold);
-      background: var(--gold-glow);
-    }
-
-    .brand-footer {
-      text-align: center;
-      margin-top: 26px;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--gold);
-      color: #050d1d;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      opacity: 0;
-      transform: translateY(12px);
-      transition: 0.25s ease;
-      pointer-events: none;
-      z-index: 100;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Back to Top */
-    .top-btn {
-      position: fixed;
-      bottom: 24px;
-      left: 24px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-dim);
-      background: rgba(10, 23, 48, 0.92);
-      color: var(--gold-light);
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 90;
-    }
-
-    .top-btn.show { display: flex; }
-
-    /* Print Styling */
-    @media print {
-      .progress-bar, .topbar, .toolbar, .copy-btn, .toast, .top-btn, .chapter-footer { display: none !important; }
-      body { background: #fff !important; color: #111 !important; }
-      .hero, .verse-card, .overview-card {
-        background: #fff !important;
-        color: #111 !important;
-        border: 1px solid #bbb !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-      }
-      .sanskrit {
-        background: #f8f6f0 !important;
-        color: #000 !important;
-        border-left-color: #7c5800 !important;
-      }
-      .block-label, .verse-badge, h1, .eyebrow, .speaker, .overview-card h3 { color: #5c3f00 !important; }
-      .bhavarth, .subtitle, .overview-card p { color: #333 !important; background: transparent !important; }
-    }
-
-    @media (max-width: 600px) {
-      .verse-card { padding: 16px; }
-      .sanskrit { font-size: 1.12rem; padding: 12px 14px; }
-    }
-  </style>
+        footer {
+            margin-top: 30px;
+            font-size: 1.3rem;
+            color: #ffd700;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+    </style>
 </head>
 <body>
-  <div id="progressBar" class="progress-bar"></div>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-om">ॐ</span>
-        <span>Bhaktirangam · गीता पुस्तकालय</span>
-      </a>
-      <nav class="nav-links" aria-label="अध्याय नेविगेशन">
-        <a href="index.html">मुखपृष्ठ</a>
-        <a href="geeta.html">गीता सूची</a>
-        <a href="adhyay17.html">← अध्याय 17</a>
-        <a href="adhyay1.html">अध्याय 1 →</a>
-      </nav>
-    </div>
-  </header>
+    <div class="container">
+        <h1>श्रीमद्भगवद्गीता</h1>
+        <h2>अध्याय १८: मोक्षसंन्यासयोगः</h2>
 
-  <main class="container">
-    <section class="hero">
-      <div class="hero-om">ॐ</div>
-      <div class="eyebrow">श्रीमद्भगवद्गीता · अष्टादशोऽध्यायः · कुल 78 श्लोक</div>
-      <h1>अध्याय 18: मोक्षसंन्यासयोग</h1>
-      <p class="subtitle">Moksha Sannyasa Yoga — संन्यास व त्याग का विवेक, त्रिगुण सिद्धान्त, स्वधर्म, परा भक्ति, शरणागति तथा गीता का उपसंहार</p>
-      <div class="summary-box">
-        <strong>अध्याय सार:</strong> श्रीमद्भगवद्गीता के इस अन्तिम अध्याय में सम्पूर्ण गीता-दर्शन का सार समाहित है। भगवान् श्रीकृष्ण <strong>संन्यास</strong> (काम्य कर्मों का त्याग) और <strong>त्याग</strong> (कर्मफल की आसक्ति का त्याग) का स्पष्ट भेद बताते हैं। इसके बाद कर्म के पाँच कारण, त्रिगुण के अनुसार ज्ञान-कर्म-कर्ता-बुद्धि-धृति-सुख, स्वभावजन्य स्वधर्म, परा भक्ति तथा प्रसिद्ध <strong>‘सर्वधर्मान् परित्यज्य’</strong> शरणागति के साथ अर्जुन के मोह-नाश और विजय के उद्घोष से यह दिव्य ग्रन्थ पूर्ण होता है।
-      </div>
-    </section>
+        <div class="shloka-box">
+            <p class="shloka">सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।<br>अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥</p>
+            <p class="meaning">
+                अर्थ: सम्पूर्ण धर्मों को त्यागकर तुम केवल मेरी ही शरण में आ जाओ। मैं तुम्हें समस्त पापों से मुक्त कर दूँगा, तुम शोक मत करो। (अध्याय 18, श्लोक 66)
+            </p>
+        </div>
 
-    <section class="overview-grid" aria-label="मुख्य विषय">
-      <div class="overview-card">
-        <h3>संन्यास और त्याग (1–12)</h3>
-        <p>काम्य कर्म-त्याग, फल-त्याग और सात्त्विक-राजसिक-तामसिक त्याग का विवेक।</p>
-      </div>
-      <div class="overview-card">
-        <h3>कर्म के पाँच कारण (13–18)</h3>
-        <p>अधिष्ठान, कर्ता, करण, चेष्टा और दैव — कर्तृत्व के अहंकार का निवारण।</p>
-      </div>
-      <div class="overview-card">
-        <h3>त्रिगुण विवेचन (19–40)</h3>
-        <p>गुणों के अनुसार ज्ञान, कर्म, कर्ता, बुद्धि, धृति और सुख के भेद।</p>
-      </div>
-      <div class="overview-card">
-        <h3>स्वधर्म, भक्ति व शरणागति (41–78)</h3>
-        <p>स्वधर्म-निष्ठा, परा भक्ति, ‘सर्वधर्मान् परित्यज्य’ और गीता का उपसंहार।</p>
-      </div>
-    </section>
+        <div class="gallery">
+            <!-- अध्याय 18 का चित्र -->
+            <div class="card">
+                <img src="watermarked_img_2200115156386057076.png" alt="श्रीमद्भगवद्गीता अध्याय 18">
+                <div class="card-caption">अध्याय १८ - मोक्षसंन्यासयोगः</div>
+            </div>
 
-    <section class="toolbar" aria-label="खोज और नियंत्रण">
-      <div id="topicBar" class="topic-bar">
-        <button class="chip active" type="button" data-topic="all">सभी (1–78)</button>
-        <button class="chip" type="button" data-topic="संन्यास-त्याग">संन्यास-त्याग (1–12)</button>
-        <button class="chip" type="button" data-topic="कर्म कारण">कर्म कारण (13–18)</button>
-        <button class="chip" type="button" data-topic="त्रिगुण">त्रिगुण (19–40)</button>
-        <button class="chip" type="button" data-topic="स्वधर्म">स्वधर्म (41–48)</button>
-        <button class="chip" type="button" data-topic="ज्ञान-भक्ति">ज्ञान-भक्ति (49–55)</button>
-        <button class="chip" type="button" data-topic="शरणागति">शरणागति व उपसंहार (56–78)</button>
-      </div>
-      <div class="controls-row">
-        <input id="searchInput" class="search-input" type="search" placeholder="श्लोक संख्या, संस्कृत शब्द, हिन्दी अर्थ या भावार्थ खोजें..." />
-        <button id="toggleMeaningBtn" class="btn" type="button">अर्थ छुपाएँ</button>
-        <button id="fontMinusBtn" class="btn" type="button" title="फ़ॉन्ट छोटा करें">A-</button>
-        <button id="fontPlusBtn" class="btn" type="button" title="फ़ॉन्ट बड़ा करें">A+</button>
-        <button id="printBtn" class="btn" type="button">प्रिंट / PDF</button>
-      </div>
-    </section>
+            <!-- ठाकुर जी का चित्र -->
+            <div class="card">
+                <img src="watermarked_img_2091726107998025112.png" alt="जय श्री ठाकुर जी">
+                <div class="card-caption">॥ जय श्री ठाकुर जी ॥</div>
+            </div>
+        </div>
 
-    <div id="resultCount" class="result-count">कुल 78 श्लोक प्रदर्शित</div>
-
-    <section id="versesContainer" class="verses"></section>
-
-    <div class="chapter-footer">
-      <a class="footer-link" href="adhyay17.html">← अध्याय 17: श्रद्धात्रयविभागयोग</a>
-      <a class="footer-link" href="adhyay1.html">अध्याय 1: अर्जुनविषादयोग →</a>
+        <footer>
+            ॥ जय श्री कृष्ण ॥
+        </footer>
     </div>
 
-    <footer class="brand-footer">
-      Bhaktirangam · Global Sanatan Digital Library — श्रीमद्भगवद्गीता, अध्याय 18 (सम्पूर्ण)
-    </footer>
-  </main>
-
-  <button id="topBtn" class="top-btn" type="button" title="ऊपर जाएँ">↑</button>
-  <div id="toast" class="toast">श्लोक कॉपी हो गया</div>
-
-  <script>
-    const verses = [
-      { num: 1, speaker: "अर्जुन उवाच।", topic: "संन्यास-त्याग", sanskrit: "संन्यासस्य महाबाहो तत्त्वमिच्छामि वेदितुम्।\nत्यागस्य च हृषीकेश पृथक्केशिनिषूदन ॥ १ ॥", hindi: "अर्जुन बोले — हे महाबाहो, हृषीकेश, केशिनिषूदन! मैं संन्यास और त्याग का तत्त्व अलग-अलग जानना चाहता हूँ।", bhavarth: "अध्याय के आरम्भ में अर्जुन संन्यास और त्याग के सूक्ष्म अन्तर को स्पष्ट रूप से समझना चाहते हैं।" },
-      { num: 2, speaker: "श्रीभगवानुवाच।", topic: "संन्यास-त्याग", sanskrit: "काम्यानां कर्मणां न्यासं संन्यासं कवयो विदुः।\nसर्वकर्मफलत्यागं प्राहुस्त्यागं विचक्षणाः ॥ २ ॥", hindi: "श्रीभगवान् बोले — कामना वाले कर्मों के त्याग को ज्ञानीजन संन्यास समझते हैं, और सब कर्मों के फल के त्याग को विवेकीजन त्याग कहते हैं।", bhavarth: "सच्चा त्याग कर्म से भागना नहीं, बल्कि उसके फल की आसक्ति छोड़ना है।" },
-      { num: 3, speaker: "", topic: "संन्यास-त्याग", sanskrit: "त्याज्यं दोषवदित्येके कर्म प्राहुर्मनीषिणः।\nयज्ञदानतपःकर्म न त्याज्यमिति चापरे ॥ ३ ॥", hindi: "कुछ विद्वान् कहते हैं कि कर्म दोषयुक्त है इसलिए त्यागने योग्य है; और दूसरे कहते हैं कि यज्ञ, दान और तप रूप कर्म त्यागने योग्य नहीं हैं।", bhavarth: "शास्त्र-परम्परा में कर्म के स्वरूप को लेकर विभिन्न मतों का उल्लेख किया गया है।" },
-      { num: 4, speaker: "", topic: "संन्यास-त्याग", sanskrit: "निश्चयं शृणु मे तत्र त्यागे भरतसत्तम।\nत्यागो हि पुरुषव्याघ्र त्रिविधः सम्प्रकीर्तितः ॥ ४ ॥", hindi: "हे भरतश्रेष्ठ, पुरुषव्याघ्र! त्याग के विषय में मेरा निश्चय सुनो; क्योंकि त्याग तीन प्रकार का कहा गया है।", bhavarth: "भगवान् अब त्याग को सात्त्विक, राजसिक और तामसिक भेदों में स्पष्ट करते हैं।" },
-      { num: 5, speaker: "", topic: "संन्यास-त्याग", sanskrit: "यज्ञदानतपःकर्म न त्याज्यं कार्यमेव तत्।\nयज्ञो दानं तपश्चैव पावनानि मनीषिणाम् ॥ ५ ॥", hindi: "यज्ञ, दान और तप रूप कर्म त्यागने योग्य नहीं हैं, वे करने ही चाहिए; क्योंकि यज्ञ, दान और तप ज्ञानियों को पवित्र करने वाले हैं।", bhavarth: "चित्त को शुद्ध करने वाले कर्तव्य-कर्म कभी त्याज्य नहीं होते।" },
-      { num: 6, speaker: "", topic: "संन्यास-त्याग", sanskrit: "एतान्यपि तु कर्माणि सङ्गं त्यक्त्वा फलानि च।\nकर्तव्यानीति मे पार्थ निश्चितं मतमुत्तमम् ॥ ६ ॥", hindi: "परन्तु हे पार्थ! आसक्ति और फलों को त्यागकर ये कर्म भी अवश्य करने चाहिए — यह मेरा निश्चित और उत्तम मत है।", bhavarth: "निष्काम भाव से कर्तव्य-पालन ही गीता का केन्द्रीय सिद्धान्त है।" },
-      { num: 7, speaker: "", topic: "संन्यास-त्याग", sanskrit: "नियतस्य तु संन्यासः कर्मणो नोपपद्यते।\nमोहात्तस्य परित्यागस्तामसः परिकीर्तितः ॥ ७ ॥", hindi: "नियत कर्तव्य कर्म का त्याग उचित नहीं है; मोहवश उसका परित्याग तामसिक कहा गया है।", bhavarth: "अपने दायित्व से पलायन करना आध्यात्मिकता नहीं, अज्ञान है।" },
-      { num: 8, speaker: "", topic: "संन्यास-त्याग", sanskrit: "दुःखमित्येव यत्कर्म कायक्लेशभयात्त्यजेत्।\nस कृत्वा राजसं त्यागं नैव त्यागफलं लभेत् ॥ ८ ॥", hindi: "जो कर्म को केवल दुःख या शारीरिक क्लेश के भय से त्याग दे, वह राजसिक त्याग करके त्याग का फल नहीं पाता।", bhavarth: "कष्ट से बचने के लिए छोड़ा गया कार्य वास्तविक शान्ति नहीं देता।" },
-      { num: 9, speaker: "", topic: "संन्यास-त्याग", sanskrit: "कार्यमित्येव यत्कर्म नियतं क्रियतेऽर्जुन।\nसङ्गं त्यक्त्वा फलं चैव स त्यागः सात्त
+</body>
+</html>
