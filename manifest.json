@@ -1,0 +1,16 @@
+{
+  "name": "Bhaktirangam – Global Sanatan Digital Library",
+  "short_name": "Bhaktirangam",
+  "description": "सनातन ज्ञान — प्रमाण सहित, सरल भाषा में, सम्पूर्ण विश्व के लिए। Founder/Editor: Hitesh Shastri.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf8f3",
+  "theme_color": "#9e2a1c",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
