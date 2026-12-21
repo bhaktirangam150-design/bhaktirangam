@@ -1,145 +1,457 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101b2d">
-<meta name="description" content="श्रीमद्भगवद्गीता पञ्चदश अध्याय — पुरुषोत्तमयोग। 20 संस्कृत श्लोक, सरल हिन्दी अर्थ और भावार्थ।">
-<title>पञ्चदश अध्याय — पुरुषोत्तमयोग | Bhaktirangam</title>
-<style>
-:root{--bg:#101b2d;--panel:#192941;--gold:#e7bd69;--text:#f5f0e5;--muted:#c5cbd5;--line:#35445a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Noto Serif Devanagari",serif;line-height:1.8}
-header{text-align:center;padding:30px 16px 22px;background:linear-gradient(135deg,#101b2d,#263b56);border-bottom:1px solid var(--gold)}
-h1{color:var(--gold);font-size:27px;margin:8px 0}
-.subtitle{color:#e8d7b2}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:15px}
-nav a,.btn{color:var(--gold);border:1px solid #8e7547;border-radius:8px;padding:8px 13px;text-decoration:none;background:#192941;font-size:14px}
-main{max-width:900px;margin:auto;padding:12px}
-.intro,.verse{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:15px 0}
-.intro h2,.verse h2{color:var(--gold);margin-top:0}
-.verse h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.sanskrit{font-size:21px;line-height:2.1;color:#fff4dc;text-align:center;white-space:pre-line}
-.meaning{color:#e8e4da;font-size:16px}
-.bhav{color:#d6c49c;font-size:15px;border-left:3px solid var(--gold);padding-left:12px;margin-top:12px}
-.label{color:var(--gold);font-weight:bold}
-.controls{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
-input{flex:1;min-width:180px;background:#192941;color:white;border:1px solid #68778c;border-radius:8px;padding:12px;font-size:16px}
-button{cursor:pointer}
-.copy-btn{color:var(--gold);border:1px solid #8e7547;border-radius:6px;padding:4px 10px;background:#101b2d;font-size:13px;font-family:inherit}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
-.hidden{display:none}
-#toast{visibility:hidden;min-width:190px;background:#0b1320;color:var(--gold);border:1px solid var(--gold);text-align:center;border-radius:8px;padding:9px 14px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;z-index:99}
-#toast.show{visibility:visible}
-@media(max-width:600px){h1{font-size:23px}.sanskrit{font-size:19px}.intro,.verse{padding:13px}}
-@media print{body{background:white;color:black}.verse,.intro{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.sanskrit,.meaning,.bhav{color:black}nav,.controls,.copy-btn,#toast,footer{display:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>श्रीमद्भगवद्गीता — अध्याय 18 (मोक्षसंन्यासयोगः) | भक्तिरंगम</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #080c18;
+      --bg-card: #0f1629;
+      --bg-card-hover: #151e36;
+      --gold: #d4af37;
+      --gold-light: #f5d76e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #131b33 0%, var(--bg-dark) 55%);
+      color: var(--text-main);
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    /* Header & Navbar */
+    .navbar {
+      background: rgba(8, 12, 24, 0.92);
+      border-bottom: 1px solid var(--border-gold);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 20px;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--gold);
+      color: #080c18;
+      border-color: var(--gold);
+    }
+
+    /* Hero Banner */
+    .hero {
+      max-width: 1120px;
+      margin: 28px auto 20px;
+      padding: 36px 24px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(21, 30, 54, 0.95), rgba(15, 22, 41, 0.95));
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* Controls */
+    .controls {
+      max-width: 1120px;
+      margin: 0 auto 20px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      padding: 14px;
+      border-radius: 14px;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: #080c18;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.84rem;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #080c18;
+      font-weight: 600;
+      border-color: transparent;
+    }
+
+    .stats {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Shloka Grid */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .shloka-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .shloka-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .shloka-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.25);
+    }
+
+    .shloka-badge {
+      font-weight: 600;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .topic-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: transparent;
+      color: var(--gold-light);
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--gold);
+      color: #080c18;
+    }
+
+    .sanskrit {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.28rem;
+      color: var(--gold-light);
+      text-align: center;
+      line-height: 2;
+      margin-bottom: 14px;
+      white-space: pre-line;
+      background: rgba(8, 12, 24, 0.55);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .meaning-block {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hide-meaning .meaning-block {
+      display: none;
+    }
+
+    .arth, .bhavarth {
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .label {
+      color: var(--gold);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .bhavarth {
+      color: #cbd5e1;
+      background: rgba(212, 175, 55, 0.05);
+      border-left: 3px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #080c18;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 26px 16px;
+      border-top: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: rgba(8, 12, 24, 0.9);
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .navbar, .controls, .copy-btn, .toast { display: none !important; }
+      .hero, .shloka-card {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .sanskrit { color: #000 !important; background: #f8f8f8 !important; border: 1px solid #ddd !important; }
+      .hero h1, .shloka-badge, .label { color: #000 !important; }
+      .bhavarth { color: #222 !important; background: #f5f5f5 !important; border-left: 3px solid #555 !important; }
+    }
+  </style>
 </head>
 <body>
-<header>
-<div style="color:#e7bd69">॥ श्रीमद्भगवद्गीतायै नमः ॥</div>
-<h1>पञ्चदशोऽध्यायः — पुरुषोत्तमयोगः</h1>
-<div class="subtitle">पुरुषोत्तम योग • 20 श्लोक</div>
-<div>श्रीमद्भगवानुवाच</div>
-</header>
 
-<nav>
-<a href="index.html">मुख्य पृष्ठ</a>
-<a href="geeta.html">गीता अध्याय सूची</a>
-<a href="adhyay14.html">← अध्याय 14</a>
-<a href="adhyay16.html">अध्याय 16 →</a>
-</nav>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">🕉️ भक्तिरंगम • गीता पुस्तकालय</div>
+      <div class="nav-links">
+        <a href="index.html">🏠 मुख्य पृष्ठ</a>
+        <a href="geeta.html">📖 संपूर्ण गीता</a>
+        <a href="adhyay17.html">⬅️ अध्याय 17</a>
+      </div>
+    </div>
+  </nav>
 
-<main>
-<section class="intro">
-<h2>अध्याय का सार</h2>
-<p>इस अध्याय में संसार को उल्टे अश्वत्थ (पीपल) वृक्ष के रूप में दर्शाया गया है, जिसकी जड़ें ऊपर परमात्मा में और शाखाएँ नीचे प्रकृति में फैली हैं। वैराग्य के शस्त्र से इस आसक्ति को काटकर परम पद की खोज करनी चाहिए।</p>
-<p>भगवान क्षर (नाशवान जगत), अक्षर (अविनाशी आत्मा) और उन दोनों से परे 'पुरुषोत्तम' का रहस्य बताते हैं। जो पुरुषोत्तम को जानता है, वह कृतार्थ हो जाता है।</p>
-<p><b style="color:#e7bd69">मुख्य शिक्षा:</b> संसार की आसक्ति को त्यागकर, हृदय में स्थित परमात्मा को पहचानना और भक्ति से पुरुषोत्तम को पाना।</p>
-</section>
+  <header class="hero">
+    <div class="hero-tag">Bhaktirangam Global Sanatan Digital Library</div>
+    <h1>श्रीमद्भगवद्गीता — अध्याय 18 (मोक्षसंन्यासयोगः)</h1>
+    <p>अठारहवाँ अध्याय गीता का उपसंहार और संपूर्ण ज्ञान का सार है। इसमें संन्यास और त्याग का भेद, त्रिगुणात्मक कर्म-कर्ता-बुद्धि-धृति-सुख, वर्ण-धर्म, अनन्य शरणागति और मोक्ष प्राप्ति का मार्ग (कुल 78 श्लोक) सरल हिंदी अर्थ व भावार्थ सहित संकलित है।</p>
+  </header>
 
-<div class="controls">
-<input id="search" type="search" placeholder="श्लोक संख्या या शब्द खोजें..." oninput="filterVerses()">
-<button class="btn" onclick="toggleMeanings()">अर्थ दिखाएँ / छिपाएँ</button>
-<button class="btn" onclick="window.print()">प्रिंट / PDF</button>
-</div>
+  <section class="controls">
+    <div class="control-bar">
+      <input type="text" id="searchInput" class="search-box" placeholder="श्लोक संख्या, संस्कृत शब्द या हिंदी अर्थ खोजें..." />
+      <div class="btn-group">
+        <button class="btn" id="toggleMeaningBtn">👁️ अर्थ छिपाएँ / दिखाएँ</button>
+        <button class="btn" onclick="window.print()">🖨️ प्रिंट / PDF</button>
+      </div>
+    </div>
 
-<div id="verses"></div>
+    <div class="filters" id="filterContainer">
+      <button class="filter-btn active" data-range="all">सभी (1–78)</button>
+      <button class="filter-btn" data-range="1-18">संन्यास व त्याग (1–18)</button>
+      <button class="filter-btn" data-range="19-40">त्रिगुणात्मक विवेक (19–40)</button>
+      <button class="filter-btn" data-range="41-48">वर्णधर्म व स्वकर्म (41–48)</button>
+      <button class="filter-btn" data-range="49-56">निष्काम सिद्धि व ब्रह्म (49–56)</button>
+      <button class="filter-btn" data-range="57-66">शरणागति व परम गुह्य ज्ञान (57–66)</button>
+      <button class="filter-btn" data-range="67-78">गीता महिमा व उपसंहार (67–78)</button>
+    </div>
 
-<nav>
-<a href="geeta.html">अध्याय सूची</a>
-<a href="adhyay14.html">← पूर्व अध्याय</a>
-<a href="adhyay16.html">अगला अध्याय →</a>
-</nav>
-</main>
+    <div class="stats" id="statsText">कुल 78 श्लोक प्रदर्शित हो रहे हैं</div>
+  </section>
 
-<footer>
-॥ हरिः ॐ तत्सत् ॥
-<br>Bhaktirangam Global Sanatan Digital Library
-</footer>
+  <main class="container" id="shlokaContainer"></main>
 
-<div id="toast">श्लोक कॉपी हो गया</div>
+  <footer>
+    <strong>भक्तिरंगम (Bhaktirangam)</strong> — Global Sanatan Digital Library | श्रीमद्भगवद्गीता अध्याय 18 (मोक्षसंन्यासयोगः) — संपूर्ण 78 श्लोक
+  </footer>
 
-<script>
-const data = [
-["श्रीभगवानुवाच । ऊर्ध्वमूलमधःशाखमश्वत्थं प्राहुरव्ययम् ।\nछन्दांसि यस्य पर्णानि यस्तं वेद स वेदवित् ॥ १ ॥","श्रीभगवान बोले—आदि पुरुष परमात्मा रूपी मूल वाले और गुण-प्रभाव रूपी शाखाओं वाले जिस अव्यय संसार-वृक्ष को वेद के मंत्र जिसके पत्ते कहे गए हैं, उस संसार-वृक्ष को जो पुरुष मूल सहित जानता है, वही वेद के तात्पर्य को जानने वाला है।","संसार-वृक्ष का रहस्य जानने वाला ही सच्चा वेदज्ञ है।"],
-["अधश्चोर्ध्वं प्रसृतास्तस्य शाखा गुणप्रवृद्धा विषयप्रवालाः ।\nअधश्च मूलान्यनुसन्ततानि कर्मानुबन्धीनि मनुष्यलोके ॥ २ ॥","उस संसार-वृक्ष की शाखाएँ सत्त्वादि तीनों गुणों से बढ़ी हुई तथा शब्दादि विषय जिनके कोंपल हैं, नीचे और ऊपर फैली हुई हैं; और मनुष्यलोक में कर्मों के बंधन में बाँधने वाली जड़ें भी नीचे तथा ऊपर सर्वत्र व्याप्त हैं।","गुण और विषय ही संसार-वृक्ष का विस्तार हैं।"],
-["न रूपमस्येह तथोपलभ्यते नान्तो न चादिर्न च संप्रतिष्ठा ।\nअश्वत्थमेनं सुविरूढमूलमसङ्गशस्त्रेण दृढेन छित्त्वा ॥ ३ ॥","इस संसार-वृक्ष का स्वरूप जैसा कहा गया है, वैसा यहाँ विचारकाल में नहीं पाया जाता; क्योंकि इसका न आदि है, न अंत है और न ही इसकी स्थिति है। इसलिए इस अतिशय दृढ़ मूल वाले अश्वत्थ वृक्ष को दृढ़ वैराग्यरूप शस्त्र से काटकर—","वैराग्य के शस्त्र से संसार-आसक्ति का छेदन।"],
-["ततः पदं तत्परिमार्गितव्यं यस्मिन्गता न निवर्तन्ति भूयः ।\nतमेव चाद्यं पुरुषं प्रपद्ये यतः प्रवृत्तिः प्रसृता पुराणी ॥ ४ ॥","उसके पश्चात् उस परम पद को भलीभाँति खोजना चाहिए, जिसमें गए हुए पुरुष फिर लौटकर संसार में नहीं आते; और जिस परमेश्वर से यह अनादि संसार-वृक्ष की प्रवृत्ति विस्तार को प्राप्त हुई है, उसी आद्य पुरुष की मैं शरण हूँ।","परम पद की खोज और शरणागति।"],
-["निर्मानमोहा जितसङ्गदोषा अध्यात्मनित्या विनिवृत्तकामाः ।\nद्वन्द्वैर्विमुक्ताः सुखदुःखसञ्ज्ञैर्गच्छन्त्यमूढाः पदमव्ययं तत् ॥ ५ ॥","जिनका मान और मोह नष्ट हो गया है, जिन्होंने आसक्ति के दोष को जीत लिया है, जिनकी परमात्मा के स्वरूप में नित्य स्थिति है, जिनकी कामनाएँ पूर्णतः नष्ट हो गई हैं और जो सुख-दुःख नामक द्वंद्वों से विमुक्त हैं, वे मोहरहित पुरुष उस अविनाशी परम पद को प्राप्त होते हैं।","द्वंद्व और कामना से मुक्त साधक की गति।"],
-["न तद्भासयते सूर्यो न शशाङ्को न पावकः ।\nयद्गत्वा न निवर्तन्ते तद्धाम परमं मम ॥ ६ ॥","उस परम पद को न सूर्य प्रकाशित कर सकता है, न चंद्रमा और न अग्नि ही; जहाँ जाकर मनुष्य लौटकर नहीं आते, वह मेरा परम धाम है।","परम धाम का स्वप्रकाश स्वरूप।"],
-["ममैवांशो जीवलोके जीवभूतः सनातनः ।\nमनःषष्ठानीन्द्रियाणि प्रकृतिस्थानि कर्षति ॥ ७ ॥","इस जीवलोक में मेरा ही सनातन अंश जीवात्मा रूप है; वह प्रकृति में स्थित मन और पाँचों इंद्रियों को आकर्षित करता है।","जीवात्मा भगवान का ही सनातन अंश है।"],
-["शरीरं यदवाप्नोति यच्चाप्युत्क्रामतीश्वरः ।\nगृहीत्वैतानि संयाति वायुर्गन्धानिवाशयात् ॥ ८ ॥","वायु जिस प्रकार गंध के स्थान से गंध को ग्रहण करके ले जाता है, वैसे ही देहादि का स्वामी जीवात्मा भी जिस शरीर को त्यागता है और जिस शरीर को प्राप्त होता है, उन दोनों से मन सहित इन इंद्रियों को ग्रहण करके ले जाता है।","पुनर्जन्म में सूक्ष्म संस्कारों का गमन।"],
-["श्रोत्रं चक्षुः स्पर्शनं च रसनं घ्राणमेव च ।\nअधिष्ठाय मनश्चायं विषयानुपसेवते ॥ ९ ॥","यह जीवात्मा श्रोत्र, नेत्र, त्वचा, रसना और घ्राण तथा मन का अधिष्ठान करके विषयों का सेवन करता है।","इंद्रियों और मन के माध्यम से विषय-भोग।"],
-["उत्क्रामन्तं स्थितं वापि भुञ्जानं वा गुणान्वितम् ।\nविमूढा नानुपश्यन्ति पश्यन्ति ज्ञानचक्षुषः ॥ १० ॥","शरीर को त्यागते हुए अथवा स्थित रहते हुए या विषयों को भोगते हुए—किसी भी अवस्था में गुणों से युक्त जीवात्मा को अज्ञानी नहीं देखते, केवल ज्ञान-नेत्र वाले ही देखते हैं।","विवेकी ही आत्मा की स्थिति को समझता है।"],
-["यतन्तो योगिनश्चैनं पश्यन्त्यात्मन्यवस्थितम् ।\nयतन्तोऽप्यकृतात्मानो नैनं पश्यन्त्यचेतसः ॥ ११ ॥","यत्न करने वाले योगी भी इस अंतःकरण में स्थित आत्मा को देखते हैं; परन्तु जिन्होंने अपने अंतःकरण को शुद्ध नहीं किया है, ऐसे अज्ञानी यत्न करते हुए भी इसे नहीं देखते।","अंतःकरण की शुद्धि आवश्यक है।"],
-["यदादित्यगतं तेजो जगद्भासयतेऽखिलम् ।\nयच्चन्द्रमसि यच्चाग्नौ तत्तेजो विद्धि मामकम् ॥ १२ ॥","सूर्य में स्थित जो तेज संपूर्ण जगत को प्रकाशित करता है, तथा जो तेज चंद्रमा में है और जो अग्नि में है—उसको तू मेरा ही तेज समझ।","प्रकृति के प्रकाश में ईश्वर का तेज।"],
-["गामाविश्य च भूतानि धारयाम्यहमोजसा ।\nपुष्णामि चौषधीः सर्वाः सोमो भूत्वा रसात्मकः ॥ १३ ॥","मैं ही पृथ्वी में प्रवेश करके अपनी शक्ति से सब प्राणियों को धारण करता हूँ, और रसस्वरूप चंद्रमा होकर सब औषधियों को पुष्ट करता हूँ।","पोषण और जीवन-शक्ति का आधार।"],
-["अहं वैश्वानरो भूत्वा प्राणिनां देहमाश्रितः ।\nप्राणापानसमायुक्तः पचाम्यन्नं चतुर्विधम् ॥ १४ ॥","प्राणियों के शरीर में स्थित प्राण और अपान से युक्त वैश्वानर अग्नि होकर मैं ही चार प्रकार के अन्न को पचाता हूँ।","जठराग्नि रूप में भगवान।"],
-["सर्वस्य चाहं हृदि सन्निविष्टो मत्तः स्मृतिर्ज्ञानमपोहनं च ।\nवेदैश्च सर्वैरहमेव वेद्यो वेदान्तकृद्वेदविदेव चाहम् ॥ १५ ॥","मैं ही सबके हृदय में स्थित हूँ, मुझसे ही स्मृति, ज्ञान और अपोहन (विस्मरण/संशय-निवृत्ति) होता है; सब वेदों द्वारा जानने योग्य मैं ही हूँ, वेदांत का कर्ता और वेदों को जानने वाला भी मैं ही हूँ।","हृदयस्थ परमात्मा और वेदों का सार।"],
-["द्वाविमौ पुरुषौ लोके क्षरश्चाक्षर एव च ।\nक्षरः सर्वाणि भूतानि कूटस्थोऽक्षर उच्यते ॥ १६ ॥","इस संसार में क्षर और अक्षर—ये दो प्रकार के पुरुष हैं; इनमें संपूर्ण भूतों के शरीर तो क्षर हैं और जीवात्मा की कूटस्थ स्थिति अक्षर कही जाती है।","क्षर और अक्षर का भेद।"],
-["उत्तमः पुरुषस्त्वन्यः परमात्मेत्युदाहृतः ।\nयो लोकत्रयमाविश्य बिभर्त्यव्यय ईश्वरः ॥ १७ ॥","इन दोनों से उत्तम पुरुष तो अन्य ही है, जो तीनों लोकों में प्रवेश करके सबका भरण-पोषण करने वाला अविनाशी ईश्वर 'परमात्मा' कहा गया है।","परमात्मा क्षर और अक्षर से परे हैं।"],
-["यस्मात्क्षरमतीतोऽहमक्षरादपि चोत्तमः ।\nअतोऽस्मि लोके वेदे च प्रथितः पुरुषोत्तमः ॥ १८ ॥","क्योंकि मैं क्षर से अतीत हूँ और अक्षर से भी उत्तम हूँ, इसलिए लोक में और वेद में मैं 'पुरुषोत्तम' के नाम से प्रसिद्ध हूँ।","पुरुषोत्तम नाम की सार्थकता।"],
-["यो मामेवमसम्मूढो जानाति पुरुषोत्तमम् ।\nस सर्वविद्भजति मां सर्वभावेन भारत ॥ १९ ॥","हे भारत! जो मोहरहित पुरुष मुझको इस प्रकार पुरुषोत्तम जानता है, वह सर्वज्ञ पुरुष सब प्रकार से मुझको ही भजता है।","पुरुषोत्तम के ज्ञान से सर्वज्ञता और भक्ति।"],
-["इति गुह्यतमं शास्त्रमिदमुक्तं मयानघ ।\nएतद्बुद्ध्वा बुद्धिमान्स्यात्कृतकृत्यश्च भारत ॥ २० ॥","हे निष्पाप भारत! इस प्रकार यह अति गोपनीय शास्त्र मेरे द्वारा कहा गया; इसको जानकर मनुष्य बुद्धिमान और कृतार्थ हो जाता है।","अध्याय का सार: पुरुषोत्तम के बोध से जीवन कृतार्थ होता है।"]
-];
+  <div class="toast" id="toast">श्लोक कॉपी हो गया!</div>
 
-const container=document.getElementById("verses");
-data.forEach((v,i)=>{
- const card=document.createElement("section");
- card.className="verse";
- card.dataset.search=(i+1)+" "+v.join(" ");
- card.innerHTML=`
- <h2><span>॥ श्लोक 15.${i+1} ॥</span><button class="copy-btn" onclick="copyVerse(${i})">कॉपी</button></h2>
- <div class="sanskrit">${v[0]}</div>
- <div class="meaning">
- <p><span class="label">सरल हिन्दी अर्थ:</span><br>${v[1]}</p>
- <p class="bhav"><span class="label">भावार्थ:</span> ${v[2]}</p>
- </div>`;
- container.appendChild(card);
-});
-
-function filterVerses(){
- const q=document.getElementById("search").value.trim().toLowerCase();
- document.querySelectorAll(".verse").forEach(card=>{
- card.style.display=card.dataset.search.toLowerCase().includes(q)?"block":"none";
- });
-}
-let meaningsVisible=true;
-function toggleMeanings(){
- meaningsVisible=!meaningsVisible;
- document.querySelectorAll(".meaning").forEach(el=>{
- el.classList.toggle("hidden",!meaningsVisible);
- });
-}
-function copyVerse(i){
- const v=data[i];
- const txt=`श्रीमद्भगवद्गीता 15.${i+1}\n${v[0]}\nअर्थ: ${v[1]}\nभावार्थ: ${v[2]}`;
- navigator.clipboard?.writeText(txt).catch(()=>{});
- const toast=document.getElementById("toast");
- toast.classList.add("show");
- setTimeout(()=>toast.classList.remove("show"),1800);
-}
-</script>
-</body>
-</html>
+  <script>
+    const shlokas = [
+      { n: 1, t: "संन्यास व त्याग", s: "अर्जुन उवाच ।\nसंन्यासस्य महाबाहो तत्त्वमिच्छामि वेदितुम् ।\nत्यागस्य च हृषीकेश पृथक्केशिनिषूदन ॥ १८-१ ॥", a: "अर्जुन बोले— हे महाबाहो! हे हृषीकेश! हे केशिनिषूदन! मैं संन्यास और त्याग के तत्त्व को अलग-अलग जानना चाहता हूँ।", b: "गीता के अंतिम अध्याय का आरंभ अर्जुन के इस मूलभूत प्रश्न से होता है कि वास्तविक संन्यास और त्याग में क्या अंतर है।" },
+      { n: 2, t: "संन्यास व त्याग", s: "श्रीभगवानुवाच ।\nकाम्यानां कर्मणां न्यासं संन्यासं कवयो विदुः ।\nसर्वकर्मफलत्यागं प्राहुस्त्यागं विचक्षणाः ॥ १८-२ ॥", a: "श्रीभगवान् बोले— विद्वान लोग कामनायुक्त कर्मों के त्याग को संन्यास कहते हैं, और सभी कर्मों के फलों के त्याग को त्याग कहते हैं।", b: "कामनाओं का छोड़ना संन्यास है और फल की आसक्ति छोड़ना त्याग है।" },
+      { n: 3, t: "संन्यास व त्याग", s: "त्याज्यं दोषवदित्येके कर्म प्राहुर्मनीषिणः ।\nयज्ञदानतपःकर्म न त्याज्यमिति चापरे ॥ १८-३ ॥", a: "कुछ विद्वान कहते हैं कि सभी कर्म दोषयुक्त होने से त्याज्य हैं, जबकि दूसरे कहते हैं कि यज्ञ, दान और तप रूपी कर्म कभी त्यागने योग्य नहीं हैं।", b: "कर्म के संबंध में शास्त्रों में विभिन्न मत हैं, जिनका श्रीकृष्ण अगले श्लोक में समाधान करते हैं।" },
+      { n: 4, t: "संन्यास व त्याग", s: "निश्चयं शृणु मे तत्र त्यागे भरतसत्तम ।\nत्यागो हि पुरुषव्याघ्र त्रिविधः संप्रकीर्तितः ॥ १८-४ ॥", a: "हे भरतश्रेष्ठ! उस त्याग के विषय में मेरा निश्चय सुनो। हे पुरुषव्याघ्र! त्याग तीन प्रकार का कहा गया है।", b: "गुणों के आधार पर त्याग भी सात्त्विक, राजस और तामस—तीन प्रकार का होता है।" },
+      { n: 5, t: "संन्यास व त्याग", s: "यज्ञदानतपःकर्म न त्याज्यं कार्यमेव तत् ।\nयज्ञो दानं तपश्चैव पावनानि मनीषिणाम् ॥ १८-५ ॥", a: "यज्ञ, दान और तप रूपी कर्म त्यागने योग्य नहीं हैं, उन्हें तो अवश्य करना चाहिए; क्योंकि यज्ञ, दान और तप मनीषियों को पवित्र करने वाले हैं।", b: "शुभ और कर्तव्य कर्म मनुष्य के अंतःकरण को शुद्ध करते हैं।" },
+      { n: 6, t: "संन्यास व त्याग", s: "एतान्यपि तु कर्माणि सङ्गं त्यक्त्वा फलानि च ।\nकर्तव्यानीति मे पार्थ निश्चितं मतमुत्तमम् ॥ १८-६ ॥", a: "हे पार्थ! इन यज्ञ-दान-तप आदि कर्मों को भी आसक्ति और फलों की इच्छा त्यागकर करना चाहिए—यही मेरा निश्चित और उत्तम मत है।", b: "निष्काम भाव से कर्तव्य पालन ही गीता का केंद्रीय सिद्धांत है।" },
+      { n: 7, t: "संन्यास व त्याग", s: "नियतस्य तु संन्यासः कर्मणो नोपपद्यते ।\nमोहात्तस्य परित्यागस्तामसः परिकीर्तितः ॥ १८-७ ॥", a: "नियत (कर्तव्य) कर्म का त्याग उचित नहीं है। मोहवश उसका परित्याग करना तामस त्याग कहा गया है।", b: "आलस्य या अज्ञान से अपनी जिम्मेदारियों से भागना तामस त्याग है।" },
+      { n: 8, t: "संन्यास व त्याग", s: "दुःखमित्येव यत्कर्म कायक्लेशभयात्त्यजेत् ।\nस कृत्वा राजसं त्यागं नैव त्यागफलं लभेत् ॥ १८-८ ॥", a: "सब कर्म दुःख रूप हैं—ऐसा मानकर जो शारीरिक कष्ट के भय से कर्म छोड़ देता है, वह राजस त्याग करके भी त्याग का फल नहीं पाता।", b: "कष्ट से डरकर कर्म छोड़ने से मानसिक शांति या आध्यात्मिक लाभ नहीं मिलता।" },
+      { n: 9, t: "संन्यास व त्याग", s: "कार्यमित्येव यत्कर्म नियतं क्रियतेऽर्जुन ।\nसङ्गं त्यक्त्वा फलं चैव स त्यागः सात्त्विको मतः ॥ १८-९ ॥", a: "हे अर्जुन! 'यह मेरा कर्तव्य है'—ऐसा मानकर जो नियत कर्म आसक्ति और फल त्यागकर किया जाता है, वही सात्त्विक त्याग माना गया है।", b: "सर्वोत्तम त्याग कर्म छोड़ना नहीं, बल्कि कर्म में आसक्ति छोड़ना है।" },
+      { n: 10, t: "संन्यास व त्याग", s: "न द्वेष्ट्यकुशलं कर्म कुशले नानुषज्जते ।\nत्यागी सत्त्वसमाविष्टो मेधावी छिन्नसंशयः ॥ १८-१० ॥", a: "सत्त्वगुण से युक्त, बुद्धिमान और संशयरहित त्यागी न तो अकुशल कर्म से द्वेष करता है और न ही कुशल कर्म में आसक्त होता है।", b: "सच्चा त्यागी सुख-दुख और सफलता-विफलता में सम रहता है।" },
+      { n: 11, t: "संन्यास व त्याग", s: "न हि देहभृता शक्यं त्यक्तुं कर्माण्यशेषतः ।\nयस्तु कर्मफलत्यागी स त्यागीत्यभिधीयते ॥ १८-११ ॥", a: "देहधारी मनुष्य के लिए संपूर्ण कर्मों को पूरी तरह त्यागना संभव नहीं है; इसलिए जो कर्मफल का त्यागी है, वही वास्तव में त्यागी कहलाता है।", b: "जीते-जी कर्म तो होते ही हैं, केवल फल की लालसा का त्याग ही व्यावहारिक है।" },
+      { n: 12, t: "संन्यास व त्याग", s: "अनिष्टमिष्टं मिश्रं च त्रिविधं कर्मणः फलम् ।\nभवत्यत्यागिनां प्रेत्य न तु संन्यासिनां क्वचित् ॥ १८-१२ ॥", a: "फल की इच्छा रखने वालों को मरने के बाद अनिष्ट, इष्ट और मिश्रित—तीन प्रकार के कर्मफल मिलते हैं, किंतु त्यागियों को कभी नहीं।", b: "निष्काम कर्म मनुष्य को जन्म-मृत्यु और कर्मफल के बंधन से मुक्त कर देते हैं।" },
+      { n: 13, t: "संन्यास व त्याग", s: "पञ्चैतानि महाबाहो कारणानि निबोध मे ।\nसाङ्ख्ये कृतान्ते प्रोक्तानि सिद्धये सर्वकर्मणाम् ॥ १८-१३ ॥", a: "हे महाबाहो! समस्त कर्मों की सिद्धि के लिए सांख्यशास्त्र में बताए गए इन पाँच कारणों को मुझसे जानो।", b: "किसी भी कर्म के पूर्ण होने के पीछे पाँच प्रमुख तत्व कार्य करते हैं।" },
+      { n: 14, t: "संन्यास व त्याग", s: "अधिष्ठानं तथा कर्ता करणं च पृथग्विधम् ।\nविविधाश्च पृथक्चेष्टा दैवं चैवात्र पञ्चमम् ॥ १८-१४ ॥", a: "अधिष्ठान (शरीर/स्थान), कर्ता, विभिन्न इंद्रियाँ/साधन, नाना प्रकार की चेष्टाएँ और पाँचवाँ दैव (प्रारब्ध/ईश्वरीय विधान)।", b: "सफलता केवल 'मैं' की नहीं, बल्कि इन पाँच कारणों के समन्वय से होती है।" },
+      { n: 15, t: "संन्यास व त्याग", s: "शरीरवाङ्मनोभिर्यत्कर्म प्रारभते नरः ।\nन्याय्यं वा विपरीतं वा पञ्चैते तस्य हेतवः ॥ १८-१५ ॥", a: "मनुष्य शरीर, वाणी और मन से जो भी उचित या अनुचित कर्म आरंभ करता है, उसके यही पाँच कारण होते हैं।", b: "हर मानवीय क्रिया इन्हीं पाँच घटकों के अधीन होती है।" },
+      { n: 16, t: "संन्यास व त्याग", s: "तत्रैवं सति कर्तारमात्मानं केवलं तु यः ।\nपश्यत्यकृतबुद्धित्वान्न स पश्यति दुर्मतिः ॥ १८-१६ ॥", a: "ऐसा होने पर भी जो अशुद्ध बुद्धि वाला व्यक्ति केवल अपने आप को ही कर्ता मानता है, वह मूर्ख यथार्थ को नहीं देखता।", b: "कर्तृत्व का अहंकार अज्ञान का सबसे बड़ा लक्षण है।" },
+      { n: 17, t: "संन्यास व त्याग", s: "यस्य नाहङ्कृतो भावो बुद्धिर्यस्य न लिप्यते ।\nहत्वापि स इमाँल्लोकान्न हन्ति न निबध्यते ॥ १८-१७ ॥", a: "जिसमें 'मैं कर्ता हूँ' ऐसा अहंकार नहीं है और जिसकी बुद्धि लिप्त नहीं होती, वह इन सब लोकों को मारकर भी न तो मारता है और न पाप से बँधता है।", b: "निःस्वार्थ और अहंकारशून्य होकर किया गया धर्मयुद्ध बंधनकारी नहीं होता।" },
+      { n: 18, t: "संन्यास व त्याग", s: "ज्ञानं ज्ञेयं परिज्ञाता त्रिविधा कर्मचोदना ।\nकरणं कर्म कर्तेति त्रिविधः कर्मसङ्ग्रहः ॥ १८-१८ ॥", a: "ज्ञान, ज्ञेय और परिज्ञाता—ये तीन कर्म के प्रेरक हैं; तथा करण (साधन), कर्म और कर्ता—ये तीन कर्म के संग्रह हैं।", b: "मानवीय कर्म के पीछे की मानसिक और भौतिक संरचना का संक्षिप्त विवरण यहाँ दिया गया है।" },
+      { n: 19, t: "त्रिगुणात्मक विवेक", s: "ज्ञानं कर्म च कर्ता च त्रिधैव गुणभेदतः ।\nप्रोच्यते गुणसङ्ख्याने यथावच्छृणु तान्यपि ॥ १८-१९ ॥", a: "गुणों के भेद से ज्ञान, कर्म और कर्ता भी तीन-तीन प्रकार के होते हैं—सांख्यशास्त्र में कहे गए उनको भी मुझसे सुनो।", b: "प्रकृति के तीन गुण (सत्त्व, रज, तम) हमारे ज्ञान, कर्म और स्वभाव को आकार देते हैं।" },
+      { n: 20, t: "त्रिगुणात्मक विवेक", s: "सर्वभूतेषु येनैकं भावमव्ययमीक्षते ।\nअविभक्तं विभक्तेषु तज्ज्ञानं विद्धि सात्त्विकम् ॥ १८-२० ॥", a: "जिस ज्ञान से मनुष्य सभी पृथक्-पृथक् प्राणियों में एक ही अविनाशी परमात्मभाव को समरूप से देखता है, उसे सात्त्विक ज्ञान जानो।", b: "अनेकता में एकता का दर्शन ही सच्चा सात्त्विक ज्ञान है।" },
+      { n: 21, t: "त्रिगुणात्मक विवेक", s: "पृथक्त्वेन तु यज्ज्ञानं नानाभावान्पृथग्विधान् ।\nवेत्ति सर्वेषु भूतेषु तज्ज्ञानं विद्धि राजसम् ॥ १८-२१ ॥", a: "जो ज्ञान सभी प्राणियों में अलग-अलग प्रकार के अनेक भावों को पृथक्-पृथक् देखता है, उसे राजस ज्ञान जानो।", b: "भेदभाव और स्वार्थपूर्ण दृष्टिकोण राजस ज्ञान की पहचान है।" },
+      { n: 22, t: "त्रिगुणात्मक विवेक", s: "यत्तु कृत्स्नवदेकस्मिन्कार्ये सक्तमहैतुकम् ।\nअतत्त्वार्थवदल्पं च तत्तामसमुदाहृतम् ॥ १८-२२ ॥", a: "जो ज्ञान एक ही कार्य/शरीर में संपूर्ण की तरह आसक्त है, बिना तर्क के है और तुच्छ है, उसे तामस ज्ञान कहा गया है।", b: "संकीर्ण, अंधविश्वासी और भौतिकता में डूबी समझ तामस ज्ञान है।" },
+      { n: 23, t: "त्रिगुणात्मक विवेक", s: "नियतं सङ्गरहितमरागद्वेषतः कृतम् ।\nअफलप्रेप्सुना कर्म यत्तत्सात्त्विकमुच्यते ॥ १८-२३ ॥", a: "जो नियत कर्म आसक्ति से रहित, राग-द्वेष के बिना और फल की इच्छा न रखने वाले व्यक्ति द्वारा किया जाता है, वह सात्त्विक कर्म है।", b: "निःस्वार्थ और शांत मन से किया गया कर्तव्य सात्त्विक है।" },
+      { n: 24, t: "त्रिगुणात्मक विवेक", s: "यत्तु कामेप्सुना कर्म साहङ्कारेण वा पुनः ।\nक्रियते बहुलायासं तद्राजसमुदाहृतम् ॥ १८-२४ ॥", a: "जो कर्म भोगों की कामना और अहंकार के साथ बहुत परिश्रमपूर्वक किया जाता है, उसे राजस कर्म कहा गया है।", b: "दिखावा, महत्वाकांक्षा और तनाव से भरे कर्म राजस होते हैं।" },
+      { n: 25, t: "त्रिगुणात्मक विवेक", s: "अनुबन्धं क्षयं हिंसामनवेक्ष्य च पौरुषम् ।\nमोहादारभ्यते कर्म यत्तत्तामसमुच्यते ॥ १८-२५ ॥", a: "परिणाम, हानि, हिंसा और अपनी सामर्थ्य का विचार किए बिना जो कर्म मोहवश आरंभ किया जाता है, वह तामस कर्म है।", b: "बिना सोचे-समझे दूसरों को हानि पहुँचाने वाला कर्म तामस है।" },
+      { n: 26, t: "त्रिगुणात्मक विवेक", s: "मुक्तसङ्गोऽनहंवादी धृत्युत्साहसमन्वितः ।\nसिद्ध्यसिद्ध्योर्निर्विकारः कर्ता सात्त्विक उच्यते ॥ १८-२६ ॥", a: "आसक्ति से मुक्त, अहंकार रहित, धैर्य व उत्साह से युक्त और सिद्धि-असिद्धि में निर्विकार रहने वाला कर्ता सात्त्विक कहलाता है।", b: "सच्चा कर्मयोगी सफलता में फूलता नहीं औ
