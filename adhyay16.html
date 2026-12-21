@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>श्रीमद्भगवद्गीता — अध्याय 16: दैवासुरसम्पद्विभागयोग | Bhaktirangam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-navy: #071124;
+      --bg-navy-2: #0d1d3b;
+      --card-bg: rgba(16, 33, 66, 0.88);
+      --gold: #e6be6a;
+      --gold-soft: #f5dfab;
+      --text: #f3efe6;
+      --muted: #b7c2d6;
+      --border: rgba(230, 190, 106, 0.28);
+      --accent: #38bdf8;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(230, 190, 106, 0.14), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.08), transparent 45%),
+        linear-gradient(180deg, var(--bg-navy), var(--bg-navy-2));
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.75;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 17, 36, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      text-decoration: none;
+      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a, .btn {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-family: inherit;
+    }
+
+    .nav-links a:hover, .btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
+      background: rgba(230, 190, 106, 0.12);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(230, 190, 106, 0.14), rgba(16, 33, 66, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .summary-box {
+      background: rgba(7, 17, 36, 0.62);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px 18px;
+      color: var(--text);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(7, 17, 36, 0.8);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .verses {
+      display: grid;
+      gap: 16px;
+    }
+
+    .verse-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .verse-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(230, 190, 106, 0.16);
+    }
+
+    .verse-num {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .copy-btn {
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(230, 190, 106, 0.1);
+      color: var(--gold-soft);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .copy-btn:hover {
+      background: rgba(230, 190, 106, 0.22);
+    }
+
+    .sanskrit {
+      font-family: 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif;
+      font-size: 1.24rem;
+      color: #fff6df;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .meaning-wrap.hidden {
+      display: none;
+    }
+
+    .block-label {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+
+    .hindi-meaning {
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .bhavarth {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--gold);
+      color: #071124;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.25s ease;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      .topbar, .controls, .copy-btn, .toast { display: none !important; }
+      body { background: #fff; color: #111; }
+      .verse-card, .hero { background: #fff; color: #111; border: 1px solid #ccc; box-shadow: none; }
+      .sanskrit { color: #000; }
+      .block-label, .verse-num { color: #5a3e00; }
+      .bhavarth, .subtitle { color: #333; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Bhaktirangam · गीता पुस्तकालय</a>
+      <nav class="nav-links">
+        <a href="index.html">मुखपृष्ठ</a>
+        <a href="geeta.html">गीता सूची</a>
+        <a href="adhyay15.html">← अध्याय 15</a>
+        <a href="adhyay17.html">अध्याय 17 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">श्रीमद्भगवद्गीता · षोडशोऽध्यायः (24 श्लोक)</div>
+      <h1>अध्याय 16: दैवासुरसम्पद्विभागयोग</h1>
+      <p class="subtitle">Daivasura Sampad Vibhaga Yoga — दैवी और आसुरी स्वभावों का विवेक तथा शास्त्र-विधि का महत्व</p>
+      <div class="summary-box">
+        <strong>अध्याय सार:</strong> भगवान श्रीकृष्ण इस अध्याय में मनुष्य की दो प्रवृत्तियों — <strong>दैवी सम्पद्</strong> (अभय, सत्त्वशुद्धि, सत्य, अहिंसा, क्षमा, त्याग आदि) और <strong>आसुरी सम्पद्</strong> (दम्भ, दर्प, अभिमान, क्रोध, कठोरता, अज्ञान आदि) का स्पष्ट भेद बताते हैं। दैवी गुण मुक्ति की ओर ले जाते हैं और आसुरी प्रवृत्तियाँ बन्धन में डालती हैं। अन्त में काम, क्रोध और लोभ को नरक के तीन द्वार बताते हुए शास्त्र के अनुसार कर्तव्य-अकर्तव्य का निर्णय करने का उपदेश दिया गया है।
+      </div>
+    </section>
+
+    <div class="controls">
+      <input id="searchInput" class="search-input" type="search" placeholder="श्लोक क्रमांक, संस्कृत, हिन्दी अर्थ या भावार्थ खोजें..." />
+      <button id="toggleMeaningBtn" class="btn" type="button">अर्थ/भावार्थ छुपाएँ</button>
+      <button id="printBtn" class="btn" type="button">प्रिंट / PDF</button>
+    </div>
+
+    <section id="versesContainer" class="verses"></section>
+  </main>
+
+  <div id="toast" class="toast">श्लोक कॉपी हो गया</div>
+
+  <script>
+    const verses = [
+      {
+        num: 1,
+        sanskrit: "श्रीभगवानुवाच।\nअभयं सत्त्वसंशुद्धिर्ज्ञानयोगव्यवस्थितिः।\nदानं दमश्च यज्ञश्च स्वाध्यायस्तप आर्जवम् ॥",
+        hindi: "श्रीभगवान् बोले — अभय, अन्तःकरण की शुद्धता, ज्ञानयोग में दृढ़ स्थिति, दान, इन्द्रियों का संयम, यज्ञ, स्वाध्याय, तप और सरलता।",
+        bhavarth: "दैवी सम्पद् का आरम्भ निर्भयता और मन की स्वच्छता से होता है; बाहरी कर्मों के साथ आन्तरिक संयम भी आवश्यक है।"
+      },
+      {
+        num: 2,
+        sanskrit: "अहिंसा सत्यमक्रोधस्त्यागः शान्तिरपैशुनम्।\nदया भूतेष्वलोलुप्त्वं मार्दवं ह्रीरचापलम् ॥",
+        hindi: "अहिंसा, सत्य, क्रोध का अभाव, त्याग, शान्ति, चुगली न करना, प्राणियों पर दया, लोभ का अभाव, कोमलता, लज्जा और चंचलता का त्याग।",
+        bhavarth: "ये गुण समाज और सम्बन्धों को मधुर बनाते हैं तथा साधक के चित्त को स्थिर करते हैं।"
+      },
+      {
+        num: 3,
+        sanskrit: "तेजः क्षमा धृतिः शौचमद्रोहो नातिमानिता।\nभवन्ति सम्पदं दैवीमभिजातस्य भारत ॥",
+        hindi: "हे भारत! तेज, क्षमा, धैर्य, शुचिता, द्रोह न करना और अत्यधिक अभिमान का अभाव — ये दैवी सम्पद् को प्राप्त पुरुष के लक्षण हैं।",
+        bhavarth: "सच्चा तेज अहंकार नहीं, बल्कि धर्म और सत्य पर अडिग रहने की सामर्थ्य है।"
+      },
+      {
+        num: 4,
+        sanskrit: "दम्भो दर्पोऽभिमानश्च क्रोधः पारुष्यमेव च।\nअज्ञानं चाभिजातस्य पार्थ सम्पदमासुरीम् ॥",
+        hindi: "हे पार्थ! पाखण्ड, घमण्ड, अभिमान, क्रोध, कठोरता और अज्ञान — ये आसुरी सम्पद् को प्राप्त पुरुष के लक्षण हैं।",
+        bhavarth: "आसुरी वृत्तियाँ व्यक्ति को भीतर से अशान्त और दूसरों के लिए कष्टकारी बनाती हैं।"
+      },
+      {
+        num: 5,
+        sanskrit: "दैवी सम्पद्विमोक्षाय निबन्धायासुरी मता।\nमा शुचः सम्पदं दैवीमभिजातोऽसि पाण्डव ॥",
+        hindi: "दैवी सम्पद् मुक्ति के लिए और आसुरी सम्पद् बन्धन के लिए मानी गई है। हे पाण्डव! शोक मत कर, तू दैवी सम्पद् से युक्त है।",
+        bhavarth: "भगवान् अर्जुन को आश्वस्त करते हैं कि धर्मनिष्ठ साधक को अपने स्वभाव पर सन्देह नहीं करना चाहिए।"
+      },
+      {
+        num: 6,
+        sanskrit: "द्वौ भूतसर्गौ लोकेऽस्मिन्दैव आसुर एव च।\nदैवो विस्तरशः प्रोक्त आसुरं पार्थ मे शृणु ॥",
+        hindi: "इस संसार में दो प्रकार के प्राणी-समुदाय हैं — दैव और आसुर। दैव का विस्तार से वर्णन किया गया है; हे पार्थ! अब आसुर के विषय में सुन।",
+        bhavarth: "यह वर्गीकरण किसी जाति या वर्ग का नहीं, बल्कि चित्त की वृत्तियों का विभाजन है।"
+      },
+      {
+        num: 7,
+        sanskrit: "प्रवृत्तिं च निवृत्तिं च जना न विदुरासुराः।\nन शौचं नापि चाचारो न सत्यं तेषु विद्यते ॥",
+        hindi: "आसुर स्वभाव वाले लोग प्रवृत्ति (उचित कर्म) और निवृत्ति (अनुचित कर्म से हटने) को नहीं जानते; उनमें न शुचिता, न सदाचार और न सत्य होता है।",
+        bhavarth: "विवेकहीनता के कारण आसुरी व्यक्ति सीमाएँ लाँघ जाता है।"
+      },
+      {
+        num: 8,
+        sanskrit: "असत्यमप्रतिष्ठं ते जगदाहुरनीश्वरम्।\nअपरस्परसम्भूतं किमन्यत्कामहैतुकम् ॥",
+        hindi: "वे कहते हैं कि यह जगत् असत्य, बिना आधार का और ईश्वर से रहित है; केवल स्त्री-पुरुष के संयोग से उत्पन्न है, इसके सिवा कामना ही इसका कारण है।",
+        bhavarth: "नास्तिक और भौतिकतावादी दृष्टि नैतिक उत्तरदायित्व को नकार देती है।"
+      },
+      {
+        num: 9,
+        sanskrit: "एतां दृष्टिमवष्टभ्य नष्टात्मानोऽल्पबुद्धयः।\nप्रभवन्त्युग्रकर्माणः क्षयाय जगतोऽहिताः ॥",
+        hindi: "इस दृष्टि का आश्रय लेकर नष्ट-बुद्धि और अल्पज्ञ लोग उग्र कर्म करते हुए जगत् के विनाश के लिए शत्रुवत् प्रवृत्त होते हैं।",
+        bhavarth: "अहंकार और स्वार्थ जब सीमा पार करते हैं तो समाज व प्रकृति दोनों को हानि पहुँचती है।"
+      },
+      {
+        num: 10,
+        sanskrit: "काममाश्रित्य दुष्पूरं दम्भमानमदान्विताः।\nमोहाद्गृहीत्वासद्ग्राहान्प्रवर्तन्तेऽशुचिव्रताः ॥",
+        hindi: "कभी न पूरी होने वाली कामनाओं का आश्रय लेकर, दम्भ, मान और मद से युक्त होकर, मोहवश मिथ्या आग्रहों को पकड़कर वे अपवित्र व्रतों के साथ प्रवृत्त होते हैं।",
+        bhavarth: "अतृप्त इच्छाएँ मनुष्य को गलत साधनों की ओर धकेलती हैं।"
+      },
+      {
+        num: 11,
+        sanskrit: "चिन्तामपरिमेयां च प्रलयान्तामुपाश्रिताः।\nकामोपभोगपरमा एतावदिति निश्चिताः ॥",
+        hindi: "अन्त न होने वाली और प्रलय तक चलने वाली चिन्ताओं में डूबे हुए, विषय-भोग को ही परम मानकर वे इसी को सत्य समझते हैं।",
+        bhavarth: "भोग को जीवन का अन्तिम लक्ष्य मानने वाला व्यक्ति सदा भय और चिन्ता में रहता है।"
+      },
+      {
+        num: 12,
+        sanskrit: "आशापाशशतैर्बद्धाः कामक्रोधपरायणाः।\nईहन्ते कामभोगार्थमन्यायेनार्थसञ्चयान् ॥",
+        hindi: "आशा के सैकड़ों बन्धनों से बँधे, काम और क्रोध के अधीन होकर वे भोगों के लिए अन्याय से धन संचय करने की चेष्टा करते हैं।",
+        bhavarth: "अधर्म से अर्जित सम्पत्ति कभी वास्तविक शान्ति नहीं दे सकती।"
+      },
+      {
+        num: 13,
+        sanskrit: "इदमद्य मया लब्धमिमं प्राप्स्ये मनोरथम्।\nइदमस्तीदमपि मे भविष्यति पुनर्धनम् ॥",
+        hindi: "वे सोचते हैं — यह आज मैंने पा लिया, यह मनोरथ अब पूरा करूँगा, यह धन मेरे पास है और यह आगे भी मिल जाएगा।",
+        bhavarth: "स्वार्थ-केन्द्रित मन की महत्त्वाकांक्षाएँ कभी पूर्ण नहीं होतीं।"
+      },
+      {
+        num: 14,
+        sanskrit: "असौ मया हतः शत्रुर्हनिष्ये चापरानपि।\nईश्वरोऽहमहं भोगी सिद्धोऽहं बलवान्सुखी ॥",
+        hindi: "यह शत्रु मैंने मार दिया और दूसरों को भी मार डालूँगा; मैं ही ईश्वर हूँ, मैं ही भोगने वाला हूँ, मैं सिद्ध, बलवान् और सुखी हूँ।",
+        bhavarth: "आत्म-केन्द्रित अहंकार व्यक्ति को स्वयं के सामर्थ्य का भ्रम दे देता है।"
+      },
+      {
+        num: 15,
+        sanskrit: "आढ्योऽभिजनवानस्मि कोऽन्योऽस्ति सदृशो मया।\nयक्ष्ये दास्यामि मोदिष्य इत्यज्ञानविमोहिताः ॥",
+        hindi: "मैं धनी और कुलीन हूँ, मेरे समान कौन है? मैं यज्ञ करूँगा, दान दूँगा और आनन्द मनाऊँगा — अज्ञान से मोहित होकर वे ऐसा कहते हैं।",
+        bhavarth: "दान और यज्ञ भी यदि अहंकार के लिए हों तो वे शुद्धि नहीं देते।"
+      },
+      {
+        num: 16,
+        sanskrit: "अनेकचित्तविभ्रान्ता मोहजालसमावृताः।\nप्रसक्ताः कामभोगेषु पतन्ति नरकेऽशुचौ ॥",
+        hindi: "अनेक प्रकार के विचारों से भ्रमित, मोह के जाल में फँसे और काम-भोगों में आसक्त लोग अपवित्र नरक में गिरते हैं।",
+        bhavarth: "असंयम और भ्रम अन्ततः पतन का कारण बनते हैं।"
+      },
+      {
+        num: 17,
+        sanskrit: "आत्मसम्भाविताः स्तब्धा धनमानमदान्विताः।\nयजन्ते नामयज्ञैस्ते दम्भाभिविधिपूर्वकम् ॥",
+        hindi: "स्वयं को बड़ा मानने वाले, अकड़े हुए, धन और मान के मद से भरे लोग केवल नाममात्र के यज्ञ पाखण्डपूर्वक तथा विधि के विरुद्ध करते हैं।",
+        bhavarth: "दिखावे का धर्म आन्तरिक परिवर्तन नहीं लाता।"
+      },
+      {
+        num: 18,
+        sanskrit: "अहङ्कारं बलं दर्पं कामं क्रोधं च संश्रिताः।\nमामात्मपरदेहेषु प्रद्विषन्तोऽभ्यसूयकाः ॥",
+        hindi: "अहंकार, बल, घमण्ड, काम और क्रोध का आश्रय लेकर, अपने और दूसरों के शरीर में स्थित मुझ परमात्मा से द्वेष करने वाले वे निन्दक होते हैं।",
+        bhavarth: "सच्ची भक्ति अहंकार के समाप्त होने पर ही प्रकट होती है।"
+      },
+      {
+        num: 19,
+        sanskrit: "तानहं द्विषतः क्रूरान्संसारेषु नराधमान्।\nक्षिपाम्यजस्रमशुभानासुरीष्वेव योनिषु ॥",
+        hindi: "उन द्वेष करने वाले, क्रूर और अशुभ कर्मों वाले अधम मनुष्यों को मैं संसार में निरन्तर आसुरी योनियों में ही डालता हूँ।",
+        bhavarth: "कर्म का नियम प्रत्येक जीव को उसकी प्रवृत्ति के अनुरूप गति देता है।"
+      },
+      {
+        num: 20,
+        sanskrit: "आसुरीं योनिमापन्ना मूढा जन्मनि जन्मनि।\nमामप्राप्यैव कौन्तेय ततो यान्त्यधमां गतिम् ॥",
+        hindi: "हे कुन्तीपुत्र! जन्म-जन्म में आसुरी योनि को प्राप्त वे मूढ़ मुझे न पाकर उससे भी नीच गति को प्राप्त होते हैं।",
+        bhavarth: "अज्ञान और अहंकार से मुक्त हुए बिना परम लक्ष्य की प्राप्ति सम्भव नहीं है।"
+      },
+      {
+        num: 21,
+        sanskrit: "त्रिविधं नरकस्येदं द्वारं नाशनमात्मनः।\nकामः क्रोधस्तथा लोभस्तस्मादेतत्त्रयं त्यजेत् ॥",
+        hindi: "आत्मा का नाश करने वाले नरक के ये तीन द्वार हैं — काम, क्रोध और लोभ; इसलिए इन तीनों का त्याग कर देना चाहिए।",
+        bhavarth: "यह अध्याय का सबसे व्यावहारिक सूत्र है: संयम के लिए इन तीन विकारों को रोकना अनिवार्य है।"
+      },
+      {
+        num: 22,
+        sanskrit: "एतैर्विमुक्तः कौन्तेय तमोद्वारैस्त्रिभिर्नरः।\nआचरत्यात्मनः श्रेयस्ततो याति परां गतिम् ॥",
+        hindi: "हे कौन्तेय! इन तीनों अज्ञान के द्वारों से मुक्त पुरुष अपना कल्याण करने वाला आचरण करता है और उससे परम गति को प्राप्त होता है।",
+        bhavarth: "विकारों से मुक्ति ही आत्मोन्नति और शान्ति का मार्ग खोलती है।"
+      },
+      {
+        num: 23,
+        sanskrit: "यः शास्त्रविधिमुत्सृज्य वर्तते कामकारतः।\nन स सिद्धिमवाप्नोति न सुखं न परां गतिम् ॥",
+        hindi: "जो शास्त्र की विधि को छोड़कर अपनी इच्छा के अनुसार आचरण करता है, वह न सिद्धि पाता है, न सुख और न परम गति।",
+        bhavarth: "स्वेच्छाचार के स्थान पर विवेक और शास्त्र-मर्यादा का पालन आवश्यक है।"
+      },
+      {
+        num: 24,
+        sanskrit: "तस्माच्छास्त्रं प्रमाणं ते कार्याकार्यव्यवस्थितौ।\nज्ञात्वा शास्त्रविधानोक्तं कर्म कर्तुमिहार्हसि ॥",
+        hindi: "इसलिए कर्तव्य और अकर्तव्य की व्यवस्था में शास्त्र ही तेरा प्रमाण है; शास्त्र के विधान से कहे गए कर्म को जानकर तू यहाँ कर्म करने योग्य है।",
+        bhavarth: "अध्याय का समापन इस स्पष्ट संदेश पर होता है कि निर्णय का आधार मनमानी नहीं, बल्कि प्रमाणित मर्यादा होनी चाहिए।"
+      }
+    ];
+
+    const container = document.getElementById("versesContainer");
+    const searchInput = document.getElementById("searchInput");
+    const toggleMeaningBtn = document.getElementById("toggleMeaningBtn");
+    const printBtn = document.getElementById("printBtn");
+    const toast = document.getElementById("toast");
+    let meaningsVisible = true;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function renderVerses(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const filtered = verses.filter(v =>
+        String(v.num).includes(q) ||
+        v.sanskrit.toLowerCase().includes(q) ||
+        v.hindi.toLowerCase().includes(q) ||
+        v.bhavarth.toLowerCase().includes(q)
+      );
+
+      container.innerHTML = filtered.map(v => `
+        <article class="verse-card">
+          <div class="verse-header">
+            <span class="verse-num">श्लोक ${v.num}</span>
+            <button class="copy-btn" type="button" data-copy="${v.num}">कॉपी करें</button>
+          </div>
+          <div class="sanskrit">${v.sanskrit}</div>
+          <div class="meaning-wrap ${meaningsVisible ? "" : "hidden"}">
+            <div class="block-label">हिन्दी अर्थ</div>
+            <div class="hindi-meaning">${v.hindi}</div>
+            <div class="block-label">भावार्थ</div>
+            <div class="bhavarth">${v.bhavarth}</div>
+          </div>
+        </article>
+      `).join("") || `<p style="color:var(--muted)">कोई श्लोक नहीं मिला।</p>`;
+
+      document.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const v = verses.find(item => item.num === Number(btn.dataset.copy));
+          if (!v) return;
+          const text = `श्रीमद्भगवद्गीता 16.${v.num}\n\n${v.sanskrit}\n\nअर्थ: ${v.hindi}\nभावार्थ: ${v.bhavarth}`;
+          navigator.clipboard?.writeText(text);
+          showToast(`श्लोक ${v.num} कॉपी हो गया`);
+        });
+      });
+    }
+
+    searchInput.addEventListener("input", e => renderVerses(e.target.value));
+    toggleMeaningBtn.addEventListener("click", () => {
+      meaningsVisible = !meaningsVisible;
+      toggleMeaningBtn.textContent = meaningsVisible ? "अर्थ/भावार्थ छुपाएँ" : "अर्थ/भावार्थ दिखाएँ";
+      renderVerses(searchInput.value);
+    });
+    printBtn.addEventListener("click", () => window.print());
+
+    renderVerses();
+  </script>
+</body>
+</html>
