@@ -1,118 +1,216 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#5b2618">
-<title>Bhaktirangam | Global Sanatan Digital Library</title>
-<style>
-:root{--bg:#fffaf2;--ink:#2b211c;--muted:#75665d;--brand:#7b2f1d;--gold:#d69b35;--card:#fff;--line:#eadcc9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;line-height:1.6}
-header{background:linear-gradient(135deg,#4b1e16,#8c3c20);color:#fff;padding:30px 18px 25px;text-align:center}
-header h1{margin:0;font-size:clamp(25px,5vw,40px)}header p{margin:8px auto 0;max-width:760px;color:#f6e4cf}
-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav a{color:var(--brand);text-decoration:none;font-weight:650;padding:5px 9px}
-main{max-width:1100px;margin:auto;padding:20px 15px 50px}
-.notice{background:#fff2d9;border:1px solid #e8c987;border-radius:12px;padding:13px 15px;margin:12px 0 20px}
-.search{display:flex;gap:8px;margin:18px 0}.search input{flex:1;min-width:0;padding:13px;border:1px solid #d9c8b5;border-radius:10px;font:inherit}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 3px 12px #4b1e1608}
-.card h3{margin:0 0 6px;color:var(--brand);font-size:18px}.card p{margin:5px 0;color:var(--muted);font-size:14px}
-.tag{display:inline-block;background:#f6ead8;color:#75401e;padding:3px 8px;border-radius:30px;font-size:12px;margin-top:8px}
-h2{color:var(--brand);margin:28px 0 12px}.section{scroll-margin-top:70px}
-.entry{padding:16px;border-left:4px solid var(--gold);background:#fff;border-radius:10px;margin:12px 0}
-.sanskrit{font-size:19px;font-weight:650;color:#4d2418}.meaning{margin-top:8px}
-footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line);font-size:13px}
-button{border:0;background:var(--brand);color:white;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer}
-small{color:var(--muted)}.empty{display:none;padding:20px;text-align:center;color:var(--muted)}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhaktirangam Global Sanatan Digital Library</title>
+  <meta name="description" content="Bhaktirangam Global Sanatan Digital Library — सनातन धर्मग्रंथों, दर्शन, ज्योतिष और भक्ति साहित्य का डिजिटल ज्ञानकोश।">
+  <style>
+    :root {
+      --brown: #542b18;
+      --saffron: #a6531d;
+      --gold: #d6a64f;
+      --cream: #fff9ee;
+      --paper: #fffdf8;
+      --ink: #33271e;
+      --muted: #75695e;
+      --line: #eadcc8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: system-ui, "Noto Sans Devanagari", "Mangal", sans-serif;
+      line-height: 1.65;
+    }
+    header {
+      color: white;
+      text-align: center;
+      padding: 34px 16px 28px;
+      background: linear-gradient(135deg, #472313, #7b3c1b 65%, #a6531d);
+    }
+    .brand-mark { font-size: 36px; margin-bottom: 5px; }
+    header h1 { margin: 0; font-size: clamp(24px, 5vw, 36px); }
+    header p { margin: 8px auto 0; max-width: 720px; color: #ffead0; }
+    .top-note {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 5px 12px;
+      border: 1px solid #d6a64f;
+      border-radius: 30px;
+      color: #ffe6b8;
+      font-size: 13px;
+    }
+    main { max-width: 1050px; margin: auto; padding: 18px 14px 45px; }
+    .intro {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 18px;
+      margin: 4px 0 18px;
+    }
+    .intro h2 { margin: 0 0 5px; color: var(--brown); font-size: 21px; }
+    .intro p { margin: 0; color: var(--muted); }
+    .search-wrap { margin: 18px 0; }
+    #search {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid #d9c7ae;
+      border-radius: 11px;
+      background: white;
+      color: var(--ink);
+      font-size: 16px;
+      outline-color: var(--gold);
+    }
+    .section-title {
+      margin: 25px 2px 12px;
+      color: var(--brown);
+      font-size: 21px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 13px;
+    }
+    .card-link { color: inherit; text-decoration: none; display: block; }
+    .card {
+      height: 100%;
+      padding: 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .card-link:active .card { transform: scale(.985); }
+    .card-link:hover .card { border-color: var(--gold); }
+    .card h3 { margin: 0 0 6px; color: var(--brown); font-size: 18px; }
+    .card p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: #f6ead6;
+      color: #78421f;
+      font-size: 12px;
+    }
+    .card.disabled { opacity: .82; }
+    .card.disabled .tag { background: #eee9e1; color: #70665c; }
+    #empty { display: none; color: var(--muted); padding: 18px; text-align: center; }
+    footer {
+      background: #3f2417;
+      color: #f8e8d3;
+      text-align: center;
+      padding: 22px 14px;
+      font-size: 13px;
+    }
+    footer p { margin: 4px 0; }
+  </style>
 </head>
 <body>
-<header>
-<h1>भक्तिरंगम्</h1>
-<p>Bhaktirangam Global Sanatan Digital Library</p>
-<p>प्रमाण-आधारित सनातन ज्ञानकोश — मूल पाठ, हिन्दी अर्थ, भावार्थ और संदर्भ सहित</p>
-</header>
-<nav>
-<a href="#library">ग्रन्थ-संग्रह</a><a href="#sample">नमूना अध्ययन</a><a href="#policy">प्रमाण नीति</a><a href="#about">परिचय</a>
-</nav>
-<main>
-<div class="notice"><strong>महत्वपूर्ण:</strong> यह पूरी वेबसाइट-फाइल और पुस्तकालय का ढाँचा है। सभी ग्रन्थों के सम्पूर्ण श्लोक/पाठ इसमें अभी भरे हुए नहीं हैं। जहाँ मूल पाठ और स्रोत की जाँच नहीं हुई है, वहाँ सामग्री को प्रमाणित बताकर नहीं दिखाया गया है।</div>
-<section id="library" class="section">
-<h2>ग्रन्थ एवं अध्ययन विभाग</h2>
-<div class="search"><input id="q" type="search" placeholder="ग्रन्थ या विषय खोजें…"><button id="clear">साफ़ करें</button></div>
-<div class="grid" id="catalog"></div><div class="empty" id="empty">कोई मिलान नहीं मिला। दूसरा शब्द खोजें।</div>
-</section>
-<section id="sample" class="section">
-<h2>अध्ययन प्रारूप — नमूना</h2>
-<div class="entry">
-<div><strong>श्रीमद्भगवद्गीता — अध्याय २, श्लोक ४७</strong></div>
-<div class="sanskrit">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥</div>
-<div class="meaning"><strong>हिन्दी अर्थ:</strong> तुम्हारा अधिकार केवल कर्म करने में है, उसके फलों में कभी नहीं। तुम कर्मफल को ही अपना उद्देश्य मत बनाओ और तुम्हारी आसक्ति अकर्मण्यता में भी न हो।</div>
-<small>सन्दर्भ: श्रीमद्भगवद्गीता २.४७। पाठ/अर्थ को प्रकाशित संस्करण से मिलाकर अंतिम सम्पादकीय जाँच करें।</small>
-</div>
-<div class="entry">
-<strong>हर ग्रन्थ की प्रविष्टि में प्रस्तावित विवरण</strong>
-<p>मूल संस्कृत/प्राकृत पाठ · लिप्यन्तरण · पदच्छेद · अन्वय · शब्दार्थ · हिन्दी अनुवाद · भावार्थ · टीका/व्याख्या · ग्रन्थ/अध्याय/श्लोक · संस्करण/सम्पादक/प्रकाशक · पृष्ठ/URL · सत्यापन स्थिति।</p>
-</div>
-</section>
-<section id="policy" class="section">
-<h2>प्रमाण एवं सम्पादकीय नीति</h2>
-<div class="card">
-<ul>
-<li>बिना प्रमाण के कोई श्लोक, मन्त्र, उद्धरण या ग्रन्थ-सन्दर्भ नहीं गढ़ा जाएगा।</li>
-<li>मूल पाठ, शब्दार्थ, हिन्दी अनुवाद और भावार्थ अलग-अलग रखे जाएँगे।</li>
-<li>हर प्रविष्टि में सम्भव हो तो ग्रन्थ, स्कन्ध/अध्याय, श्लोक संख्या और प्रकाशित संस्करण दिया जाएगा।</li>
-<li>स्रोत की पुष्टि न होने पर स्पष्ट रूप से “सत्यापन शेष” लिखा जाएगा।</li>
-<li>पाठभेद होने पर अलग-अलग पाठ और उनके स्रोत दर्ज किए जाएँगे।</li>
-<li>“देवी पुराण” जैसे नामों की ग्रन्थ-पहचान और संस्करण पहले प्रमाणित किए जाएँगे।</li>
-<li>यह संग्रह अध्ययन-सहायक है; परम्परागत आचार्य-टीकाओं और मूल संस्करणों का स्थानापन्न नहीं।</li>
-</ul>
-</div>
-</section>
-<section id="about" class="section">
-<h2>इस डिजिटल पुस्तकालय के विषय</h2>
-<p>इस परियोजना का उद्देश्य भारतीय सनातन वाङ्मय, भक्ति-परम्परा, दर्शन, ज्योतिष, कर्मकाण्ड और साधना-साहित्य को व्यवस्थित, खोजयोग्य और संदर्भ-सहित प्रस्तुत करना है। चारों वेद इस परियोजना के वर्तमान दायरे में शामिल नहीं हैं।</p>
-</section>
-</main>
-<footer>© Bhaktirangam Global Sanatan Digital Library · ज्ञान, भक्ति और प्रमाण</footer>
-<script>
-const categories = [
-["श्रीमद्भगवद्गीता","सम्पूर्ण १८ अध्याय; श्लोक, हिन्दी अर्थ, भावार्थ और टीका।","ग्रन्थ"],
-["महाभारत","पर्ववार अध्ययन; मूल श्लोक, हिन्दी अनुवाद और प्रसंग।","इतिहास"],
-["श्रीमद्भागवत महापुराण","१२ स्कन्ध; अध्याय एवं श्लोकवार पाठ, अर्थ और कथा-प्रसंग।","महापुराण"],
-["भक्तमाल","भक्तमाल के छप्पय/पद, पाठभेद, हिन्दी अर्थ और भक्त-परिचय।","भक्ति"],
-["भक्त चरित्र","प्रमुख भक्तों, सन्तों और आचार्यों के जीवन, साधना और उपदेश।","जीवनियाँ"],
-["सम्पूर्ण ज्योतिष","सिद्धान्त, संहिता, होरा, गणित, जातक, प्रश्न, मुहूर्त और अन्य अंग।","शास्त्र"],
-["वेदान्त","उपनिषद्-आधारित विचार, ब्रह्मसूत्र, प्रमुख भाष्य और सम्प्रदाय।","दर्शन"],
-["अठारह महापुराण","१८ महापुराणों की सूची, परिचय, प्रमाणित पाठ और हिन्दी अर्थ।","पुराण"],
-["कर्मकाण्ड","संस्कार, नित्य-नैमित्तिक कर्म, पूजा-विधान और श्रौत/स्मार्त संदर्भ।","अनुष्ठान"],
-["देवीभागवत महापुराण","स्कन्धवार पाठ, देवी-माहात्म्य, श्लोक और हिन्दी अर्थ।","शाक्त"],
-["देवी पुराण","ग्रन्थ-पहचान, संस्करण और पाठ की पुष्टि के बाद सामग्री।","शाक्त"],
-["वाल्मीकि रामायण","काण्डवार मूल श्लोक, अनुवाद, प्रसंग और टीका।","इतिहास"],
-["श्रीरामचरितमानस","काण्डवार चौपाई-दोहा, अर्थ, भावार्थ और सन्दर्भ।","भक्ति"],
-["उपनिषद्","प्रमुख उपनिषदों के मन्त्र, पदच्छेद, अर्थ और भाष्य।","दर्शन"],
-["स्तोत्र एवं सहस्रनाम","प्रमाणित स्तोत्र-पाठ, विनियोग जहाँ स्रोत-सिद्ध हो, अर्थ और फलश्रुति।","उपासना"],
-["मन्त्र एवं उपासना","मन्त्र-स्रोत, परम्परा, अर्थ और साधना-संबंधी सावधानियाँ।","उपासना"],
-["षड्दर्शन","न्याय, वैशेषिक, सांख्य, योग, मीमांसा और वेदान्त।","दर्शन"],
-["स्मृति एवं धर्मशास्त्र","मनुस्मृति आदि ग्रन्थों का सन्दर्भ-सहित अध्ययन और पाठभेद।","धर्म"],
-["आगम एवं तन्त्र","शैव, शाक्त, वैष्णव आगम-तन्त्र परम्पराओं का प्रमाण-आधारित परिचय।","शास्त्र"],
-["संस्कृत अध्ययन","वर्ण, व्याकरण, सन्धि, समास, धातु, छन्द और अनुवाद-अभ्यास।","शिक्षा"],
-["सनातन संस्कृति एवं धर्म","आचार, पर्व, तीर्थ, परम्परा और सांस्कृतिक इतिहास।","संस्कृति"],
-["भगवान की लीलाएँ","कृष्ण, राम, शिव, देवी और अन्य अवतार/देव-लीला के स्रोत-सहित प्रसंग।","लीला"],
-["रोचक धार्मिक कथाएँ","शास्त्रीय स्रोत के साथ प्रेरक एवं शिक्षाप्रद कथाएँ।","कथा"],
-["सन्त एवं आचार्य","आचार्यों की परम्परा, ग्रन्थ, सिद्धान्त और जीवन-परिचय।","परम्परा"]
-];
-const catalog=document.getElementById("catalog"), q=document.getElementById("q"), empty=document.getElementById("empty");
-function render(){
- const term=q.value.trim().toLocaleLowerCase("hi");
- const matches=categories.filter(x=>x.join(" ").toLocaleLowerCase("hi").includes(term));
- catalog.innerHTML=matches.map(x=>`<article class="card"><h3>${x[0]}</h3><p>${x[1]}</p><span class="tag">${x[2]}</span></article>`).join("");
- empty.style.display=matches.length?"none":"block";
-}
-q.addEventListener("input",render);
-document.getElementById("clear").addEventListener("click",()=>{q.value="";render();q.focus()});
-render();
-</script>
+  <header>
+    <div class="brand-mark">ॐ</div>
+    <h1>Bhaktirangam</h1>
+    <p>Global Sanatan Digital Library</p>
+    <div class="top-note">सनातन ज्ञान • भक्ति • दर्शन • संस्कृति</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>सनातन ज्ञानकोश में आपका स्वागत है</h2>
+      <p>यह पुस्तकालय धर्मग्रंथों, श्लोकों, हिन्दी अर्थों, भक्त-चरित्रों, दर्शन और ज्योतिष के अध्ययन के लिए विकसित किया जा रहा है। सामग्री को स्रोत और प्रमाण के साथ क्रमशः जोड़ा जाएगा।</p>
+    </section>
+
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="ग्रंथ या विषय खोजें…" aria-label="ग्रंथ या विषय खोजें">
+    </div>
+
+    <h2 class="section-title">प्रमुख ग्रंथ</h2>
+    <section class="grid" id="mainCatalog">
+      <a class="card-link" href="geeta.html">
+        <article class="card">
+          <h3>श्रीमद्भगवद्गीता</h3>
+          <p>अध्याय, संस्कृत श्लोक और हिन्दी अर्थ सहित।</p>
+          <span class="tag">पुस्तक खोलें</span>
+        </article>
+      </a>
+      <a class="card-link" href="adhyay2.html">
+        <article class="card">
+          <h3>गीता — अध्याय 2</h3>
+          <p>सांख्ययोग: अध्याय का अलग अध्ययन पृष्ठ।</p>
+          <span class="tag">अध्याय खोलें</span>
+        </article>
+      </a>
+      <article class="card disabled">
+        <h3>श्रीमद्भागवत महापुराण</h3>
+        <p>स्कन्ध, अध्याय, श्लोक और हिन्दी अर्थ।</p>
+        <span class="tag">शीघ्र उपलब्ध होगा</span>
+      </article>
+      <article class="card disabled">
+        <h3>महाभारत</h3>
+        <p>पर्वानुसार मूल श्लोक और हिन्दी अर्थ।</p>
+        <span class="tag">शीघ्र उपलब्ध होगा</span>
+      </article>
+      <article class="card disabled">
+        <h3>वाल्मीकि रामायण</h3>
+        <p>काण्ड, सर्ग, श्लोक और हिन्दी अर्थ।</p>
+        <span class="tag">शीघ्र उपलब्ध होगा</span>
+      </article>
+      <article class="card disabled">
+        <h3>रामचरितमानस</h3>
+        <p>काण्ड, दोहा, चौपाई और भावार्थ।</p>
+        <span class="tag">शीघ्र उपलब्ध होगा</span>
+      </article>
+      <article class="card disabled">
+        <h3>18 महापुराण</h3>
+        <p>पुराणों का परिचय, प्रमाणित पाठ और अर्थ।</p>
+        <span class="tag">शीघ्र उपलब्ध होगा</span>
+      </article>
+      <article class="card disabled">
+        <h3>देवी भागवत</h3>
+        <p>देवी-माहात्म्य, आख्यान और शास्त्रीय संदर्भ।</p>
+        <span class="tag">शीघ्र उपलब्ध होगा</span>
+      </article>
+      <article class="card disabled">
+        <h3>भक्तमाल</h3>
+        <p>छप्पय, पद, भक्त-चरित्र और अर्थ।</p>
+        <span class="tag">शीघ्र उपलब्ध होगा</span>
+      </article>
+    </section>
+
+    <h2 class="section-title">अध्ययन के अन्य विभाग</h2>
+    <section class="grid" id="otherCatalog">
+      <article class="card disabled"><h3>ज्योतिष</h3><p>सिद्धान्त, होरा, संहिता और ज्योतिष के विविध अंग।</p><span class="tag">शीघ्र उपलब्ध होगा</span></article>
+      <article class="card disabled"><h3>वेदान्त एवं दर्शन</h3><p>उपनिषद्, ब्रह्मसूत्र और भारतीय दर्शन परंपराएँ।</p><span class="tag">शीघ्र उपलब्ध होगा</span></article>
+      <article class="card disabled"><h3>कर्मकाण्ड</h3><p>संस्कार, पूजा-विधान और अनुष्ठान-संबंधी अध्ययन।</p><span class="tag">शीघ्र उपलब्ध होगा</span></article>
+      <article class="card disabled"><h3>स्तुति एवं सहस्रनाम</h3><p>स्तोत्र, कवच, अष्टक और सहस्रनाम।</p><span class="tag">शीघ्र उपलब्ध होगा</span></article>
+      <article class="card disabled"><h3>मन्त्र एवं उपासना</h3><p>परंपरा, ग्रंथ-संदर्भ और साधना का शास्त्रीय परिचय।</p><span class="tag">शीघ्र उपलब्ध होगा</span></article>
+      <article class="card disabled"><h3>भक्त चरित्र</h3><p>संतों, आचार्यों और भक्तों के जीवन-प्रसंग।</p><span class="tag">शीघ्र उपलब्ध होगा</span></article>
+    </section>
+    <p id="empty">आपकी खोज से मिलता-जुलता कोई विभाग नहीं मिला।</p>
+  </main>
+
+  <footer>
+    <p><strong>Bhaktirangam Global Sanatan Digital Library</strong></p>
+    <p>अध्ययन, संदर्भ और भक्ति के लिए समर्पित डिजिटल प्रयास।</p>
+    <p>ॐ तत्सत्</p>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("search");
+    const cards = Array.from(document.querySelectorAll(".card"));
+    const empty = document.getElementById("empty");
+
+    searchInput.addEventListener("input", function () {
+      const query = this.value.trim().toLocaleLowerCase("hi");
+      let visible = 0;
+      cards.forEach(function (card) {
+        const match = card.innerText.toLocaleLowerCase("hi").includes(query);
+        card.parentElement ? card.parentElement.style.display = match ? "" : "none" : card.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      empty.style.display = visible === 0 ? "block" : "none";
+    });
+  </script>
 </body>
 </html>
