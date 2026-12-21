@@ -1,476 +1,145 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>श्रीमद्भगवद्गीता — अध्याय 15 (पुरुषोत्तमयोगः) | भक्तिरंगम</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-dark: #080c18;
-      --bg-card: #0f1629;
-      --bg-card-hover: #151e36;
-      --gold: #d4af37;
-      --gold-light: #f5d76e;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border-gold: rgba(212, 175, 55, 0.28);
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: radial-gradient(circle at top, #131b33 0%, var(--bg-dark) 55%);
-      color: var(--text-main);
-      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
-      line-height: 1.75;
-      min-height: 100vh;
-    }
-
-    a {
-      color: var(--gold-light);
-      text-decoration: none;
-    }
-
-    /* Header & Navbar */
-    .navbar {
-      background: rgba(8, 12, 24, 0.92);
-      border-bottom: 1px solid var(--border-gold);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 12px 20px;
-    }
-
-    .nav-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      font-family: 'Noto Serif Devanagari', serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      letter-spacing: 0.4px;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .nav-links a {
-      font-size: 0.88rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      color: var(--text-main);
-      transition: all 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      background: var(--gold);
-      color: #080c18;
-      border-color: var(--gold);
-    }
-
-    /* Hero Banner */
-    .hero {
-      max-width: 1120px;
-      margin: 28px auto 20px;
-      padding: 36px 24px;
-      text-align: center;
-      background: linear-gradient(145deg, rgba(21, 30, 54, 0.95), rgba(15, 22, 41, 0.95));
-      border: 1px solid var(--border-gold);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-size: 0.85rem;
-      color: var(--gold-light);
-      border: 1px solid var(--border-gold);
-      padding: 4px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      background: rgba(212, 175, 55, 0.08);
-    }
-
-    .hero h1 {
-      font-family: 'Noto Serif Devanagari', serif;
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
-      color: var(--gold-light);
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      max-width: 760px;
-      margin: 0 auto;
-      font-size: 0.98rem;
-    }
-
-    /* Controls */
-    .controls {
-      max-width: 1120px;
-      margin: 0 auto 20px;
-      padding: 0 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .control-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      padding: 14px;
-      border-radius: 14px;
-    }
-
-    .search-box {
-      flex: 1 1 260px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-gold);
-      background: var(--bg-dark);
-      color: var(--text-main);
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .search-box:focus {
-      border-color: var(--gold-light);
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-gold);
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--gold-light);
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      background: var(--gold);
-      color: #080c18;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-    }
-
-    .filter-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      background: var(--bg-card);
-      color: var(--text-main);
-      cursor: pointer;
-      font-size: 0.84rem;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #080c18;
-      font-weight: 600;
-      border-color: transparent;
-    }
-
-    .stats {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    /* Shloka Grid */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto 48px;
-      padding: 0 16px;
-      display: grid;
-      gap: 18px;
-    }
-
-    .shloka-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .shloka-card:hover {
-      background: var(--bg-card-hover);
-      transform: translateY(-2px);
-    }
-
-    .shloka-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed rgba(212, 175, 55, 0.25);
-    }
-
-    .shloka-badge {
-      font-weight: 600;
-      color: var(--gold-light);
-      font-size: 0.95rem;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--border-gold);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .topic-tag {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .copy-btn {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-gold);
-      background: transparent;
-      color: var(--gold-light);
-      cursor: pointer;
-      font-size: 0.82rem;
-      transition: all 0.2s ease;
-    }
-
-    .copy-btn:hover {
-      background: var(--gold);
-      color: #080c18;
-    }
-
-    .sanskrit {
-      font-family: 'Noto Serif Devanagari', serif;
-      font-size: 1.28rem;
-      color: var(--gold-light);
-      text-align: center;
-      line-height: 2;
-      margin-bottom: 14px;
-      white-space: pre-line;
-      background: rgba(8, 12, 24, 0.55);
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.15);
-    }
-
-    .meaning-block {
-      display: grid;
-      gap: 10px;
-    }
-
-    .hide-meaning .meaning-block {
-      display: none;
-    }
-
-    .arth, .bhavarth {
-      font-size: 0.96rem;
-      color: var(--text-main);
-    }
-
-    .label {
-      color: var(--gold);
-      font-weight: 600;
-      margin-right: 4px;
-    }
-
-    .bhavarth {
-      color: #cbd5e1;
-      background: rgba(212, 175, 55, 0.05);
-      border-left: 3px solid var(--gold);
-      padding: 10px 14px;
-      border-radius: 0 10px 10px 0;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #080c18;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-      opacity: 0;
-      transition: all 0.3s ease;
-      z-index: 999;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 26px 16px;
-      border-top: 1px solid var(--border-gold);
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      background: rgba(8, 12, 24, 0.9);
-    }
-
-    footer strong {
-      color: var(--gold-light);
-    }
-
-    @media print {
-      body { background: #fff; color: #000; }
-      .navbar, .controls, .copy-btn, .toast { display: none !important; }
-      .hero, .shloka-card {
-        background: #fff !important;
-        color: #000 !important;
-        border: 1px solid #ccc !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-      }
-      .sanskrit { color: #000 !important; background: #f8f8f8 !important; border: 1px solid #ddd !important; }
-      .hero h1, .shloka-badge, .label { color: #000 !important; }
-      .bhavarth { color: #222 !important; background: #f5f5f5 !important; border-left: 3px solid #555 !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<meta name="description" content="श्रीमद्भगवद्गीता पञ्चदश अध्याय — पुरुषोत्तमयोग। 20 संस्कृत श्लोक, सरल हिन्दी अर्थ और भावार्थ।">
+<title>पञ्चदश अध्याय — पुरुषोत्तमयोग | Bhaktirangam</title>
+<style>
+:root{--bg:#101b2d;--panel:#192941;--gold:#e7bd69;--text:#f5f0e5;--muted:#c5cbd5;--line:#35445a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Noto Serif Devanagari",serif;line-height:1.8}
+header{text-align:center;padding:30px 16px 22px;background:linear-gradient(135deg,#101b2d,#263b56);border-bottom:1px solid var(--gold)}
+h1{color:var(--gold);font-size:27px;margin:8px 0}
+.subtitle{color:#e8d7b2}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:15px}
+nav a,.btn{color:var(--gold);border:1px solid #8e7547;border-radius:8px;padding:8px 13px;text-decoration:none;background:#192941;font-size:14px}
+main{max-width:900px;margin:auto;padding:12px}
+.intro,.verse{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:15px 0}
+.intro h2,.verse h2{color:var(--gold);margin-top:0}
+.verse h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sanskrit{font-size:21px;line-height:2.1;color:#fff4dc;text-align:center;white-space:pre-line}
+.meaning{color:#e8e4da;font-size:16px}
+.bhav{color:#d6c49c;font-size:15px;border-left:3px solid var(--gold);padding-left:12px;margin-top:12px}
+.label{color:var(--gold);font-weight:bold}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+input{flex:1;min-width:180px;background:#192941;color:white;border:1px solid #68778c;border-radius:8px;padding:12px;font-size:16px}
+button{cursor:pointer}
+.copy-btn{color:var(--gold);border:1px solid #8e7547;border-radius:6px;padding:4px 10px;background:#101b2d;font-size:13px;font-family:inherit}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.hidden{display:none}
+#toast{visibility:hidden;min-width:190px;background:#0b1320;color:var(--gold);border:1px solid var(--gold);text-align:center;border-radius:8px;padding:9px 14px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;z-index:99}
+#toast.show{visibility:visible}
+@media(max-width:600px){h1{font-size:23px}.sanskrit{font-size:19px}.intro,.verse{padding:13px}}
+@media print{body{background:white;color:black}.verse,.intro{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.sanskrit,.meaning,.bhav{color:black}nav,.controls,.copy-btn,#toast,footer{display:none}}
+</style>
 </head>
 <body>
+<header>
+<div style="color:#e7bd69">॥ श्रीमद्भगवद्गीतायै नमः ॥</div>
+<h1>पञ्चदशोऽध्यायः — पुरुषोत्तमयोगः</h1>
+<div class="subtitle">पुरुषोत्तम योग • 20 श्लोक</div>
+<div>श्रीमद्भगवानुवाच</div>
+</header>
 
-  <nav class="navbar">
-    <div class="nav-inner">
-      <div class="brand">🕉️ भक्तिरंगम • गीता पुस्तकालय</div>
-      <div class="nav-links">
-        <a href="index.html">🏠 मुख्य पृष्ठ</a>
-        <a href="geeta.html">📖 संपूर्ण गीता</a>
-        <a href="adhyay14.html">⬅️ अध्याय 14</a>
-        <a href="adhyay16.html">अध्याय 16 ➡️</a>
-      </div>
-    </div>
-  </nav>
+<nav>
+<a href="index.html">मुख्य पृष्ठ</a>
+<a href="geeta.html">गीता अध्याय सूची</a>
+<a href="adhyay14.html">← अध्याय 14</a>
+<a href="adhyay16.html">अध्याय 16 →</a>
+</nav>
 
-  <header class="hero">
-    <div class="hero-tag">Bhaktirangam Global Sanatan Digital Library</div>
-    <h1>श्रीमद्भगवद्गीता — अध्याय 15 (पुरुषोत्तमयोगः)</h1>
-    <p>पंद्रहवाँ अध्याय 'पुरुषोत्तमयोगः' संसार रूपी उल्टे अश्वत्थ वृक्ष का वर्णन, जीवात्मा के देहांतरण, परमात्मा की सर्वव्यापकता तथा क्षर, अक्षर और पुरुषोत्तम के दिव्य रहस्य (कुल 20 श्लोक) को सरल हिंदी अर्थ व भावार्थ सहित प्रस्तुत करता है।</p>
-  </header>
+<main>
+<section class="intro">
+<h2>अध्याय का सार</h2>
+<p>इस अध्याय में भगवान श्रीकृष्ण संसार को उल्टे अश्वत्थ (पीपल) वृक्ष के रूप में चित्रित करते हैं, जिसकी जड़ें ऊपर परमात्मा में और शाखाएँ नीचे संसार में फैली हैं। वैराग्य के शस्त्र से इस आसक्ति को काटकर परमपद की खोज करनी चाहिए।</p>
+<p>आगे जीवात्मा के देहांतरण, प्रकृति में परमात्मा की सर्वव्यापकता तथा क्षर (नाशवान जगत), अक्षर (अविनाशी आत्मा) और पुरुषोत्तम (परमात्मा) के रहस्य का स्पष्ट वर्णन है।</p>
+<p><b style="color:#e7bd69">मुख्य शिक्षा:</b> असंगता के शस्त्र से संसार-मोह काटकर पुरुषोत्तम भगवान की अनन्य शरणागति में स्थित होना।</p>
+</section>
 
-  <section class="controls">
-    <div class="control-bar">
-      <input type="text" id="searchInput" class="search-box" placeholder="श्लोक संख्या, संस्कृत शब्द या हिंदी अर्थ खोजें..." />
-      <div class="btn-group">
-        <button class="btn" id="toggleMeaningBtn">👁️ अर्थ छिपाएँ / दिखाएँ</button>
-        <button class="btn" onclick="window.print()">🖨️ प्रिंट / PDF</button>
-      </div>
-    </div>
+<div class="controls">
+<input id="search" type="search" placeholder="श्लोक संख्या या शब्द खोजें..." oninput="filterVerses()">
+<button class="btn" onclick="toggleMeanings()">अर्थ दिखाएँ / छिपाएँ</button>
+<button class="btn" onclick="window.print()">प्रिंट / PDF</button>
+</div>
 
-    <div class="filters" id="filterContainer">
-      <button class="filter-btn active" data-range="all">सभी (1–20)</button>
-      <button class="filter-btn" data-range="1-6">संसार वृक्ष व परमधाम (1–6)</button>
-      <button class="filter-btn" data-range="7-11">जीवात्मा का स्वरूप (7–11)</button>
-      <button class="filter-btn" data-range="12-15">परमात्मा की सर्वव्यापकता (12–15)</button>
-      <button class="filter-btn" data-range="16-20">क्षर, अक्षर व पुरुषोत्तम (16–20)</button>
-    </div>
+<div id="verses"></div>
 
-    <div class="stats" id="statsText">कुल 20 श्लोक प्रदर्शित हो रहे हैं</div>
-  </section>
+<nav>
+<a href="geeta.html">अध्याय सूची</a>
+<a href="adhyay14.html">← पूर्व अध्याय</a>
+<a href="adhyay16.html">अगला अध्याय →</a>
+</nav>
+</main>
 
-  <main class="container" id="shlokaContainer"></main>
+<footer>
+॥ हरिः ॐ तत्सत् ॥
+<br>Bhaktirangam Global Sanatan Digital Library
+</footer>
 
-  <footer>
-    <strong>भक्तिरंगम (Bhaktirangam)</strong> — Global Sanatan Digital Library | श्रीमद्भगवद्गीता अध्याय 15 (पुरुषोत्तमयोगः) — संपूर्ण 20 श्लोक
-  </footer>
+<div id="toast">श्लोक कॉपी हो गया</div>
 
-  <div class="toast" id="toast">श्लोक कॉपी हो गया!</div>
+<script>
+const data = [
+["श्रीभगवानुवाच । ऊर्ध्वमूलमधःशाखमश्वत्थं प्राहुरव्ययम् ।\nछन्दांसि यस्य पर्णानि यस्तं वेद स वेदवित् ॥ १ ॥","श्रीभगवान बोले—जिसकी जड़ें ऊपर (परमात्मा में) और शाखाएँ नीचे (संसार में) हैं, ऐसे अविनाशी अश्वत्थ (पीपल) रूपी संसार-वृक्ष को वेदज्ञ लोग कहते हैं; वेद जिसके पत्ते हैं, जो उसे जानता है वही वेदों का ज्ञाता है।","संसार का मूल स्रोत परमात्मा है और उसका विस्तार जगत में है।"],
+["अधश्चोर्ध्वं प्रसृतास्तस्य शाखा\nगुणप्रवृद्धा विषयप्रवालाः ।\nअधश्च मूलान्यनुसन्ततानि\nकर्मानुबन्धीनि मनुष्यलोके ॥ २ ॥","उस वृक्ष की शाखाएँ तीनों गुणों से बढ़ी हुई और विषयों रूपी कोंपलों वाली हैं, जो नीचे और ऊपर फैली हैं; तथा मनुष्यलोक में कर्मों के अनुसार बाँधने वाली जड़ें नीचे भी फैली हुई हैं।","इच्छाएँ और कर्म-वासनाएँ जीव को संसार में बाँधे रखती हैं।"],
+["न रूपमस्येह तथोपलभ्यते\nनान्तो न चादिर्न च सम्प्रतिष्ठा ।\nअश्वत्थमेनं सुविरूढमूल-\nमसङ्गशस्त्रेण दृढेन छित्त्वा ॥ ३ ॥","इस संसार-वृक्ष का जैसा रूप बताया गया है वैसा यहाँ अनुभव नहीं होता; न इसका अंत है, न आदि और न ही स्थिर आधार। इस गहरी जड़ों वाले अश्वत्थ वृक्ष को दृढ़ असंगता (वैराग्य) के शस्त्र से काटकर...","संसार अस्थिर है; इससे छूटने का साधन वैराग्य है।"],
+["ततः पदं तत्परिमार्गितव्यं\nयस्मिन्गता न निवर्तन्ति भूयः ।\nतमेव चाद्यं पुरुषं प्रपद्ये\nयतः प्रवृत्तिः प्रसृता पुराणी ॥ ४ ॥","उसके बाद उस परमपद की खोज करनी चाहिए जहाँ जाकर जीव फिर लौटकर नहीं आते; और जिस आदिपुरुष से यह अनादि सृष्टि फैली है, उसी की शरण लेनी चाहिए।","वैराग्य के बाद परमपद और ईश्वर की शरण लक्ष्य है।"],
+["निर्मानमोहा जितसङ्गदोषा\nअध्यात्मनित्या विनिवृत्तकामाः ।\nद्वन्द्वैर्विमुक्ताः सुखदुःखसञ्ज्ञै-\nर्गच्छन्त्यमूढाः पदमव्ययं तत् ॥ ५ ॥","जो मान और मोह से रहित हैं, जिन्होंने आसक्ति के दोष को जीत लिया है, जो नित्य अध्यात्म में स्थित हैं, कामनाओं से मुक्त हैं और सुख-दुःख रूपी द्वंद्वों से छूट गए हैं—वे ज्ञानी उस अविनाशी पद को प्राप्त होते हैं।","अहंकार और द्वंद्वों का त्याग परमधाम का मार्ग है।"],
+["न तद्भासयते सूर्यो न शशाङ्को न पावकः ।\nयद्गत्वा न निवर्तन्ते तद्धाम परमं मम ॥ ६ ॥","उस परमधाम को न सूर्य प्रकाशित करता है, न चंद्रमा और न अग्नि। जहाँ पहुँचकर मनुष्य लौटकर नहीं आते, वही मेरा परमधाम है।","परमात्मा का धाम स्वयंप्रकाशित और अविनाशी है।"],
+["ममैवांशो जीवलोके जीवभूतः सनातनः ।\nमनःषष्ठानीन्द्रियाणि प्रकृतिस्थानि कर्षति ॥ ७ ॥","इस जीव-लोक में जीव बना हुआ सनातन आत्मा मेरा ही अंश है; वही प्रकृति में स्थित मन सहित छहों इंद्रियों को अपनी ओर खींचता है।","जीवात्मा परमात्मा का ही सनातन अंश है।"],
+["शरीरं यदवाप्नोति यच्चाप्युत्क्रामतीश्वरः ।\nगृहीत्वैतानि संयाति वायुर्गन्धानिवाशयात् ॥ ८ ॥","जैसे वायु गंध के स्थान से गंध को लेकर जाती है, वैसे ही देह का स्वामी जीवात्मा जिस शरीर को छोड़ता है, उससे इन मन और इंद्रियों को लेकर नए शरीर में जाता है।","देहांतरण में मन और संस्कार साथ चलते हैं।"],
+["श्रोत्रं चक्षुः स्पर्शनं च रसनं घ्राणमेव च ।\nअधिष्ठाय मनश्चायं विषयानुपसेवते ॥ ९ ॥","यह जीवात्मा कान, नेत्र, त्वचा, रसना, घ्राण और मन का आश्रय लेकर ही सांसारिक विषयों का सेवन करता है।","इंद्रियाँ माध्यम हैं, अनुभवकर्ता आत्मा है।"],
+["उत्क्रामन्तं स्थितं वापि भुञ्जानं वा गुणान्वितम् ।\nविमूढा नानुपश्यन्ति पश्यन्ति ज्ञानचक्षुषः ॥ १० ॥","शरीर छोड़ते हुए, रहते हुए या गुणों के साथ भोगते हुए इस जीवात्मा को अज्ञानी नहीं देखते, केवल ज्ञानचक्षु वाले ही देखते हैं।","आत्मदर्शन के लिए विवेक-दृष्टि आवश्यक है।"],
+["यतन्तो योगिनश्चैनं पश्यन्त्यात्मन्यवस्थितम् ।\nयतन्तोऽप्यकृतात्मानो नैनं पश्यन्त्यचेतसः ॥ ११ ॥","प्रयत्नशील योगीजन इसे अपने हृदय में स्थित देखते हैं, परंतु जिनका अंतःकरण शुद्ध नहीं है वे अविवेकी प्रयत्न करके भी इसे नहीं देख पाते।","चित्त की शुद्धि के बिना आत्मसाक्षात्कार कठिन है।"],
+["यदादित्यगतं तेजो जगद्भासयतेऽखिलम् ।\nयच्चन्द्रमसि यच्चाग्नौ तत्तेजो विद्धि मामकम् ॥ १२ ॥","सूर्य में स्थित जो तेज संपूर्ण जगत को प्रकाशित करता है, और जो चंद्रमा तथा अग्नि में है—उस सबको मेरा ही तेज जानो।","सृष्टि का समस्त प्रकाश ईश्वर की शक्ति है।"],
+["गामाविश्य च भूतानि धारयाम्यहमोजसा ।\nपुष्णामि चौषधीः सर्वाः सोमो भूत्वा रसात्मकः ॥ १३ ॥","मैं ही पृथ्वी में प्रवेश करके अपनी शक्ति से सब प्राणियों को धारण करता हूँ और रसमय चंद्रमा बनकर सब औषधियों का पोषण करता हूँ।","प्रकृति का पोषण ईश्वर के विधान से होता है।"],
+["अहं वैश्वानरो भूत्वा प्राणिनां देहमाश्रितः ।\nप्राणापानसमायुक्तः पचाम्यन्नं चतुर्विधम् ॥ १४ ॥","मैं ही वैश्वानर (जठराग्नि) बनकर सब प्राणियों के शरीर में स्थित हो, प्राण और अपान वायु से युक्त होकर चार प्रकार के अन्न को पचाता हूँ।","शरीर की जीवन-क्रिया भी ईश्वर की उपस्थिति है।"],
+["सर्वस्य चाहं हृदि सन्निविष्टो\nमत्तः स्मृतिर्ज्ञानमपोहनं च ।\nवेदैश्च सर्वैरहमेव वेद्यो\nवेदान्तकृद्वेदविदेव चाहम् ॥ १५ ॥","मैं ही सबके हृदय में स्थित हूँ; मुझसे ही स्मृति, ज्ञान और उनका लोप होता है। सब वेदों द्वारा जानने योग्य मैं ही हूँ, वेदांत का रचयिता और वेदों को जानने वाला भी मैं ही हूँ।","ज्ञान, स्मृति और वेदांत का केंद्र परमात्मा है।"],
+["द्वाविमौ पुरुषौ लोके क्षरश्चाक्षर एव च ।\nक्षरः सर्वाणि भूतानि कूटस्थोऽक्षर उच्यते ॥ १६ ॥","इस लोक में दो पुरुष हैं—क्षर और अक्षर। सब प्राणी (शरीर) क्षर हैं और कूटस्थ (अचल) जीवात्मा अक्षर कहलाता है।","भौतिक जगत क्षर है और आत्मा अक्षर है।"],
+["उत्तमः पुरुषस्त्वन्यः परमात्मेत्युदाहृतः ।\nयो लोकत्रयमाविश्य बिभर्त्यव्यय ईश्वरः ॥ १७ ॥","इन दोनों से भिन्न उत्तम पुरुष ही परमात्मा कहा जाता है, जो अविनाशी ईश्वर तीनों लोकों में प्रवेश करके उनका भरण-पोषण करता है।","परमात्मा क्षर और अक्षर दोनों से परे है।"],
+["यस्मात्क्षरमतीतोऽहमक्षरादपि चोत्तमः ।\nअतोऽस्मि लोके वेदे च प्रथितः पुरुषोत्तमः ॥ १८ ॥","चूँकि मैं क्षर से अतीत हूँ और अक्षर से भी उत्तम हूँ, इसलिए लोक और वेद दोनों में 'पुरुषोत्तम' नाम से प्रसिद्ध हूँ।","यही पुरुषोत्तम भाव इस अध्याय का नाम है।"],
+["यो मामेवमसम्मूढो जानाति पुरुषोत्तमम् ।\nस सर्वविद्भजति मां सर्वभावेन भारत ॥ १९ ॥","हे भारत! जो मोहरहित पुरुष मुझे इस प्रकार पुरुषोत्तम जानता है, वह सर्वज्ञ होकर सब भावों से मेरा भजन करता है।","तत्त्वज्ञान अनन्य भक्ति में परिणत होता है।"],
+["इति गुह्यतमं शास्त्रमिदमुक्तं मयानघ ।\nएतद्बुद्ध्वा बुद्धिमान्स्यात्कृतकृत्यश्च भारत ॥ २० ॥","हे निष्पाप अर्जुन! यह अत्यंत गुह्य शास्त्र मैंने तुमसे कहा; इसे जानकर मनुष्य बुद्धिमान और कृतकृत्य (सफल) हो जाता है।","पुरुषोत्तमयोग का बोध जीवन को पूर्णता देता है।"]
+];
 
-  <script>
-    const shlokas = [
-      { n: 1, t: "संसार वृक्ष व परमधाम", s: "श्रीभगवानुवाच ।\nऊर्ध्वमूलमधःशाखमश्वत्थं प्राहुरव्ययम् ।\nछन्दांसि यस्य पर्णानि यस्तं वेद स वेदवित् ॥ १५-१ ॥", a: "श्रीभगवान् बोले— जिसकी जड़ें ऊपर (परमात्मा में) और शाखाएँ नीचे (संसार में) हैं, ऐसे अविनाशी अश्वत्थ (पीपल) रूपी संसार-वृक्ष को वेदवित् लोग बताते हैं। वेद जिसके पत्ते हैं; जो इस वृक्ष को जानता है, वही वेदों का ज्ञाता है।", b: "इस संसार का मूल स्रोत परमात्मा ऊपर है और भौतिक जगत उसका विस्तार है।" },
-      { n: 2, t: "संसार वृक्ष व परमधाम", s: "अधश्चोर्ध्वं प्रसृतास्तस्य शाखा\nगुणप्रवृद्धा विषयप्रवालाः ।\nअधश्च मूलान्यनुसन्ततानि\nकर्मानुबन्धीनि मनुष्यलोके ॥ १५-२ ॥", a: "इस वृक्ष की शाखाएँ तीनों गुणों से बढ़ी हुई और विषयों रूपी कोंपलों वाली हैं, जो नीचे और ऊपर फैली हैं। मनुष्यलोक में कर्मों के अनुसार बाँधने वाली इसकी जड़ें नीचे की ओर भी फैली हुई हैं।", b: "हमारी इच्छाएँ और कर्म-वासनाएँ ही हमें संसार के बंधन में गहराई तक जकड़े रखती हैं।" },
-      { n: 3, t: "संसार वृक्ष व परमधाम", s: "न रूपमस्येह तथोपलभ्यते\nनान्तो न चादिर्न च सम्प्रतिष्ठा ।\nअश्वत्थमेनं सुविरूढमूल-\nमसङ्गशस्त्रेण दृढेन छित्त्वा ॥ १५-३ ॥", a: "इस संसार-वृक्ष का जैसा रूप बताया गया है वैसा यहाँ दिखाई नहीं देता; न इसका अंत है, न आदि और न ही कोई स्थिर आधार। इस गहरी जड़ों वाले अश्वत्थ वृक्ष को दृढ़ वैराग्य रूपी शस्त्र से काटकर...", b: "संसार क्षणभंगुर है; इससे मुक्ति पाने का एकमात्र उपाय दृढ़ वैराग्य (असंगता) है।" },
-      { n: 4, t: "संसार वृक्ष व परमधाम", s: "ततः पदं तत्परिमार्गितव्यं\nयस्मिन्गता न निवर्तन्ति भूयः ।\nतमेव चाद्यं पुरुषं प्रपद्ये\nयतः प्रवृत्तिः प्रसृता पुराणी ॥ १५-४ ॥", a: "उसके बाद उस परमपद की खोज करनी चाहिए जहाँ जाने पर जीव फिर लौटकर नहीं आते। और जिस आदिपुरुष से यह अनादि सृष्टि फैली है, उसी की शरण लेनी चाहिए।", b: "वैराग्य के बाद जीवन का सच्चा लक्ष्य परमात्मा की शरणागति और मोक्ष है।" },
-      { n: 5, t: "संसार वृक्ष व परमधाम", s: "निर्मानमोहा जितसङ्गदोषा\nअध्यात्मनित्या विनिवृत्तकामाः ।\nद्वन्द्वैर्विमुक्ताः सुखदुःखसञ्ज्ञै-\nर्गच्छन्त्यमूढाः पदमव्ययं तत् ॥ १५-५ ॥", a: "जो मान और मोह से रहित हैं, जिन्होंने आसक्ति के दोष को जीत लिया है, जो नित्य अध्यात्म में स्थित हैं, कामनाओं से मुक्त हैं और सुख-दुःख रूपी द्वंद्वों से छूट गए हैं—वे ज्ञानी उस अविनाशी परमपद को प्राप्त होते हैं।", b: "अहंकार, मोह और द्वंद्वों का त्याग ही परमधाम तक पहुँचने का सीधा मार्ग है।" },
-      { n: 6, t: "संसार वृक्ष व परमधाम", s: "न तद्भासयते सूर्यो न शशाङ्को न पावकः ।\nयद्गत्वा न निवर्तन्ते तद्धाम परमं मम ॥ १५-६ ॥", a: "उस परमधाम को न सूर्य प्रकाशित कर सकता है, न चंद्रमा और न अग्नि। जहाँ पहुँचकर मनुष्य फिर लौटकर नहीं आता, वही मेरा परमधाम है।", b: "परमात्मा का लोक स्वयंप्रकाशित और सांसारिक चक्र से परे है।" },
-      { n: 7, t: "जीवात्मा का स्वरूप", s: "ममैवांशो जीवलोके जीवभूतः सनातनः ।\nमनःषष्ठानीन्द्रियाणि प्रकृतिस्थानि कर्षति ॥ १५-७ ॥", a: "इस जीव-लोक में जीव बना हुआ सनातन आत्मा मेरा ही अंश है। वही प्रकृति में स्थित मन सहित छहों इंद्रियों को अपनी ओर खींचता है।", b: "हर प्राणी के भीतर स्थित जीवात्मा साक्षात् परमात्मा का ही सनातन अंश है।" },
-      { n: 8, t: "जीवात्मा का स्वरूप", s: "शरीरं यदवाप्नोति यच्चाप्युत्क्रामतीश्वरः ।\nगृहीत्वैतानि संयाति वायुर्गन्धानिवाशयात् ॥ १५-८ ॥", a: "जैसे वायु फूलों के स्थान से सुगंध को ग्रहण करके ले जाती है, वैसे ही देह का स्वामी जीवात्मा जिस शरीर को छोड़ता है, उससे इन मन-इंद्रियों को ग्रहण करके नए शरीर में चला जाता है।", b: "मृत्यु केवल शरीर का परिवर्तन है; मन और संस्कार जीवात्मा के साथ अगले जन्म में जाते हैं।" },
-      { n: 9, t: "जीवात्मा का स्वरूप", s: "श्रोत्रं चक्षुः स्पर्शनं च रसनं घ्राणमेव च ।\nअधिष्ठाय मनश्चायं विषयानुपसेवते ॥ १५-९ ॥", a: "यह जीवात्मा कान, आँख, त्वचा, जीभ, नाक और मन का आश्रय लेकर ही सांसारिक विषयों का भोग करता है।", b: "इंद्रियाँ और मन केवल साधन हैं, उनका वास्तविक अनुभवकर्ता जीवात्मा है।" },
-      { n: 10, t: "जीवात्मा का स्वरूप", s: "उत्क्रामन्तं स्थितं वापि भुञ्जानं वा गुणान्वितम् ।\nविमूढा नानुपश्यन्ति पश्यन्ति ज्ञानचक्षुषः ॥ १५-१० ॥", a: "शरीर को छोड़ते हुए, शरीर में रहते हुए अथवा गुणों के साथ विषयों को भोगते हुए इस जीवात्मा को अज्ञानी नहीं देख पाते, किंतु ज्ञानचक्षु वाले (ज्ञानी) इसे स्पष्ट देखते हैं।", b: "आत्मा के स्वरूप को समझने के लिए भौतिक आँखों की नहीं, बल्कि ज्ञान-दृष्टि की आवश्यकता होती है।" },
-      { n: 11, t: "जीवात्मा का स्वरूप", s: "यतन्तो योगिनश्चैनं पश्यन्त्यात्मन्यवस्थितम् ।\nयतन्तोऽप्यकृतात्मानो नैनं पश्यन्त्यचेतसः ॥ १५-११ ॥", a: "यत्न करने वाले योगीजन अपने हृदय में स्थित इस आत्मा को देख लेते हैं, पर जिनका अंतःकरण शुद्ध नहीं हुआ वे विवेकहीन लोग यत्न करके भी इसे नहीं देख पाते।", b: "आत्मदर्शन केवल बाहरी प्रयास से नहीं, बल्कि चित्त की शुद्धि से संभव होता है।" },
-      { n: 12, t: "परमात्मा की सर्वव्यापकता", s: "यदादित्यगतं तेजो जगद्भासयतेऽखिलम् ।\nयच्चन्द्रमसि यच्चाग्नौ तत्तेजो विद्धि मामकम् ॥ १५-१२ ॥", a: "सूर्य में स्थित जो तेज संपूर्ण जगत को प्रकाशित करता है, और जो तेज चंद्रमा तथा अग्नि में है—उस सबको तुम मेरा ही तेज जानो।", b: "सृष्टि की समस्त प्रकाश और ऊर्जा शक्ति का मूल स्रोत परमात्मा ही है।" },
-      { n: 13, t: "परमात्मा की सर्वव्यापकता", s: "गामाविश्य च भूतानि धारयाम्यहमोजसा ।\nपुष्णामि चौषधीः सर्वाः सोमो भूत्वा रसात्मकः ॥ १५-१३ ॥", a: "मैं ही पृथ्वी में प्रवेश करके अपनी शक्ति से सभी प्राणियों को धारण करता हूँ और रसमय चंद्रमा बनकर समस्त वनस्पतियों व औषधियों का पोषण करता हूँ।", b: "प्रकृति का संतुलन और अन्न-वनस्पति का पोषण ईश्वर की दिव्य व्यवस्था से चलता है।" },
-      { n: 14, t: "परमात्मा की सर्वव्यापकता", s: "अहं वैश्वानरो भूत्वा प्राणिनां देहमाश्रितः ।\nप्राणापानसमायुक्तः पचाम्यन्नं चतुर्विधम् ॥ १५-१४ ॥", a: "मैं ही वैश्वानर (जठराग्नि) बनकर सभी प्राणियों के शरीर में निवास करता हूँ और प्राण व अपान वायु से युक्त होकर चार प्रकार के अन्न (चबाने, निगलने, चाटने, चूसने योग्य) को पचाता हूँ।", b: "हमारे शरीर में जीवन की पाचन-क्रिया भी परमात्मा की प्रत्यक्ष उपस्थिति का प्रमाण है।" },
-      { n: 15, t: "परमात्मा की सर्वव्यापकता", s: "सर्वस्य चाहं हृदि सन्निविष्टो\nमत्तः स्मृतिर्ज्ञानमपोहनं च ।\nवेदैश्च सर्वैरहमेव वेद्यो\nवेदान्तकृद्वेदविदेव चाहम् ॥ १५-१५ ॥", a: "मैं ही सभी प्राणियों के हृदय में स्थित हूँ; मुझसे ही स्मृति, ज्ञान और उनका नाश (अपोहन) होता है। सब वेदों द्वारा जानने योग्य मैं ही हूँ, वेदांत का रचयिता और वेदों को जानने वाला भी मैं ही हूँ।", b: "समस्त ज्ञान का स्रोत और लक्ष्य एकमात्र परमात्मा ही है।" },
-      { n: 16, t: "क्षर, अक्षर व पुरुषोत्तम", s: "द्वाविमौ पुरुषौ लोके क्षरश्चाक्षर एव च ।\nक्षरः सर्वाणि भूतानि कूटस्थोऽक्षर उच्यते ॥ १५-१६ ॥", a: "इस लोक में दो प्रकार के पुरुष हैं—क्षर (नाशवान) और अक्षर (अविनाशी)। समस्त प्राणियों के शरीर क्षर हैं और जीवात्मा (कूटस्थ) अक्षर कहलाता है।", b: "संसार के सभी भौतिक रूप बदलते रहते हैं (क्षर), जबकि चैतन्य आत्मा अचल (अक्षर) है।" },
-      { n: 17, t: "क्षर, अक्षर व पुरुषोत्तम", s: "उत्तमः पुरुषस्त्वन्यः परमात्मेत्युदाहृतः ।\nयो लोकत्रयमाविश्य बिभर्त्यव्यय ईश्वरः ॥ १५-१७ ॥", a: "इन दोनों से भिन्न उत्तम पुरुष ही परमात्मा कहलाता है, जो अविनाशी ईश्वर तीनों लोकों में प्रवेश करके उनका भरण-पोषण करता है।", b: "परमात्मा नाशवान जगत और जीवात्मा दोनों से श्रेष्ठ और सर्वव्यापी है।" },
-      { n: 18, t: "क्षर, अक्षर व पुरुषोत्तम", s: "यस्मात्क्षरमतीतोऽहमक्षरादपि चोत्तमः ।\nअतोऽस्मि लोके वेदे च प्रथितः पुरुषोत्तमः ॥ १५-१८ ॥", a: "चूँकि मैं क्षर (नाशवान) से परे हूँ और अक्षर (अविनाशी जीवात्मा) से भी उत्तम हूँ, इसलिए लोक और वेद दोनों में 'पुरुषोत्तम' नाम से प्रसिद्ध हूँ।", b: "यही कारण है कि इस अध्याय का नाम 'पुरुषोत्तमयोग' है—भगवान श्रीकृष्ण ही परम पुरुषोत्तम हैं।" },
-      { n: 19, t: "क्षर, अक्षर व पुरुषोत्तम", s: "यो मामेवमसम्मूढो जानाति पुरुषोत्तमम् ।\nस सर्वविद्भजति मां सर्वभावेन भारत ॥ १५-१९ ॥", a: "हे भारत! जो ज्ञानी मनुष्य मोहरहित होकर मुझे इस प्रकार पुरुषोत्तम जान लेता है, वह सर्वज्ञ होकर सभी भावों से मेरा भजन करता है।", b: "परमात्मा को तत्त्व से जान लेने वाला व्यक्ति अनन्य भाव से भक्ति में लीन हो जाता है।" },
-      { n: 20, t: "क्षर, अक्षर व पुरुषोत्तम", s: "इति गुह्यतमं शास्त्रमिदमुक्तं मयानघ ।\nएतद्बुद्ध्वा बुद्धिमान्स्यात्कृतकृत्यश्च भारत ॥ १५-२० ॥", a: "हे निष्पाप अर्जुन! यह अत्यंत गोपनीय शास्त्र मैंने तुमसे कह दिया। हे भारत! इसे जानकर मनुष्य वास्तविक बुद्धिमान और कृतकृत्य (सफल जीवन वाला) हो जाता है।", b: "पंद्रहवें अध्याय के इस ज्ञान को जीवन में उतारना मनुष्य जीवन की सबसे बड़ी उपलब्धि है।" }
-    ];
+const container=document.getElementById("verses");
+data.forEach((v,i)=>{
+ const card=document.createElement("section");
+ card.className="verse";
+ card.dataset.search=(i+1)+" "+v.join(" ");
+ card.innerHTML=`
+ <h2><span>॥ श्लोक 15.${i+1} ॥</span><button class="copy-btn" onclick="copyVerse(${i})">कॉपी</button></h2>
+ <div class="sanskrit">${v[0]}</div>
+ <div class="meaning">
+ <p><span class="label">सरल हिन्दी अर्थ:</span><br>${v[1]}</p>
+ <p class="bhav"><span class="label">भावार्थ:</span> ${v[2]}</p>
+ </div>`;
+ container.appendChild(card);
+});
 
-    const container = document.getElementById('shlokaContainer');
-    const searchInput = document.getElementById('searchInput');
-    const statsText = document.getElementById('statsText');
-    const toggleMeaningBtn = document.getElementById('toggleMeaningBtn');
-    const toast = document.getElementById('toast');
-    const filterButtons = document.querySelectorAll('.filter-btn');
-
-    let currentRange = 'all';
-
-    function inRange(num, range) {
-      if (range === 'all') return true;
-      const [start, end] = range.split('-').map(Number);
-      return num >= start && num <= end;
-    }
-
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
-    }
-
-    function copyShloka(item) {
-      const text = `श्रीमद्भगवद्गीता 15.${item.n} (${item.t})\n\n${item.s}\n\nअर्थ: ${item.a}\nभावार्थ: ${item.b}\n\n— भक्तिरंगम (Bhaktirangam)`;
-      navigator.clipboard.writeText(text)
+function filterVerses(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ document.querySelectorAll(".verse").forEach(card=>{
+ card.style.display=card.dataset.search.toLowerCase().includes(q)?"block":"none";
+ });
+}
+let meaningsVisible=true;
+function toggleMeanings(){
+ meaningsVisible=!meaningsVisible;
+ document.querySelectorAll(".meaning").forEach(el=>{
+ el.classList.toggle("hidden",!meaningsVisible);
+ });
+}
+function copyVerse(i){
+ const v=data[i];
+ const txt=`श्रीमद्भगवद्गीता 15.${i+1}\n${v[0]}\nअर्थ: ${v[1]}\nभावार्थ: ${v[2]}`;
+ navigator.clipboard?.writeText(txt).catch(()=>{});
+ const toast=document.getElementById("toast");
+ toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),1800);
+}
+</script>
+</body>
+</html>
