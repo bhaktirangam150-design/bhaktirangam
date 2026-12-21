@@ -1,591 +1,159 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>श्रीमद्भगवद्गीता — अध्याय 13: क्षेत्र-क्षेत्रज्ञ विभाग योग | Bhaktirangam Digital Library</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-void: #08070c;
-      --bg-panel: #13101b;
-      --bg-card: #1a1526;
-      --bg-card-hover: #221b33;
-      --gold: #f0be5b;
-      --gold-bright: #ffe19c;
-      --saffron: #ff7b29;
-      --text: #f7f2e7;
-      --text-soft: #c9beab;
-      --text-dim: #988d7c;
-      --border: rgba(240, 190, 91, 0.25);
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.45);
-      --shadow-glow: 0 0 0 1px rgba(240, 190, 91, 0.28), 0 14px 36px rgba(255, 123, 41, 0.14);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      color: var(--text);
-      line-height: 1.82;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 6%, rgba(255, 123, 41, 0.18), transparent 34%),
-        radial-gradient(circle at 88% 2%, rgba(240, 190, 91, 0.18), transparent 38%),
-        radial-gradient(circle at 50% 100%, rgba(143, 45, 44, 0.14), transparent 48%),
-        var(--bg-void);
-    }
-
-    .progress-track {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--saffron), var(--gold-bright));
-      transition: width 0.12s linear;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(16px);
-      background: rgba(8, 7, 12, 0.86);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 13px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand-mark {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .om-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.45rem;
-      color: #160f06;
-      font-weight: 800;
-      background: linear-gradient(145deg, var(--gold-bright), var(--saffron));
-      box-shadow: 0 6px 18px rgba(255, 123, 41, 0.28);
-    }
-
-    .brand-title {
-      font-family: 'Cinzel Decorative', 'Noto Sans Devanagari', serif;
-      font-size: 0.96rem;
-      color: var(--gold);
-      letter-spacing: 0.03em;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--text-soft);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .search-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      min-width: 220px;
-      outline: none;
-      font-family: inherit;
-    }
-
-    .search-box:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(240, 190, 91, 0.16);
-    }
-
-    .chip-btn {
-      background: var(--bg-card);
-      color: var(--text-soft);
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: 0.2s ease;
-      font-family: inherit;
-    }
-
-    .chip-btn:hover, .chip-btn.active {
-      background: linear-gradient(135deg, var(--gold), var(--saffron));
-      color: #160f06;
-      border-color: transparent;
-      font-weight: 700;
-    }
-
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 26px 20px 80px;
-    }
-
-    .chapter-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .ch-pill {
-      text-decoration: none;
-      color: var(--text-soft);
-      background: var(--bg-panel);
-      border: 1px solid rgba(240, 190, 91, 0.18);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      transition: 0.2s ease;
-    }
-
-    .ch-pill:hover, .ch-pill.active {
-      background: var(--gold);
-      color: #160f06;
-      font-weight: 700;
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius-lg);
-      padding: 36px 32px;
-      background: linear-gradient(135deg, rgba(26, 21, 38, 0.96), rgba(19, 16, 27, 0.94));
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-glow);
-      margin-bottom: 24px;
-    }
-
-    .hero::before {
-      content: "ॐ";
-      position: absolute;
-      right: 28px;
-      top: -12px;
-      font-size: 9rem;
-      color: rgba(240, 190, 91, 0.07);
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      color: var(--gold-bright);
-      background: rgba(240, 190, 91, 0.12);
-      border: 1px solid rgba(240, 190, 91, 0.28);
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.9rem, 4vw, 2.85rem);
-      line-height: 1.25;
-      color: var(--gold-bright);
-      margin-bottom: 10px;
-      font-weight: 800;
-    }
-
-    .hero-lead {
-      color: var(--text-soft);
-      max-width: 78ch;
-      font-size: 1.03rem;
-      margin-bottom: 22px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .stat-card {
-      background: rgba(8, 7, 12, 0.55);
-      border: 1px solid rgba(240, 190, 91, 0.18);
-      border-radius: var(--radius-md);
-      padding: 15px 17px;
-    }
-
-    .stat-k {
-      font-size: 0.76rem;
-      color: var(--gold);
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
-    }
-
-    .stat-v {
-      font-size: 0.96rem;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .section-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px 26px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .section-title {
-      font-size: 1.25rem;
-      color: var(--gold);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .highlight-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 12px;
-    }
-
-    .highlight-item {
-      background: var(--bg-card);
-      border: 1px solid rgba(240, 190, 91, 0.16);
-      border-radius: 14px;
-      padding: 13px 15px;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .highlight-item:hover {
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-
-    .highlight-cat {
-      font-size: 0.76rem;
-      color: var(--saffron);
-      font-weight: 700;
-    }
-
-    .highlight-val {
-      font-size: 1rem;
-      color: var(--gold-bright);
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .highlight-ref {
-      font-size: 0.78rem;
-      color: var(--text-dim);
-      margin-top: 4px;
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .result-meta {
-      font-size: 0.86rem;
-      color: var(--text-soft);
-    }
-
-    .verses-grid {
-      display: grid;
-      gap: 16px;
-    }
-
-    .verse-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(240, 190, 91, 0.18);
-      border-radius: var(--radius-lg);
-      padding: 24px 26px;
-      box-shadow: var(--shadow-card);
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .verse-card:hover {
-      border-color: rgba(240, 190, 91, 0.45);
-      background: var(--bg-card-hover);
-    }
-
-    .verse-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px dashed rgba(240, 190, 91, 0.24);
-    }
-
-    .verse-badge {
-      font-weight: 800;
-      color: var(--gold-bright);
-      font-size: 1rem;
-    }
-
-    .verse-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .tag {
-      font-size: 0.8rem;
-      color: var(--saffron);
-      background: rgba(255, 123, 41, 0.14);
-      border: 1px solid rgba(255, 123, 41, 0.28);
-      padding: 3px 11px;
-      border-radius: 999px;
-    }
-
-    .mini-btn {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-soft);
-      border: 1px solid rgba(240, 190, 91, 0.22);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .mini-btn:hover, .mini-btn.saved {
-      background: var(--gold);
-      color: #160f06;
-      border-color: transparent;
-      font-weight: 700;
-    }
-
-    .sanskrit {
-      font-family: 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif;
-      font-size: clamp(1.2rem, 2.3vw, 1.46rem);
-      color: #fff6e0;
-      white-space: pre-line;
-      margin-bottom: 12px;
-      letter-spacing: 0.01em;
-    }
-
-    .translit {
-      font-size: 0.9rem;
-      color: var(--text-dim);
-      font-style: italic;
-      margin-bottom: 12px;
-    }
-
-    .meaning {
-      color: var(--text-soft);
-      font-size: 1rem;
-      padding: 12px 15px;
-      border-left: 3px solid var(--gold);
-      background: rgba(8, 7, 12, 0.35);
-      border-radius: 0 12px 12px 0;
-    }
-
-    .meaning strong {
-      color: var(--gold);
-    }
-
-    .hidden { display: none !important; }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 90;
-      background: linear-gradient(135deg, var(--gold), var(--saffron));
-      color: #160f06;
-      font-weight: 700;
-      padding: 11px 18px;
-      border-radius: 999px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      transform: translateY(12px);
-      transition: 0.25s ease;
-      pointer-events: none;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .footer {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--text-soft);
-      font-size: 0.9rem;
-    }
-
-    @media print {
-      .topbar, .chapter-strip, .filter-bar, .section-card, .verse-actions, .toast, .progress-track {
-        display: none !important;
-      }
-      body { background: #fff; color: #111; }
-      .hero, .verse-card {
-        background: #fff;
-        color: #111;
-        box-shadow: none;
-        border: 1px solid #bbb;
-        break-inside: avoid;
-      }
-      .hero h1, .verse-badge, .sanskrit, .meaning strong { color: #111; }
-      .meaning { background: #f6f6f6; border-left-color: #333; color: #222; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<meta name="description" content="श्रीमद्भगवद्गीता त्रयोदश अध्याय — क्षेत्रक्षेत्रज्ञविभागयोग। 34 संस्कृत श्लोक, सरल हिन्दी अर्थ और भावार्थ।">
+<title>त्रयोदश अध्याय — क्षेत्रक्षेत्रज्ञविभागयोग | Bhaktirangam</title>
+<style>
+:root{--bg:#101b2d;--panel:#192941;--gold:#e7bd69;--text:#f5f0e5;--muted:#c5cbd5;--line:#35445a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Noto Serif Devanagari",serif;line-height:1.8}
+header{text-align:center;padding:30px 16px 22px;background:linear-gradient(135deg,#101b2d,#263b56);border-bottom:1px solid var(--gold)}
+h1{color:var(--gold);font-size:27px;margin:8px 0}
+.subtitle{color:#e8d7b2}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:15px}
+nav a,.btn{color:var(--gold);border:1px solid #8e7547;border-radius:8px;padding:8px 13px;text-decoration:none;background:#192941;font-size:14px}
+main{max-width:900px;margin:auto;padding:12px}
+.intro,.verse{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:15px 0}
+.intro h2,.verse h2{color:var(--gold);margin-top:0}
+.verse h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sanskrit{font-size:21px;line-height:2.1;color:#fff4dc;text-align:center;white-space:pre-line}
+.meaning{color:#e8e4da;font-size:16px}
+.bhav{color:#d6c49c;font-size:15px;border-left:3px solid var(--gold);padding-left:12px;margin-top:12px}
+.label{color:var(--gold);font-weight:bold}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+input{flex:1;min-width:180px;background:#192941;color:white;border:1px solid #68778c;border-radius:8px;padding:12px;font-size:16px}
+button{cursor:pointer}
+.copy-btn{color:var(--gold);border:1px solid #8e7547;border-radius:6px;padding:4px 10px;background:#101b2d;font-size:13px;font-family:inherit}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.hidden{display:none}
+#toast{visibility:hidden;min-width:190px;background:#0b1320;color:var(--gold);border:1px solid var(--gold);text-align:center;border-radius:8px;padding:9px 14px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;z-index:99}
+#toast.show{visibility:visible}
+@media(max-width:600px){h1{font-size:23px}.sanskrit{font-size:19px}.intro,.verse{padding:13px}}
+@media print{body{background:white;color:black}.verse,.intro{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.sanskrit,.meaning,.bhav{color:black}nav,.controls,.copy-btn,#toast,footer{display:none}}
+</style>
 </head>
 <body>
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<header>
+<div style="color:#e7bd69">॥ श्रीमद्भगवद्गीतायै नमः ॥</div>
+<h1>त्रयोदशोऽध्यायः — क्षेत्रक्षेत्रज्ञविभागयोगः</h1>
+<div class="subtitle">क्षेत्र-क्षेत्रज्ञ विभाग योग • 34 श्लोक</div>
+<div>श्रीमद्भगवानुवाच</div>
+</header>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-mark">
-        <div class="om-badge">ॐ</div>
-        <div>
-          <div class="brand-title">Bhaktirangam Digital Library</div>
-          <div class="brand-sub">श्रीमद्भगवद्गीता • अध्याय 13 (क्षेत्र-क्षेत्रज्ञ विभाग योग)</div>
-        </div>
-      </div>
-      <div class="toolbar">
-        <input id="searchInput" class="search-box" type="search" placeholder="श्लोक, विषय या अर्थ खोजें..." aria-label="खोजें" />
-        <button id="btnSanskrit" class="chip-btn active" type="button">संस्कृत</button>
-        <button id="btnTranslit" class="chip-btn" type="button">लिप्यंतरण</button>
-        <button id="btnMeaning" class="chip-btn active" type="button">भावार्थ</button>
-        <button id="btnSavedFilter" class="chip-btn" type="button">सहेजे (0)</button>
-        <button id="btnPrint" class="chip-btn" type="button">PDF / Print</button>
-      </div>
-    </div>
-  </header>
+<nav>
+<a href="index.html">मुख्य पृष्ठ</a>
+<a href="geeta.html">गीता अध्याय सूची</a>
+<a href="adhyay12.html">← अध्याय 12</a>
+<a href="adhyay14.html">अध्याय 14 →</a>
+</nav>
 
-  <main class="wrap">
-    <nav class="chapter-strip" aria-label="अध्याय सूची">
-      <a class="ch-pill" href="index.html">मुखपृष्ठ</a>
-      <a class="ch-pill" href="geeta.html">गीता सार</a>
-      <a class="ch-pill" href="adhyay8.html">अध्याय 8</a>
-      <a class="ch-pill" href="adhyay9.html">अध्याय 9</a>
-      <a class="ch-pill" href="adhyay10.html">अध्याय 10</a>
-      <a class="ch-pill" href="adhyay11.html">अध्याय 11</a>
-      <a class="ch-pill" href="adhyay12.html">अध्याय 12</a>
-      <a class="ch-pill active" href="adhyay13.html">अध्याय 13</a>
-    </nav>
+<main>
+<section class="intro">
+<h2>अध्याय का सार</h2>
+<p>इस अध्याय में शरीर और प्रकृति को 'क्षेत्र' तथा उसके जानने वाले चेतन तत्व को 'क्षेत्रज्ञ' कहा गया है। भगवान बताते हैं कि सभी क्षेत्रों में क्षेत्रज्ञ परमात्मा ही है।</p>
+<p>विनम्रता, अहिंसा, वैराग्य और समत्व जैसे ज्ञान के साधनों से साधक प्रकृति और पुरुष के विवेक को जानकर आकाश व सूर्य की तरह निर्लेप आत्मा को पहचानता है।</p>
+<p><b style="color:#e7bd69">मुख्य शिक्षा:</b> शरीर के विकारों से पृथक होकर साक्षी भाव में स्थित होना और सब प्राणियों में सम ईश्वर का दर्शन करना।</p>
+</section>
 
-    <section class="hero">
-      <div class="eyebrow">✦ प्रकृति व आत्मा का विवेक • 35 श्लोक • ज्ञान व साक्षी भाव</div>
-      <h1>अध्याय 13: क्षेत्र-क्षेत्रज्ञ विभाग योग</h1>
-      <p class="hero-lead">
-        इस अध्याय में शरीर और प्रकृति को 'क्षेत्र' तथा उसके जानने वाले चेतन तत्व को 'क्षेत्रज्ञ' कहा गया है।
-        विनम्रता, अहिंसा और समत्व जैसे ज्ञान के साधनों से साधक प्रकृति और पुरुष के भेद को जानकर परमात्मा को पाता है।
-      </p>
-      <div class="hero-grid">
-        <div class="stat-card">
-          <div class="stat-k">प्रमुख संदेश</div>
-          <div class="stat-v">शरीर (क्षेत्र) व आत्मा (क्षेत्रज्ञ) का भेद</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-k">अमृत श्लोक</div>
-          <div class="stat-v">13.2, 13.7–13.11, 13.22, 13.27–13.29</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-k">संपूर्ण पाठ</div>
-          <div class="stat-v">सभी 35 श्लोक + त्वरित संदर्भ</div>
-        </div>
-      </div>
-    </section>
+<div class="controls">
+<input id="search" type="search" placeholder="श्लोक संख्या या शब्द खोजें..." oninput="filterVerses()">
+<button class="btn" onclick="toggleMeanings()">अर्थ दिखाएँ / छिपाएँ</button>
+<button class="btn" onclick="window.print()">प्रिंट / PDF</button>
+</div>
 
-    <section class="section-card">
-      <div class="section-title">
-        <span>अध्याय के प्रमुख सूत्र (क्लिक करके श्लोक पर जाएं)</span>
-        <span class="result-meta">त्वरित संदर्भ</span>
-      </div>
-      <div class="highlight-grid" id="highlightGrid"></div>
-    </section>
+<div id="verses"></div>
 
-    <div class="filter-bar">
-      <div class="filter-pills" id="categoryPills"></div>
-      <div class="result-meta" id="resultCount">35 श्लोक प्रदर्शित</div>
-    </div>
+<nav>
+<a href="geeta.html">अध्याय सूची</a>
+<a href="adhyay12.html">← पूर्व अध्याय</a>
+<a href="adhyay14.html">अगला अध्याय →</a>
+</nav>
+</main>
 
-    <section class="verses-grid" id="versesGrid"></section>
+<footer>
+॥ हरिः ॐ तत्सत् ॥
+<br>Bhaktirangam Global Sanatan Digital Library
+</footer>
 
-    <footer class="footer">
-      Bhaktirangam Global Sanatan Digital Library • श्रीमद्भगवद्गीता — अध्याय 13 (क्षेत्र-क्षेत्रज्ञ विभाग योग)
-    </footer>
-  </main>
+<div id="toast">श्लोक कॉपी हो गया</div>
 
-  <div class="toast" id="toast"></div>
+<script>
+const data = [
+["अर्जुन उवाच । प्रकृतिं पुरुषं चैव क्षेत्रं क्षेत्रज्ञमेव च ।\nएतद्वेदितुमिच्छामि ज्ञानं ज्ञेयं च केशव ॥ १ ॥","अर्जुन बोले—हे केशव! मैं प्रकृति, पुरुष, क्षेत्र, क्षेत्रज्ञ, ज्ञान और ज्ञेय—इन सबको जानना चाहता हूँ।","तत्त्व-जिज्ञासा का आरंभ।"],
+["श्रीभगवानुवाच । इदं शरीरं कौन्तेय क्षेत्रमित्यभिधीयते ।\nएतद्यो वेत्ति तं प्राहुः क्षेत्रज्ञ इति तद्विदः ॥ २ ॥","श्रीभगवान बोले—हे कौन्तेय! यह शरीर 'क्षेत्र' कहलाता है, और जो इसे जानता है उसे तत्त्वज्ञ 'क्षेत्रज्ञ' कहते हैं।","क्षेत्र और क्षेत्रज्ञ की परिभाषा।"],
+["क्षेत्रज्ञं चापि मां विद्धि सर्वक्षेत्रेषु भारत ।\nक्षेत्रक्षेत्रज्ञयोर्ज्ञानं यत्तज्ज्ञानं मतं मम ॥ ३ ॥","हे भारत! सब क्षेत्रों में क्षेत्रज्ञ मुझे ही जानो; क्षेत्र और क्षेत्रज्ञ का जो ज्ञान है, वही मेरा मत है।","सर्वक्षेत्रज्ञ परमात्मा।"],
+["तत्क्षेत्रं यच्च यादृक्च यद्विकारि यतश्च यत् ।\nस च यो यत्प्रभावश्च तत्समासेन मे शृणु ॥ ४ ॥","वह क्षेत्र क्या है, कैसा है, किस विकार वाला है, कहाँ से उत्पन्न हुआ है तथा क्षेत्रज्ञ कौन और किस प्रभाव वाला है—यह संक्षेप में सुनो।","विवेचन की रूपरेखा।"],
+["ऋषिभिर्बहुधा गीतं छन्दोभिर्विविधैः पृथक् ।\nब्रह्मसूत्रपदैश्चैव हेतुमद्भिर्विनिश्चितैः ॥ ५ ॥","यह ऋषियों द्वारा अनेक प्रकार से, विविध छंदों में तथा युक्तियुक्त ब्रह्मसूत्र के पदों द्वारा निश्चित रूप से कहा गया है।","शास्त्र-प्रमाण।"],
+["महाभूतान्यहङ्कारो बुद्धिरव्यक्तमेव च ।\nइन्द्रियाणि दशैकं च पञ्च चेन्द्रियगोचराः ॥ ६ ॥","पाँच महाभूत, अहंकार, बुद्धि, अव्यक्त प्रकृति, दस इंद्रियाँ, एक मन और पाँच इंद्रिय-विषय—ये क्षेत्र के अंग हैं।","क्षेत्र के मूल तत्व।"],
+["इच्छा द्वेषः सुखं दुःखं सङ्घातश्चेतना धृतिः ।\nएतत्क्षेत्रं समासेन सविकारमुदाहृतम् ॥ ७ ॥","इच्छा, द्वेष, सुख, दुःख, शरीर-संघात, चेतना और धृति—विकार सहित यह संक्षेप में क्षेत्र कहा गया है।","विकार सहित क्षेत्र।"],
+["अमानित्वमदम्भित्वमहिंसा क्षान्तिरार्जवम् ।\nआचार्योपासनं शौचं स्थैर्यमात्मविनिग्रहः ॥ ८ ॥","मान का अभाव, दंभ का अभाव, अहिंसा, क्षमा, सरलता, गुरु-सेवा, शुचिता, स्थिरता और आत्म-संयम—ये ज्ञान के लक्षण हैं।","ज्ञान के आंतरिक साधन।"],
+["इन्द्रियार्थेषु वैराग्यमनहङ्कार एव च ।\nजन्ममृत्युजराव्याधिदुःखदोषानुदर्शनम् ॥ ९ ॥","विषयों में वैराग्य, अहंकार का अभाव, जन्म-मृत्यु-जरा-व्याधि के दुःखों का दर्शन और आसक्तिरहितता ज्ञान है।","वैराग्य और विवेक।"],
+["असक्तिरनभिष्वङ्गः पुत्रदारगृहादिषु ।\nनित्यं च समचित्तत्वमिष्टानिष्टोपपत्तिषु ॥ १० ॥","पुत्र, स्त्री व घर आदि में आसक्ति का अभाव, प्रिय-अप्रिय की प्राप्ति में सदा समभाव और मुझमें अनन्य भक्ति ज्ञान है।","समचित्तत्व।"],
+["मयि चानन्ययोगेन भक्तिरव्यभिचारिणी ।\nविविक्तदेशसेवित्वमरतिर्जनसंसदि ॥ ११ ॥","मुझमें अनन्य भक्ति, एकांत स्थान का सेवन, जनसंसद में अरति, अध्यात्म-ज्ञान में स्थिरता और तत्त्वदर्शन—यह ज्ञान है; इससे विपरीत अज्ञान है।","ज्ञान व अज्ञान की सीमा।"],
+["ज्ञेयं यत्तत्प्रवक्ष्यामि यज्ज्ञात्वामृतमश्नुते ।\nअनादिमत्परं ब्रह्म न सत्तन्नासदुच्यते ॥ १२ ॥","अब मैं ज्ञेय तत्व का वर्णन करता हूँ, जिसे जानकर अमृतत्व प्राप्त होता है—वह अनादि परब्रह्म न सत कहा जाता है और न असत।","ज्ञेय परब्रह्म।"],
+["सर्वतः पाणिपादं तत्सर्वतोऽक्षिशीरोमुखम् ।\nसर्वतः श्रुतिमल्लोके सर्वमावृत्य तिष्ठति ॥ १३ ॥","सब ओर हाथ-पैर, नेत्र, सिर, मुख और कान वाला वह ब्रह्म जगत में सबको व्याप्त करके स्थित है।","सर्वव्यापी स्वरूप।"],
+["सर्वेन्द्रियगुणाभासं सर्वेन्द्रियविवर्जितम् ।\nअसक्तं सर्वभृच्चैव निर्गुणं गुणभोक्तृ च ॥ १४ ॥","सब इंद्रियों के गुणों का प्रकाशक होते हुए भी सब इंद्रियों से रहित, अनासक्त, सबका पोषक, निर्गुण और गुणों का भोक्ता है।","निर्गुण साक्षी।"],
+["बहिरन्तश्च भूतानामचरं चरमेव च ।\nअसूक्ष्मत्वात्तदविज्ञेयं दूरस्थं चान्तिके च तत् ॥ १५ ॥","वह प्राणियों के बाहर और भीतर, चर-अचर रूप में स्थित है; सूक्ष्मता से अविज्ञेय होते हुए भी दूर और समीप दोनों में है।","अंतर-बाह्य स्थिति।"],
+["अविभक्तं च भूतेषु विभक्तमिव च स्थितम् ।\nभूतभर्तृ च तज्ज्ञेयं ग्रसिष्णु प्रभविष्णु च ॥ १६ ॥","प्राणियों में अविभक्त होते हुए भी विभक्त सा स्थित है; वह सबका भरण-पोषण करने वाला, संहारक और उत्पत्तिकर्ता है।","अविभक्त सत्ता।"],
+["ज्योतिषामपि तज्ज्योतिस्तमसः परमुच्यते ।\nज्ञानं ज्ञेयं ज्ञानगम्यं हृदि सर्वस्य विष्ठितम् ॥ १७ ॥","वह ज्योतियों की भी ज्योति और तमस से परे है; वही ज्ञान, ज्ञेय और ज्ञान से प्राप्त होने वाला होकर सबके हृदय में स्थित है।","ज्योति की ज्योति।"],
+["इति क्षेत्रं तथा ज्ञानं ज्ञेयं चोक्तं समासतः ।\nमद्भक्त एतद्विज्ञाय मद्भावायोपपद्यते ॥ १८ ॥","इस प्रकार क्षेत्र, ज्ञान और ज्ञेय संक्षेप में कहे गए; मेरा भक्त इसे जानकर मेरे भाव को प्राप्त होता है।","भक्त का मद्भाव।"],
+["प्रकृतिं पुरुषं चैव विद्ध्यनादी उभावपि ।\nविकारांश्च गुणांश्चैव विद्धि प्रकृतिसम्भवान् ॥ १९ ॥","प्रकृति और पुरुष—दोनों को अनादि जानो, तथा विकार और गुणों को प्रकृति से उत्पन्न जानो।","प्रकृति-पुरुष का अनादित्व।"],
+["कार्यकारणकर्तृत्वे हेतुः प्रकृतिरुच्यते ।\nपुरुषः सुखदुःखानां भोक्तृत्वे हेतुरुच्यते ॥ २० ॥","कार्य और कारण के कर्तृत्व में प्रकृति हेतु कही जाती है, और सुख-दुःख के भोक्तृत्व में पुरुष हेतु कहा जाता है।","कर्तृत्व और भोक्तृत्व।"],
+["पुरुषः प्रकृतिस्थो हि भुङ्क्ते प्रकृतिजान्गुणान् ।\nकारणं गुणसङ्गोऽस्य सदसद्योनिजन्मसु ॥ २१ ॥","प्रकृति में स्थित पुरुष प्रकृति से उत्पन्न गुणों का भोग करता है; गुणों का संग ही उत्तम-अधम योनियों में जन्म का कारण है।","गुण-संग का प्रभाव।"],
+["उपद्रष्टानुमन्ता च भर्ता भोक्ता महेश्वरः ।\nपरमात्मेति चाप्युक्तो देहेऽस्मिन्पुरुषः परः ॥ २२ ॥","इस देह में स्थित परमात्मा साक्षी, अनुमति देने वाला, धारण करने वाला, भोक्ता, महेश्वर और परम पुरुष कहा गया है।","परमात्मा के छह भाव।"],
+["य एवं वेत्ति पुरुषं प्रकृतिं च गुणैः सह ।\nसर्वथा वर्तमानोऽपि न स भूयोऽभिजायते ॥ २३ ॥","जो पुरुष और गुणों सहित प्रकृति को इस प्रकार जानता है, वह किसी भी अवस्था में रहते हुए फिर जन्म नहीं लेता।","विवेक का फल।"],
+["ध्यानेनात्मनि पश्यन्ति केचिदात्मानमात्मना ।\nअन्ये साङ्ख्येन योगेन कर्मयोगेन चापरे ॥ २४ ॥","कुछ ध्यान से आत्मा में आत्मा को देखते हैं, कुछ सांख्य-योग से और अन्य कर्म-योग से देखते हैं।","साधना के विविध मार्ग।"],
+["अन्ये त्वेवमजानन्तः श्रुत्वान्येभ्य उपासते ।\nतेऽपि चातितरन्त्येव मृत्युं श्रुतिपरायणाः ॥ २५ ॥","जो स्वयं नहीं जानते, वे दूसरों से सुनकर उपासना करते हैं; श्रवण में तत्पर वे भी मृत्यु से पार हो जाते हैं।","श्रवण की महिमा।"],
+["यावत्सञ्जायते किञ्चित्सत्त्वं स्थावरजङ्गमम् ।\nक्षेत्रक्षेत्रज्ञसंयोगात्तद्विद्धि भरतर्षभ ॥ २६ ॥","हे भरतर्षभ! जो भी स्थावर या जंगम प्राणी उत्पन्न होता है, उसे क्षेत्र और क्षेत्रज्ञ के संयोग से उत्पन्न जानो।","सृष्टि का नियम।"],
+["समं सर्वेषु भूतेषु तिष्ठन्तं परमेश्वरम् ।\nविनश्यत्स्वविनश्यन्तं यः पश्यति स पश्यति ॥ २७ ॥","नाशवान प्राणियों में अविनाशी रूप से सम स्थित परमेश्वर को जो देखता है, वही वास्तव में देखता है।","समदर्शन।"],
+["समं पश्यन्हि सर्वत्र समवस्थितमीश्वरम् ।\nन हिनस्त्यात्मनात्मानं ततो याति परां गतिम् ॥ २८ ॥","सर्वत्र सम स्थित ईश्वर को देखकर मनुष्य स्वयं से अपना हनन नहीं करता और परम गति को प्राप्त होता है।","आत्म-रक्षा व परम गति।"],
+["प्रकृत्यैव च कर्माणि क्रियमाणानि सर्वशः ।\nयः पश्यति तथात्मानमकर्तारं स पश्यति ॥ २९ ॥","सब कर्म प्रकृति के द्वारा ही किए जाते हैं और आत्मा अकर्ता है—ऐसा जो देखता है, वही यथार्थ द्रष्टा है।","अकर्ता का दर्शन।"],
+["यदा भूतपृथग्भावमेकस्थमनुपश्यति ।\nतत एव च विस्तारं ब्रह्म सम्पद्यते तदा ॥ ३० ॥","जब साधक प्राणियों के विविध भावों को एक में स्थित और उसी से विस्तारित देखता है, तब वह ब्रह्म को प्राप्त होता है।","एकत्व में ब्रह्म-प्राप्ति।"],
+["अनादित्वात्रिर्गुणत्वात्परमात्मायमव्ययः ।\nशरीरस्थोऽपि कौन्तेय न करोति न लिप्यते ॥ ३१ ॥","अनादि और निर्गुण होने से यह अविनाशी परमात्मा शरीर में स्थित होते हुए भी न करता है और न लिप्त होता है।","निर्लेप परमात्मा।"],
+["यथा सर्वगतं सौक्ष्म्यादाकाशं नोपलिप्यते ।\nसर्वत्रावस्थितो देहे तथात्मा नोपलिप्यते ॥ ३२ ॥","जैसे सूक्ष्मता के कारण सर्वव्यापी आकाश लिप्त नहीं होता, वैसे ही देह में स्थित आत्मा लिप्त नहीं होता।","आकाश की उपमा।"],
+["यथा प्रकाशयत्येकः कृत्स्नं लोकमिमं रविः ।\nक्षेत्रं क्षेत्री तथा कृत्स्नं प्रकाशयति भारत ॥ ३३ ॥","हे भारत! जैसे अकेला सूर्य इस संपूर्ण लोक को प्रकाशित करता है, वैसे ही क्षेत्री संपूर्ण क्षेत्र को प्रकाशित करता है।","सूर्य की उपमा।"],
+["क्षेत्रक्षेत्रज्ञयोरेवमन्तरं ज्ञानचक्षुषा ।\nभूतप्रकृतिमोक्षं च ये विदुर्यान्ति ते परम् ॥ ३४ ॥","ज्ञान-नेत्र से क्षेत्र और क्षेत्रज्ञ के इस भेद को तथा भूत-प्रकृति से मोक्ष को जो जानते हैं, वे परम पद को जाते हैं।","अध्याय का सार: ज्ञान-नेत्र से परम पद की प्राप्ति।"]
+];
 
-  <script>
-    const HIGHLIGHTS = [
-      { cat: "क्षेत्रज्ञ", val: "सर्वक्षेत्रेषु भारत", ref: "श्लोक 2", jump: 2 },
-      { cat: "ज्ञान साधन", val: "अमानित्वम् व अहिंसा", ref: "श्लोक 7–9", jump: 7 },
-      { cat: "ज्ञेय तत्व", val: "परब्रह्म का स्वरूप", ref: "श्लोक 12–17", jump: 12 },
-      { cat: "साक्षी पुरुष", val: "उपद्रष्टा व अनुमन्ता", ref: "श्लोक 22", jump: 22 },
-      { cat: "समदर्शन", val: "संपूर्ण भूतों में ईश्वर", ref: "श्लोक 27", jump: 27 },
-      { cat: "कर्म-अकर्म", val: "प्रकृति ही कर्ता है", ref: "श्लोक 29", jump: 29 }
-    ];
+const container=document.getElementById("verses");
+data.forEach((v,i)=>{
+ const card=document.createElement("section");
+ card.className="verse";
+ card.dataset.search=(i+1)+" "+v.join(" ");
+ card.innerHTML=`
+ <h2><span>॥ श्लोक 13.${i+1} ॥</span><button class="copy-btn" onclick="copyVerse(${i})">कॉपी</button></h2>
+ <div class="sanskrit">${v[0]}</div>
+ <div class="meaning">
+ <p><span class="label">सरल हिन्दी अर्थ:</span><br>${v[1]}</p>
+ <p class="bhav"><span class="label">भावार्थ:</span> ${v[2]}</p>
+ </div>`;
+ container.appendChild(card);
+});
 
-    const VERSES = [
-      { num: 1, cat: "परिचय", topic: "क्षेत्र व क्षेत्रज्ञ", translit: "prakṛtiṁ puruṣaṁ caiva kṣetraṁ kṣetrajñam eva ca", sanskrit: "अर्जुन उवाच।\nप्रकृतिं पुरुषं चैव क्षेत्रं क्षेत्रज्ञमेव च।\nएतद्वेदितुमिच्छामि ज्ञानं ज्ञेयं च केशव।।13.1।।", meaning: "अर्जुन कहते हैं—हे केशव! मैं प्रकृति, पुरुष, क्षेत्र, क्षेत्रज्ञ, ज्ञान और ज्ञेय—इन सबको जानना चाहता हूँ।" },
-      { num: 2, cat: "परिचय", topic: "सर्वक्षेत्रज्ञ", translit: "idaṁ śarīraṁ kaunteya kṣetram ity abhidhīyate", sanskrit: "श्रीभगवानुवाच।\nइदं शरीरं कौन्तेय क्षेत्रमित्यभिधीयते।\nएतद्यो वेत्ति तं प्राहुः क्षेत्रज्ञ इति तद्विदः।।13.2।।", meaning: "श्रीकृष्ण कहते हैं—हे कौन्तेय! यह शरीर 'क्षेत्र' कहलाता है, और जो इसे जानता है उसे तत्त्वज्ञ 'क्षेत्रज्ञ' कहते हैं।" },
-      { num: 3, cat: "परिचय", topic: "क्षेत्रज्ञ का ज्ञान", translit: "kṣetrajñaṁ cāpi māṁ viddhi sarvakṣetreṣu bhārata", sanskrit: "क्षेत्रज्ञं चापि मां विद्धि सर्वक्षेत्रेषु भारत।\nक्षेत्रक्षेत्रज्ञयोर्ज्ञानं यत्तज्ज्ञानं मतं मम।।13.3।।", meaning: "हे भारत! सब क्षेत्रों में क्षेत्रज्ञ मुझे ही जानो; क्षेत्र और क्षेत्रज्ञ का जो ज्ञान है, वही मेरा मत है।" },
-      { num: 4, cat: "परिचय", topic: "शास्त्र प्रमाण", translit: "tat kṣetraṁ yac ca yādṛk ca yadvikāri yataś ca yat", sanskrit: "तत्क्षेत्रं यच्च यादृक्च यद्विकारि यतश्च यत्।\nस च यो यत्प्रभावश्च तत्समासेन मे शृणु।।13.4।।", meaning: "वह क्षेत्र क्या है, कैसा है, किस विकार वाला है, कहाँ से उत्पन्न हुआ है तथा क्षेत्रज्ञ कौन और किस प्रभाव वाला है—यह संक्षेप में सुनो।" },
-      { num: 5, cat: "क्षेत्र", topic: "ऋषि व सूत्र", translit: "ṛṣibhir bahudhā gītaṁ chandobhir vividhaiḥ pṛthak", sanskrit: "ऋषिभिर्बहुधा गीतं छन्दोभिर्विविधैः पृथक्।\nब्रह्मसूत्रपदैश्चैव हेतुमद्भिर्विनिश्चितैः।।13.5।।", meaning: "यह ऋषियों द्वारा अनेक प्रकार से, विविध छंदों में तथा युक्तियुक्त ब्रह्मसूत्र के पदों द्वारा निश्चित रूप से कहा गया है।" },
-      { num: 6, cat: "क्षेत्र", topic: "क्षेत्र के तत्व", translit: "mahābhūtāny ahaṅkāro buddhir avyaktam eva ca", sanskrit: "महाभूतान्यहङ्कारो बुद्धिरव्यक्तमेव च।\nइन्द्रियाणि दशैकं च पञ्च चेन्द्रियगोचराः।।13.6।।", meaning: "पाँच महाभूत, अहंकार, बुद्धि, अव्यक्त प्रकृति, दस इंद्रियाँ, एक मन और पाँच इंद्रिय-विषय—ये क्षेत्र के अंग हैं।" },
-      { num: 7, cat: "ज्ञान साधन", topic: "विनम्रता व अहिंसा", translit: "icchā dveṣaḥ sukhaṁ duḥkhaṁ saṅghātaś cetanā dhṛtiḥ", sanskrit: "इच्छा द्वेषः सुखं दुःखं सङ्घातश्चेतना धृतिः।\nएतत्क्षेत्रं समासेन सविकारमुदाहृतम्।।13.7।।", meaning: "इच्छा, द्वेष, सुख, दुःख, शरीर-संघात, चेतना और धृति—विकार सहित यह संक्षेप में क्षेत्र कहा गया है।" },
-      { num: 8, cat: "ज्ञान साधन", topic: "आत्म-संयम", translit: "amānitvam adambhitvam ahiṁsā kṣāntir ārjavam", sanskrit: "अमानित्वमदम्भित्वमहिंसा क्षान्तिरार्जवम्।\nआचार्योपासनं शौचं स्थैर्यमात्मविनिग्रहः।।13.8।।", meaning: "मान का अभाव, दंभ का अभाव, अहिंसा, क्षमा, सरलता, गुरु-सेवा, शुचिता, स्थिरता और आत्म-संयम—ये ज्ञान के लक्षण हैं।" },
-      { num: 9, cat: "ज्ञान साधन", topic: "वैराग्य व समता", translit: "indriyārtheṣu vairāgyam anahaṅkāra eva ca", sanskrit: "इन्द्रियार्थेषु वैराग्यमनहङ्कार एव च।\nजन्ममृत्युजराव्याधिदुःखदोषानुदर्शनम्।।13.9।।", meaning: "विषयों में वैराग्य, अहंकार का अभाव, जन्म-मृत्यु-जरा-व्याधि के दुःखों का दर्शन और आसक्तिरहितता ज्ञान है।" },
-      { num: 10, cat: "ज्ञान साधन", topic: "अद्वैत निष्ठा", translit: "asaktir anabhiṣvaṅgaḥ putradāragṛhādiṣu", sanskrit: "असक्तिरनभिष्वङ्गः पुत्रदारगृहादिषु।\nनित्यं च समचित्तत्वमिष्टानिष्टोपपत्तिषु।।13.10।।", meaning: "पुत्र, स्त्री व घर आदि में आसक्ति का अभाव, प्रिय-अप्रिय की प्राप्ति में सदा समभाव और मुझमें अनन्य भक्ति ज्ञान है।" },
-      { num: 11, cat: "ज्ञान साधन", topic: "ज्ञान व अज्ञान", translit: "mayi cānanyayogena bhaktir avyabhicāriṇī", sanskrit: "मयि चानन्ययोगेन भक्तिरव्यभिचारिणी।\nविविक्तदेशसेवित्वमरतिर्जनसंसदि।।13.11।।", meaning: "मुझमें अनन्य भक्ति, एकांत स्थान का सेवन, जनसंसद में अरति, अध्यात्म-ज्ञान में स्थिरता और तत्त्वदर्शन—यह ज्ञान है; इससे विपरीत अज्ञान है।" },
-      { num: 12, cat: "ज्ञेय तत्व", topic: "परब्रह्म", translit: "jñeyaṁ yat tat pravakṣyāmi yaj jñātvāmṛtam aśnute", sanskrit: "ज्ञेयं यत्तत्प्रवक्ष्यामि यज्ज्ञात्वामृतमश्नुते।\nअनादिमत्परं ब्रह्म न सत्तन्नासदुच्यते।।13.12।।", meaning: "अब मैं ज्ञेय तत्व का वर्णन करता हूँ, जिसे जानकर अमृतत्व प्राप्त होता है—वह अनादि परब्रह्म न सत कहा जाता है और न असत।" },
-      { num: 13, cat: "ज्ञेय तत्व", topic: "सर्वव्यापी स्वरूप", translit: "sarvataḥ pāṇipādaṁ tat sarvato 'kṣiśiromukham", sanskrit: "सर्वतः पाणिपादं तत्सर्वतोऽक्षिशीरोमुखम्।\nसर्वतः श्रुतिमल्लोके सर्वमावृत्य तिष्ठति।।1
+function filterVerses(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ document.querySelectorAll(".verse").forEach(card=>{
+ card.style.display=card.dataset.search.toLowerCase().includes(q)?"block":"none";
+ });
+}
+let meaningsVisible=true;
+function toggleMeanings(){
+ meaningsVisible=!meaningsVisible;
+ document.querySelectorAll(".meaning").forEach(el=>{
+ el.classList.toggle("hidden",!meaningsVisible);
+ });
+}
+function copyVerse(i){
+ const v=data[i];
+ const txt=`श्रीमद्भगवद्गीता 13.${i+1}\n${v[0]}\nअर्थ: ${v[1]}\nभावार्थ: ${v[2]}`;
+ navigator.clipboard?.writeText(txt).catch(()=>{});
+ const toast=document.getElementById("toast");
+ toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),1800);
+}
+</script>
+</body>
+</html>
