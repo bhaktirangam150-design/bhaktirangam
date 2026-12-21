@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<meta name="description" content="श्रीमद्भगवद्गीता पञ्चदश अध्याय — पुरुषोत्तमयोग। 20 संस्कृत श्लोक, सरल हिन्दी अर्थ और भावार्थ।">
+<title>पञ्चदश अध्याय — पुरुषोत्तमयोग | Bhaktirangam</title>
+<style>
+:root{--bg:#101b2d;--panel:#192941;--gold:#e7bd69;--text:#f5f0e5;--muted:#c5cbd5;--line:#35445a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Noto Serif Devanagari",serif;line-height:1.8}
+header{text-align:center;padding:30px 16px 22px;background:linear-gradient(135deg,#101b2d,#263b56);border-bottom:1px solid var(--gold)}
+h1{color:var(--gold);font-size:27px;margin:8px 0}
+.subtitle{color:#e8d7b2}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:15px}
+nav a,.btn{color:var(--gold);border:1px solid #8e7547;border-radius:8px;padding:8px 13px;text-decoration:none;background:#192941;font-size:14px}
+main{max-width:900px;margin:auto;padding:12px}
+.intro,.verse{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:15px 0}
+.intro h2,.verse h2{color:var(--gold);margin-top:0}
+.verse h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sanskrit{font-size:21px;line-height:2.1;color:#fff4dc;text-align:center;white-space:pre-line}
+.meaning{color:#e8e4da;font-size:16px}
+.bhav{color:#d6c49c;font-size:15px;border-left:3px solid var(--gold);padding-left:12px;margin-top:12px}
+.label{color:var(--gold);font-weight:bold}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+input{flex:1;min-width:180px;background:#192941;color:white;border:1px solid #68778c;border-radius:8px;padding:12px;font-size:16px}
+button{cursor:pointer}
+.copy-btn{color:var(--gold);border:1px solid #8e7547;border-radius:6px;padding:4px 10px;background:#101b2d;font-size:13px;font-family:inherit}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.hidden{display:none}
+#toast{visibility:hidden;min-width:190px;background:#0b1320;color:var(--gold);border:1px solid var(--gold);text-align:center;border-radius:8px;padding:9px 14px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;z-index:99}
+#toast.show{visibility:visible}
+@media(max-width:600px){h1{font-size:23px}.sanskrit{font-size:19px}.intro,.verse{padding:13px}}
+@media print{body{background:white;color:black}.verse,.intro{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.sanskrit,.meaning,.bhav{color:black}nav,.controls,.copy-btn,#toast,footer{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div style="color:#e7bd69">॥ श्रीमद्भगवद्गीतायै नमः ॥</div>
+<h1>पञ्चदशोऽध्यायः — पुरुषोत्तमयोगः</h1>
+<div class="subtitle">पुरुषोत्तम योग • 20 श्लोक</div>
+<div>श्रीमद्भगवानुवाच</div>
+</header>
+
+<nav>
+<a href="index.html">मुख्य पृष्ठ</a>
+<a href="geeta.html">गीता अध्याय सूची</a>
+<a href="adhyay14.html">← अध्याय 14</a>
+<a href="adhyay16.html">अध्याय 16 →</a>
+</nav>
+
+<main>
+<section class="intro">
+<h2>अध्याय का सार</h2>
+<p>इस अध्याय में संसार को उल्टे अश्वत्थ (पीपल) वृक्ष के रूप में दर्शाया गया है, जिसकी जड़ें ऊपर परमात्मा में और शाखाएँ नीचे प्रकृति में फैली हैं। वैराग्य के शस्त्र से इस आसक्ति को काटकर परम पद की खोज करनी चाहिए।</p>
+<p>भगवान क्षर (नाशवान जगत), अक्षर (अविनाशी आत्मा) और उन दोनों से परे 'पुरुषोत्तम' का रहस्य बताते हैं। जो पुरुषोत्तम को जानता है, वह कृतार्थ हो जाता है।</p>
+<p><b style="color:#e7bd69">मुख्य शिक्षा:</b> संसार की आसक्ति को त्यागकर, हृदय में स्थित परमात्मा को पहचानना और भक्ति से पुरुषोत्तम को पाना।</p>
+</section>
+
+<div class="controls">
+<input id="search" type="search" placeholder="श्लोक संख्या या शब्द खोजें..." oninput="filterVerses()">
+<button class="btn" onclick="toggleMeanings()">अर्थ दिखाएँ / छिपाएँ</button>
+<button class="btn" onclick="window.print()">प्रिंट / PDF</button>
+</div>
+
+<div id="verses"></div>
+
+<nav>
+<a href="geeta.html">अध्याय सूची</a>
+<a href="adhyay14.html">← पूर्व अध्याय</a>
+<a href="adhyay16.html">अगला अध्याय →</a>
+</nav>
+</main>
+
+<footer>
+॥ हरिः ॐ तत्सत् ॥
+<br>Bhaktirangam Global Sanatan Digital Library
+</footer>
+
+<div id="toast">श्लोक कॉपी हो गया</div>
+
+<script>
+const data = [
+["श्रीभगवानुवाच । ऊर्ध्वमूलमधःशाखमश्वत्थं प्राहुरव्ययम् ।\nछन्दांसि यस्य पर्णानि यस्तं वेद स वेदवित् ॥ १ ॥","श्रीभगवान बोले—आदि पुरुष परमात्मा रूपी मूल वाले और गुण-प्रभाव रूपी शाखाओं वाले जिस अव्यय संसार-वृक्ष को वेद के मंत्र जिसके पत्ते कहे गए हैं, उस संसार-वृक्ष को जो पुरुष मूल सहित जानता है, वही वेद के तात्पर्य को जानने वाला है।","संसार-वृक्ष का रहस्य जानने वाला ही सच्चा वेदज्ञ है।"],
+["अधश्चोर्ध्वं प्रसृतास्तस्य शाखा गुणप्रवृद्धा विषयप्रवालाः ।\nअधश्च मूलान्यनुसन्ततानि कर्मानुबन्धीनि मनुष्यलोके ॥ २ ॥","उस संसार-वृक्ष की शाखाएँ सत्त्वादि तीनों गुणों से बढ़ी हुई तथा शब्दादि विषय जिनके कोंपल हैं, नीचे और ऊपर फैली हुई हैं; और मनुष्यलोक में कर्मों के बंधन में बाँधने वाली जड़ें भी नीचे तथा ऊपर सर्वत्र व्याप्त हैं।","गुण और विषय ही संसार-वृक्ष का विस्तार हैं।"],
+["न रूपमस्येह तथोपलभ्यते नान्तो न चादिर्न च संप्रतिष्ठा ।\nअश्वत्थमेनं सुविरूढमूलमसङ्गशस्त्रेण दृढेन छित्त्वा ॥ ३ ॥","इस संसार-वृक्ष का स्वरूप जैसा कहा गया है, वैसा यहाँ विचारकाल में नहीं पाया जाता; क्योंकि इसका न आदि है, न अंत है और न ही इसकी स्थिति है। इसलिए इस अतिशय दृढ़ मूल वाले अश्वत्थ वृक्ष को दृढ़ वैराग्यरूप शस्त्र से काटकर—","वैराग्य के शस्त्र से संसार-आसक्ति का छेदन।"],
+["ततः पदं तत्परिमार्गितव्यं यस्मिन्गता न निवर्तन्ति भूयः ।\nतमेव चाद्यं पुरुषं प्रपद्ये यतः प्रवृत्तिः प्रसृता पुराणी ॥ ४ ॥","उसके पश्चात् उस परम पद को भलीभाँति खोजना चाहिए, जिसमें गए हुए पुरुष फिर लौटकर संसार में नहीं आते; और जिस परमेश्वर से यह अनादि संसार-वृक्ष की प्रवृत्ति विस्तार को प्राप्त हुई है, उसी आद्य पुरुष की मैं शरण हूँ।","परम पद की खोज और शरणागति।"],
+["निर्मानमोहा जितसङ्गदोषा अध्यात्मनित्या विनिवृत्तकामाः ।\nद्वन्द्वैर्विमुक्ताः सुखदुःखसञ्ज्ञैर्गच्छन्त्यमूढाः पदमव्ययं तत् ॥ ५ ॥","जिनका मान और मोह नष्ट हो गया है, जिन्होंने आसक्ति के दोष को जीत लिया है, जिनकी परमात्मा के स्वरूप में नित्य स्थिति है, जिनकी कामनाएँ पूर्णतः नष्ट हो गई हैं और जो सुख-दुःख नामक द्वंद्वों से विमुक्त हैं, वे मोहरहित पुरुष उस अविनाशी परम पद को प्राप्त होते हैं।","द्वंद्व और कामना से मुक्त साधक की गति।"],
+["न तद्भासयते सूर्यो न शशाङ्को न पावकः ।\nयद्गत्वा न निवर्तन्ते तद्धाम परमं मम ॥ ६ ॥","उस परम पद को न सूर्य प्रकाशित कर सकता है, न चंद्रमा और न अग्नि ही; जहाँ जाकर मनुष्य लौटकर नहीं आते, वह मेरा परम धाम है।","परम धाम का स्वप्रकाश स्वरूप।"],
+["ममैवांशो जीवलोके जीवभूतः सनातनः ।\nमनःषष्ठानीन्द्रियाणि प्रकृतिस्थानि कर्षति ॥ ७ ॥","इस जीवलोक में मेरा ही सनातन अंश जीवात्मा रूप है; वह प्रकृति में स्थित मन और पाँचों इंद्रियों को आकर्षित करता है।","जीवात्मा भगवान का ही सनातन अंश है।"],
+["शरीरं यदवाप्नोति यच्चाप्युत्क्रामतीश्वरः ।\nगृहीत्वैतानि संयाति वायुर्गन्धानिवाशयात् ॥ ८ ॥","वायु जिस प्रकार गंध के स्थान से गंध को ग्रहण करके ले जाता है, वैसे ही देहादि का स्वामी जीवात्मा भी जिस शरीर को त्यागता है और जिस शरीर को प्राप्त होता है, उन दोनों से मन सहित इन इंद्रियों को ग्रहण करके ले जाता है।","पुनर्जन्म में सूक्ष्म संस्कारों का गमन।"],
+["श्रोत्रं चक्षुः स्पर्शनं च रसनं घ्राणमेव च ।\nअधिष्ठाय मनश्चायं विषयानुपसेवते ॥ ९ ॥","यह जीवात्मा श्रोत्र, नेत्र, त्वचा, रसना और घ्राण तथा मन का अधिष्ठान करके विषयों का सेवन करता है।","इंद्रियों और मन के माध्यम से विषय-भोग।"],
+["उत्क्रामन्तं स्थितं वापि भुञ्जानं वा गुणान्वितम् ।\nविमूढा नानुपश्यन्ति पश्यन्ति ज्ञानचक्षुषः ॥ १० ॥","शरीर को त्यागते हुए अथवा स्थित रहते हुए या विषयों को भोगते हुए—किसी भी अवस्था में गुणों से युक्त जीवात्मा को अज्ञानी नहीं देखते, केवल ज्ञान-नेत्र वाले ही देखते हैं।","विवेकी ही आत्मा की स्थिति को समझता है।"],
+["यतन्तो योगिनश्चैनं पश्यन्त्यात्मन्यवस्थितम् ।\nयतन्तोऽप्यकृतात्मानो नैनं पश्यन्त्यचेतसः ॥ ११ ॥","यत्न करने वाले योगी भी इस अंतःकरण में स्थित आत्मा को देखते हैं; परन्तु जिन्होंने अपने अंतःकरण को शुद्ध नहीं किया है, ऐसे अज्ञानी यत्न करते हुए भी इसे नहीं देखते।","अंतःकरण की शुद्धि आवश्यक है।"],
+["यदादित्यगतं तेजो जगद्भासयतेऽखिलम् ।\nयच्चन्द्रमसि यच्चाग्नौ तत्तेजो विद्धि मामकम् ॥ १२ ॥","सूर्य में स्थित जो तेज संपूर्ण जगत को प्रकाशित करता है, तथा जो तेज चंद्रमा में है और जो अग्नि में है—उसको तू मेरा ही तेज समझ।","प्रकृति के प्रकाश में ईश्वर का तेज।"],
+["गामाविश्य च भूतानि धारयाम्यहमोजसा ।\nपुष्णामि चौषधीः सर्वाः सोमो भूत्वा रसात्मकः ॥ १३ ॥","मैं ही पृथ्वी में प्रवेश करके अपनी शक्ति से सब प्राणियों को धारण करता हूँ, और रसस्वरूप चंद्रमा होकर सब औषधियों को पुष्ट करता हूँ।","पोषण और जीवन-शक्ति का आधार।"],
+["अहं वैश्वानरो भूत्वा प्राणिनां देहमाश्रितः ।\nप्राणापानसमायुक्तः पचाम्यन्नं चतुर्विधम् ॥ १४ ॥","प्राणियों के शरीर में स्थित प्राण और अपान से युक्त वैश्वानर अग्नि होकर मैं ही चार प्रकार के अन्न को पचाता हूँ।","जठराग्नि रूप में भगवान।"],
+["सर्वस्य चाहं हृदि सन्निविष्टो मत्तः स्मृतिर्ज्ञानमपोहनं च ।\nवेदैश्च सर्वैरहमेव वेद्यो वेदान्तकृद्वेदविदेव चाहम् ॥ १५ ॥","मैं ही सबके हृदय में स्थित हूँ, मुझसे ही स्मृति, ज्ञान और अपोहन (विस्मरण/संशय-निवृत्ति) होता है; सब वेदों द्वारा जानने योग्य मैं ही हूँ, वेदांत का कर्ता और वेदों को जानने वाला भी मैं ही हूँ।","हृदयस्थ परमात्मा और वेदों का सार।"],
+["द्वाविमौ पुरुषौ लोके क्षरश्चाक्षर एव च ।\nक्षरः सर्वाणि भूतानि कूटस्थोऽक्षर उच्यते ॥ १६ ॥","इस संसार में क्षर और अक्षर—ये दो प्रकार के पुरुष हैं; इनमें संपूर्ण भूतों के शरीर तो क्षर हैं और जीवात्मा की कूटस्थ स्थिति अक्षर कही जाती है।","क्षर और अक्षर का भेद।"],
+["उत्तमः पुरुषस्त्वन्यः परमात्मेत्युदाहृतः ।\nयो लोकत्रयमाविश्य बिभर्त्यव्यय ईश्वरः ॥ १७ ॥","इन दोनों से उत्तम पुरुष तो अन्य ही है, जो तीनों लोकों में प्रवेश करके सबका भरण-पोषण करने वाला अविनाशी ईश्वर 'परमात्मा' कहा गया है।","परमात्मा क्षर और अक्षर से परे हैं।"],
+["यस्मात्क्षरमतीतोऽहमक्षरादपि चोत्तमः ।\nअतोऽस्मि लोके वेदे च प्रथितः पुरुषोत्तमः ॥ १८ ॥","क्योंकि मैं क्षर से अतीत हूँ और अक्षर से भी उत्तम हूँ, इसलिए लोक में और वेद में मैं 'पुरुषोत्तम' के नाम से प्रसिद्ध हूँ।","पुरुषोत्तम नाम की सार्थकता।"],
+["यो मामेवमसम्मूढो जानाति पुरुषोत्तमम् ।\nस सर्वविद्भजति मां सर्वभावेन भारत ॥ १९ ॥","हे भारत! जो मोहरहित पुरुष मुझको इस प्रकार पुरुषोत्तम जानता है, वह सर्वज्ञ पुरुष सब प्रकार से मुझको ही भजता है।","पुरुषोत्तम के ज्ञान से सर्वज्ञता और भक्ति।"],
+["इति गुह्यतमं शास्त्रमिदमुक्तं मयानघ ।\nएतद्बुद्ध्वा बुद्धिमान्स्यात्कृतकृत्यश्च भारत ॥ २० ॥","हे निष्पाप भारत! इस प्रकार यह अति गोपनीय शास्त्र मेरे द्वारा कहा गया; इसको जानकर मनुष्य बुद्धिमान और कृतार्थ हो जाता है।","अध्याय का सार: पुरुषोत्तम के बोध से जीवन कृतार्थ होता है।"]
+];
+
+const container=document.getElementById("verses");
+data.forEach((v,i)=>{
+ const card=document.createElement("section");
+ card.className="verse";
+ card.dataset.search=(i+1)+" "+v.join(" ");
+ card.innerHTML=`
+ <h2><span>॥ श्लोक 15.${i+1} ॥</span><button class="copy-btn" onclick="copyVerse(${i})">कॉपी</button></h2>
+ <div class="sanskrit">${v[0]}</div>
+ <div class="meaning">
+ <p><span class="label">सरल हिन्दी अर्थ:</span><br>${v[1]}</p>
+ <p class="bhav"><span class="label">भावार्थ:</span> ${v[2]}</p>
+ </div>`;
+ container.appendChild(card);
+});
+
+function filterVerses(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ document.querySelectorAll(".verse").forEach(card=>{
+ card.style.display=card.dataset.search.toLowerCase().includes(q)?"block":"none";
+ });
+}
+let meaningsVisible=true;
+function toggleMeanings(){
+ meaningsVisible=!meaningsVisible;
+ document.querySelectorAll(".meaning").forEach(el=>{
+ el.classList.toggle("hidden",!meaningsVisible);
+ });
+}
+function copyVerse(i){
+ const v=data[i];
+ const txt=`श्रीमद्भगवद्गीता 15.${i+1}\n${v[0]}\nअर्थ: ${v[1]}\nभावार्थ: ${v[2]}`;
+ navigator.clipboard?.writeText(txt).catch(()=>{});
+ const toast=document.getElementById("toast");
+ toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),1800);
+}
+</script>
+</body>
+</html>
