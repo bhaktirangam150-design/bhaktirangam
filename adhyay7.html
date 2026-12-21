@@ -1,408 +1,155 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>श्रीमद्भगवद्गीता — अध्याय 7 : ज्ञान-विज्ञान योग | Bhaktirangam</title>
-    <meta name="description" content="श्रीमद्भगवद्गीता अध्याय 7 ज्ञान-विज्ञान योग के सभी 30 संस्कृत श्लोक, हिन्दी अनुवाद, विस्तृत भावार्थ एवं सार। Bhaktirangam Global Sanatan Digital Library">
-    <style>
-        :root {
-            --saffron: #d95d16;
-            --saffron-dark: #a84009;
-            --saffron-light: #ffede0;
-            --gold: #c9971c;
-            --gold-light: #fdf6e3;
-            --gold-border: #e5c66b;
-            --bg-cream: #fffaf0;
-            --text-dark: #2c1e12;
-            --text-muted: #5c432d;
-            --card-bg: #ffffff;
-            --shadow: 0 4px 14px rgba(168, 64, 9, 0.08);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: "Noto Sans Devanagari", "Mangal", "Kokila", "Nirmala UI", system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-            line-height: 1.75;
-            padding-bottom: 50px;
-        }
-
-        /* Header */
-        header {
-            background: linear-gradient(135deg, var(--saffron-dark) 0%, var(--saffron) 55%, var(--gold) 100%);
-            color: #fff;
-            text-align: center;
-            padding: 28px 16px 24px;
-            border-bottom: 4px solid var(--gold-border);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
-
-        .brand-name {
-            font-size: 0.95rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: #ffe8b3;
-            margin-bottom: 6px;
-            font-weight: 600;
-        }
-
-        header h1 {
-            font-size: clamp(1.55rem, 4vw, 2.3rem);
-            font-weight: 700;
-            margin-bottom: 6px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }
-
-        header p {
-            font-size: clamp(1rem, 2.5vw, 1.2rem);
-            color: #fff5e1;
-        }
-
-        /* Navigation & Controls */
-        .container {
-            max-width: 920px;
-            margin: 0 auto;
-            padding: 0 16px;
-        }
-
-        .nav-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            background: var(--card-bg);
-            border: 1px solid var(--gold-border);
-            border-radius: 10px;
-            padding: 12px 16px;
-            margin: 20px 0;
-            box-shadow: var(--shadow);
-        }
-
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            border: 1px solid var(--gold-border);
-            background: var(--gold-light);
-            color: var(--saffron-dark);
-            transition: all 0.2s ease;
-            font-family: inherit;
-        }
-
-        .btn:hover {
-            background: var(--saffron);
-            color: #fff;
-            border-color: var(--saffron-dark);
-        }
-
-        .btn-primary {
-            background: var(--saffron);
-            color: #fff;
-            border-color: var(--saffron-dark);
-        }
-
-        .btn-primary:hover {
-            background: var(--saffron-dark);
-        }
-
-        /* Intro & Summary Cards */
-        .info-card {
-            background: linear-gradient(180deg, #fffdf7 0%, var(--gold-light) 100%);
-            border: 1.5px solid var(--gold-border);
-            border-left: 6px solid var(--saffron);
-            border-radius: 10px;
-            padding: 22px;
-            margin: 22px 0;
-            box-shadow: var(--shadow);
-        }
-
-        .info-card h2 {
-            color: var(--saffron-dark);
-            font-size: 1.35rem;
-            margin-bottom: 10px;
-            border-bottom: 1px dashed var(--gold-border);
-            padding-bottom: 6px;
-        }
-
-        .info-card p {
-            margin-bottom: 10px;
-            color: var(--text-dark);
-            text-align: justify;
-        }
-
-        /* Quick Jump */
-        .quick-jump {
-            background: var(--card-bg);
-            border: 1px solid var(--gold-border);
-            border-radius: 10px;
-            padding: 14px 16px;
-            margin: 18px 0 26px;
-            box-shadow: var(--shadow);
-        }
-
-        .quick-jump-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--saffron-dark);
-            margin-bottom: 10px;
-        }
-
-        .jump-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .jump-grid a {
-            display: inline-block;
-            padding: 4px 10px;
-            background: var(--saffron-light);
-            color: var(--saffron-dark);
-            border: 1px solid var(--gold-border);
-            border-radius: 5px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .jump-grid a:hover {
-            background: var(--saffron);
-            color: #fff;
-        }
-
-        /* Shloka Card */
-        .shloka-card {
-            background: var(--card-bg);
-            border: 1px solid var(--gold-border);
-            border-top: 4px solid var(--gold);
-            border-radius: 12px;
-            padding: 22px;
-            margin-bottom: 24px;
-            box-shadow: var(--shadow);
-            page-break-inside: avoid;
-        }
-
-        .shloka-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #f0e1c2;
-        }
-
-        .shloka-num {
-            background: linear-gradient(135deg, var(--saffron), var(--gold));
-            color: #fff;
-            font-weight: 700;
-            font-size: 0.95rem;
-            padding: 4px 12px;
-            border-radius: 20px;
-        }
-
-        .copy-btn {
-            background: var(--gold-light);
-            color: var(--saffron-dark);
-            border: 1px solid var(--gold-border);
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        .copy-btn:hover {
-            background: var(--saffron);
-            color: #fff;
-        }
-
-        .speaker {
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: var(--saffron-dark);
-            text-align: center;
-            margin-bottom: 6px;
-        }
-
-        .sanskrit-text {
-            font-size: clamp(1.15rem, 2.8vw, 1.38rem);
-            font-weight: 700;
-            color: #7c2d06;
-            text-align: center;
-            background: #fff9ed;
-            border: 1px solid #f2dfb6;
-            border-radius: 8px;
-            padding: 16px 12px;
-            margin-bottom: 16px;
-            line-height: 1.9;
-            white-space: pre-line;
-        }
-
-        .section-label {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--saffron-dark);
-            margin-top: 12px;
-            margin-bottom: 4px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .translation {
-            font-size: 1.03rem;
-            color: var(--text-dark);
-            font-weight: 600;
-            background: #fdfaf3;
-            padding: 10px 14px;
-            border-left: 3px solid var(--gold);
-            border-radius: 4px;
-        }
-
-        .bhavarth {
-            font-size: 0.98rem;
-            color: var(--text-muted);
-            padding: 8px 14px;
-            text-align: justify;
-        }
-
-        /* Ending Banner */
-        .closing-shloka {
-            text-align: center;
-            background: linear-gradient(135deg, var(--gold-light), var(--saffron-light));
-            border: 2px solid var(--gold);
-            border-radius: 12px;
-            padding: 20px;
-            margin: 28px 0;
-            color: var(--saffron-dark);
-            font-weight: 700;
-            font-size: 1.15rem;
-            line-height: 1.9;
-        }
-
-        footer {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 30px;
-            padding-top: 18px;
-            border-top: 1px solid var(--gold-border);
-        }
-
-        /* Toast notification */
-        #toast {
-            visibility: hidden;
-            min-width: 220px;
-            background-color: #2c1e12;
-            color: #fff;
-            text-align: center;
-            border-radius: 8px;
-            padding: 10px 16px;
-            position: fixed;
-            z-index: 1000;
-            left: 50%;
-            bottom: 24px;
-            transform: translateX(-50%);
-            font-size: 0.92rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-
-        #toast.show {
-            visibility: visible;
-            animation: fadein 0.3s, fadeout 0.3s 2s;
-        }
-
-        @keyframes fadein {
-            from { bottom: 0; opacity: 0; }
-            to { bottom: 24px; opacity: 1; }
-        }
-        @keyframes fadeout {
-            from { bottom: 24px; opacity: 1; }
-            to { bottom: 0; opacity: 0; }
-        }
-
-        /* Print / PDF Styles */
-        @media print {
-            body {
-                background: #fff;
-                color: #000;
-                padding-bottom: 0;
-            }
-            .nav-bar, .quick-jump, .copy-btn, #toast {
-                display: none !important;
-            }
-            header {
-                background: none;
-                color: #000;
-                border-bottom: 2px solid #a84009;
-                box-shadow: none;
-            }
-            header h1, header p, .brand-name {
-                color: #000;
-                text-shadow: none;
-            }
-            .shloka-card, .info-card {
-                box-shadow: none;
-                border: 1px solid #ccc;
-                page-break-inside: avoid;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<meta name="description" content="श्रीमद्भगवद्गीता सप्तम अध्याय — ज्ञानविज्ञानयोग। 30 संस्कृत श्लोक, सरल हिन्दी अर्थ और भावार्थ।">
+<title>सप्तम अध्याय — ज्ञानविज्ञानयोग | Bhaktirangam</title>
+<style>
+:root{--bg:#101b2d;--panel:#192941;--gold:#e7bd69;--text:#f5f0e5;--muted:#c5cbd5;--line:#35445a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Noto Serif Devanagari",serif;line-height:1.8}
+header{text-align:center;padding:30px 16px 22px;background:linear-gradient(135deg,#101b2d,#263b56);border-bottom:1px solid var(--gold)}
+h1{color:var(--gold);font-size:27px;margin:8px 0}
+.subtitle{color:#e8d7b2}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:15px}
+nav a,.btn{color:var(--gold);border:1px solid #8e7547;border-radius:8px;padding:8px 13px;text-decoration:none;background:#192941;font-size:14px}
+main{max-width:900px;margin:auto;padding:12px}
+.intro,.verse{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:15px 0}
+.intro h2,.verse h2{color:var(--gold);margin-top:0}
+.verse h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sanskrit{font-size:21px;line-height:2.1;color:#fff4dc;text-align:center;white-space:pre-line}
+.meaning{color:#e8e4da;font-size:16px}
+.bhav{color:#d6c49c;font-size:15px;border-left:3px solid var(--gold);padding-left:12px;margin-top:12px}
+.label{color:var(--gold);font-weight:bold}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+input{flex:1;min-width:180px;background:#192941;color:white;border:1px solid #68778c;border-radius:8px;padding:12px;font-size:16px}
+button{cursor:pointer}
+.copy-btn{color:var(--gold);border:1px solid #8e7547;border-radius:6px;padding:4px 10px;background:#101b2d;font-size:13px;font-family:inherit}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.hidden{display:none}
+#toast{visibility:hidden;min-width:190px;background:#0b1320;color:var(--gold);border:1px solid var(--gold);text-align:center;border-radius:8px;padding:9px 14px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;z-index:99}
+#toast.show{visibility:visible}
+@media(max-width:600px){h1{font-size:23px}.sanskrit{font-size:19px}.intro,.verse{padding:13px}}
+@media print{body{background:white;color:black}.verse,.intro{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.sanskrit,.meaning,.bhav{color:black}nav,.controls,.copy-btn,#toast,footer{display:none}}
+</style>
 </head>
 <body>
-
-<header id="top">
-    <div class="brand-name">Bhaktirangam Global Sanatan Digital Library</div>
-    <h1>श्रीमद्भगवद्गीता — अध्याय 7</h1>
-    <p>॥ अथ सप्तमोऽध्यायः — ज्ञानविज्ञानयोगः ॥</p>
+<header>
+<div style="color:#e7bd69">॥ श्रीमद्भगवद्गीतायै नमः ॥</div>
+<h1>सप्तमोऽध्यायः — ज्ञानविज्ञानयोगः</h1>
+<div class="subtitle">ज्ञान-विज्ञान योग • 30 श्लोक</div>
+<div>श्रीमद्भगवानुवाच</div>
 </header>
 
-<div class="container">
-    <!-- Top Navigation -->
-    <div class="nav-bar">
-        <div class="nav-links">
-            <a href="geeta.html" class="btn">← गीता मुख्य पृष्ठ</a>
-            <a href="adhyay6.html" class="btn">← अध्याय 6</a>
-            <a href="adhyay8.html" class="btn">अध्याय 8 →</a>
-        </div>
-        <div class="nav-links">
-            <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ प्रिंट / PDF</button>
-        </div>
-    </div>
+<nav>
+<a href="index.html">मुख्य पृष्ठ</a>
+<a href="geeta.html">गीता अध्याय सूची</a>
+<a href="adhyay6.html">← अध्याय 6</a>
+<a href="adhyay8.html">अध्याय 8 →</a>
+</nav>
 
-    <!-- Chapter Introduction -->
-    <section class="info-card">
-        <h2>📖 अध्याय परिचय : ज्ञान-विज्ञान योग</h2>
-        <p>श्रीमद्भगवद्गीता का सातवाँ अध्याय <strong>‘ज्ञान-विज्ञान योग’</strong> भक्ति, ज्ञान और विज्ञान का अद्भुत संगम है। छठे अध्याय (आत्मसंयम योग) के अंत में भगवान श्रीकृष्ण ने कहा था कि जो साधक श्रद्धापूर्वक अपने मन को मुझमें लगाकर भजन करता है, वह सब योगियों में श्रेष्ठ है। अब इस अध्याय में भगवान स्वयं अपने समग्र स्वरूप, अपनी <strong>अपरा (जड़)</strong> और <strong>परा (चेतन)</strong> प्रकृति, जगत की उत्पत्ति-प्रलय और चार प्रकार के भक्तों का विस्तार से वर्णन करते हैं।</p>
-        <p>इस अध्याय में कुल <strong>30 श्लोक</strong> हैं। यहाँ ‘ज्ञान’ से तात्पर्य शास्त्रों के माध्यम से परमात्मा के तत्त्व को जानना है और ‘विज्ञान’ से तात्पर्य उसी तत्त्व का प्रत्यक्ष अनुभव करना है।</p>
-    </section>
+<main>
+<section class="intro">
+<h2>अध्याय का सार</h2>
+<p>इस अध्याय में भगवान श्रीकृष्ण ज्ञान और विज्ञान का पूर्ण रहस्य समझाते हैं। ‘ज्ञान’ शास्त्रों द्वारा परमात्मा को जानना है और ‘विज्ञान’ उसी तत्त्व का प्रत्यक्ष अनुभव है।</p>
+<p>भगवान अपनी दो प्रकृतियों—अपरा (पृथ्वी, जल, अग्नि, वायु, आकाश, मन, बुद्धि, अहंकार) और परा (जीवरूप चेतन प्रकृति)—का वर्णन करते हैं। संपूर्ण जगत सूत्र में मणियों की भाँति भगवान में ही पिरोया है। वे माया से तरने का उपाय, चार प्रकार के भक्त, देवोपासना का फल और अंतकाल में भगवद्-स्मरण का उपदेश देते हैं।</p>
+<p><b style="color:#e7bd69">मुख्य शिक्षा:</b> अनन्य श्रद्धा और शरणागति से त्रिगुणमयी माया पार होती है, और ‘सब कुछ वासुदेव ही है’—यही ज्ञान-विज्ञान योग की आधारशिला है।</p>
+</section>
 
-    <!-- Quick Jump -->
-    <div class="quick-jump">
-        <div class="quick-jump-title">त्वरित श्लोक नेविगेशन (7.1 – 7.30):</div>
-        <div class="jump-grid" id="jumpGrid"></div>
-    </div>
+<div class="controls">
+<input id="search" type="search" placeholder="श्लोक संख्या या शब्द खोजें..." oninput="filterVerses()">
+<button class="btn" onclick="toggleMeanings()">अर्थ दिखाएँ / छिपाएँ</button>
+<button class="btn" onclick="window.print()">प्रिंट / PDF</button>
+</div>
 
-    <!-- All 30 Shlokas Container -->
-    <main id="sh
+<div id="verses"></div>
+
+<nav>
+<a href="geeta.html">अध्याय सूची</a>
+<a href="adhyay6.html">← पूर्व अध्याय</a>
+<a href="adhyay8.html">अगला अध्याय →</a>
+</nav>
+</main>
+
+<footer>
+॥ हरिः ॐ तत्सत् ॥
+<br>Bhaktirangam Global Sanatan Digital Library
+</footer>
+
+<div id="toast">श्लोक कॉपी हो गया</div>
+
+<script>
+const data = [
+["श्रीभगवानुवाच । मय्यासक्तमनाः पार्थ योगं युञ्जन्मदाश्रयः । असंशयं समग्रं मां यथा ज्ञास्यसि तच्छृणु ॥ १ ॥","श्रीभगवान बोले—हे पार्थ! मुझमें आसक्त मनवाला होकर और मेरे आश्रित रहकर योग का अभ्यास करते हुए तू मुझे संशयरहित तथा समग्र रूप से जिस प्रकार जानेगा, उसे सुन।","परमात्मा को पूर्णता से जानने के लिए अनन्य प्रेम और भगवान का आश्रय आवश्यक है।"],
+["ज्ञानं तेऽहं सविज्ञानमिदं वक्ष्याम्यशेषतः । यज्ज्ञात्वा नेह भूयोऽन्यज्ज्ञातव्यमवशिष्यते ॥ २ ॥","मैं तुझे विज्ञानसहित इस ज्ञान को संपूर्णता से कहूँगा, जिसे जानकर इस संसार में फिर और कुछ भी जानने योग्य शेष नहीं रहता।","शास्त्रज्ञान के साथ उसका प्रत्यक्ष अनुभव ही पूर्ण विज्ञान है।"],
+["मनुष्याणां सहस्रेषु कश्चिद्यतति सिद्धये । यततामपि सिद्धानां कश्चिन्मां वेत्ति तत्त्वतः ॥ ३ ॥","हजारों मनुष्यों में कोई एक मेरी प्राप्ति के लिए यत्न करता है और यत्न करने वाले सिद्धों में भी कोई एक ही मुझे तत्त्व से जानता है।","संसार में तत्त्वज्ञान दुर्लभ है; निष्काम साधना ही वास्तविक बोध देती है।"],
+["भूमिरापोऽनलो वायुः खं मनो बुद्धिरेव च । अहङ्कार इतीयं मे भिन्ना प्रकृतिरष्टधा ॥ ४ ॥","पृथ्वी, जल, अग्नि, वायु, आकाश, मन, बुद्धि और अहंकार—इस प्रकार यह आठ प्रकार से विभाजित मेरी अपरा (जड़) प्रकृति है।","भौतिक सृष्टि और शरीर इन्हीं आठ तत्वों से बने हैं।"],
+["अपरेयमितस्त्वन्यां प्रकृतिं विद्धि मे पराम् । जीवभूतां महाबाहो ययेदं धार्यते जगत् ॥ ५ ॥","हे महाबाहो! यह तो अपरा प्रकृति है। इससे भिन्न जीवरूप मेरी परा (चेतन) प्रकृति को जान, जिसके द्वारा यह जगत धारण किया जाता है।","चेतन शक्ति के बिना जड़ प्रकृति में गति और धारण-सामर्थ्य नहीं है।"],
+["एतद्योनीनि भूतानि सर्वाणीत्युपधारय । अहं कृत्स्नस्य जगतः प्रभवः प्रलयस्तथा ॥ ६ ॥","ऐसा समझ कि संपूर्ण प्राणी इन दोनों प्रकृतियों से उत्पन्न होते हैं और मैं संपूर्ण जगत की उत्पत्ति तथा प्रलय का मूल कारण हूँ।","सृष्टि और संहार दोनों का अंतिम आधार परमात्मा ही हैं।"],
+["मत्तः परतरं नान्यत्किञ्चिदस्ति धनञ्जय । मयि सर्वमिदं प्रोतं सूत्रे मणिगणा इव ॥ ७ ॥","हे धनंजय! मुझसे श्रेष्ठ दूसरा कुछ भी नहीं है। यह संपूर्ण जगत धागे में मोतियों की माला की भाँति मुझमें गुँथा हुआ है।","ब्रह्मांड की प्रत्येक सत्ता भगवान के सूत्र से जुड़ी है।"],
+["रसोऽहमप्सु कौन्तेय प्रभास्मि शशिसूर्ययोः । प्रणवः सर्ववेदेषु शब्दः खे पौरुषं नृषु ॥ ८ ॥","हे कौन्तेय! मैं जल में रस हूँ, चन्द्रमा और सूर्य में प्रकाश हूँ, वेदों में ॐकार हूँ, आकाश में शब्द और मनुष्यों में पुरुषार्थ हूँ।","प्रकृति के सार और श्रेष्ठ गुणों में भगवान का ही प्रकाश है।"],
+["पुण्यो गन्धः पृथिव्यां च तेजश्चास्मि विभावसौ । जीवनं सर्वभूतेषु तपश्चास्मि तपस्विषु ॥ ९ ॥","मैं पृथ्वी में पवित्र गंध हूँ, अग्नि में तेज हूँ, सब प्राणियों में जीवन हूँ और तपस्वियों में तप हूँ।","जीवन-शक्ति और साधना का तेज परमात्मा की ही विभूति है।"],
+["बीजं मां सर्वभूतानां विद्धि पार्थ सनातनम् । बुद्धिर्बुद्धिमतामस्मि तेजस्तेजस्विनामहम् ॥ १० ॥","हे पार्थ! तू संपूर्ण प्राणियों का सनातन बीज मुझको ही जान। मैं बुद्धिमानों की बुद्धि और तेजस्वियों का तेज हूँ।","विवेक और प्रभाव दोनों का मूल स्रोत ईश्वर हैं।"],
+["बलं बलवतां चाहं कामरागविवर्जितम् । धर्माविरुद्धो भूतेषु कामोऽस्मि भरतर्षभ ॥ ११ ॥","हे भरतर्षभ! मैं बलवानों में कामना और राग से रहित बल हूँ, तथा प्राणियों में धर्म के अनुकूल काम हूँ।","धर्म-सम्मत संकल्प और निर्मल बल ही भगवान का स्वरूप है।"],
+["ये चैव सात्त्विका भावा राजसास्तामसाश्च ये । मत्त एवेति तान्विद्धि न त्वहं तेषु ते मयि ॥ १२ ॥","जो सात्त्विक, राजस और तामस भाव हैं, उन्हें मुझसे ही होने वाले जान; परन्तु वास्तव में न मैं उनमें हूँ, न वे मुझमें हैं।","त्रिगुण भगवान की शक्ति से हैं, पर भगवान गुणों से अतीत हैं।"],
+["त्रिभिर्गुणमयैर्भावैरेभिः सर्वमिदं जगत् । मोहितं नाभिजानाति मामेभ्यः परमव्ययम् ॥ १३ ॥","इन तीन गुणों के भावों से यह सारा संसार मोहित हो रहा है, इसलिए गुणों से परे अविनाशी मुझको नहीं जानता।","राग-द्वेष और मोह के कारण जीव अपने परम आधार को भूल जाता है।"],
+["दैवी ह्येषा गुणमयी मम माया दुरत्यया । मामेव ये प्रपद्यन्ते मायामेतां तरन्ति ते ॥ १४ ॥","यह मेरी गुणमयी माया पार करने में अत्यंत कठिन है; परन्तु जो केवल मेरी शरण में आते हैं, वे इस माया को तर जाते हैं।","अनन्य शरणागति ही माया से पार होने का सबसे सरल मार्ग है।"],
+["न मां दुष्कृतिनो मूढाः प्रपद्यन्ते नराधमाः । माययापहृतज्ञाना आसुरं भावमाश्रिताः ॥ १५ ॥","माया से जिनका ज्ञान हर लिया गया है और जो आसुरी भाव के आश्रित हैं, ऐसे दुष्कर्मी मूढ़ लोग मुझको नहीं भजते।","अहंकार और कुकर्म विवेक को ढककर शरणागति रोकते हैं।"],
+["चतुर्विधा भजन्ते मां जनाः सुकृतिनोऽर्जुन । आर्तो जिज्ञासुरर्थार्थी ज्ञानी च भरतर्षभ ॥ १६ ॥","हे अर्जुन! पुण्यकर्म करने वाले आर्त, जिज्ञासु, अर्थार्थी और ज्ञानी—ये चार प्रकार के भक्तजन मुझको भजते हैं।","संकट, जिज्ञासा, कामना या प्रेम—किसी भी भाव से भजन शुभ है।"],
+["तेषां ज्ञानी नित्ययुक्त एकभक्तिर्विशिष्यते । प्रियो हि ज्ञानिनोऽत्यर्थमहं स च मम प्रियः ॥ १७ ॥","उनमें नित्य एकनिष्ठ भक्ति वाला ज्ञानी श्रेष्ठ है; क्योंकि ज्ञानी को मैं अत्यंत प्रिय हूँ और वह मुझे अत्यंत प्रिय है।","निष्काम प्रेमभक्ति भगवान और भक्त के बीच सर्वोच्च संबंध है।"],
+["उदाराः सर्व एवैते ज्ञानी त्वात्मैव मे मतम् । आस्थितः स हि युक्तात्मा मामेवानुत्तमां गतिम् ॥ १८ ॥","ये सभी उदार हैं, परन्तु ज्ञानी तो साक्षात् मेरा स्वरूप ही है; क्योंकि वह स्थिर मनवाला मुझमें ही स्थित है।","भगवान सभी भक्तों का सम्मान करते हैं, पर ज्ञानी को अपना स्वरूप मानते हैं।"],
+["बहूनां जन्मनामन्ते ज्ञानवान्मां प्रपद्यते । वासुदेवः सर्वमिति स महात्मा सुदुर्लभः ॥ १९ ॥","अनेक जन्मों के अंत में तत्त्वज्ञान को प्राप्त पुरुष ‘सब कुछ वासुदेव ही है’—इस भाव से मुझे भजता है; ऐसा महात्मा दुर्लभ है।","सर्वत्र वासुदेव का दर्शन दीर्घ साधना का फल है।"],
+["कामैस्तैस्तैर्हृतज्ञानाः प्रपद्यन्तेऽन्यदेवताः । तं तं नियममास्थाय प्रकृत्या नियताः स्वया ॥ २० ॥","कामनाओं से जिनका ज्ञान हर लिया गया है, वे अपने स्वभाव के अनुसार नियम लेकर अन्य देवताओं की शरण में जाते हैं।","भौतिक इच्छाएँ साधक को तात्कालिक देवोपासना की ओर ले जाती हैं।"],
+["यो यो यां यां तनुं भक्तः श्रद्धयार्चितुमिच्छति । तस्य तस्याचलां श्रद्धां तामेव विदधाम्यहम् ॥ २१ ॥","जो भक्त जिस-जिस देवता के रूप को श्रद्धा से पूजना चाहता है, उसकी उस श्रद्धा को मैं उसी देवता के प्रति स्थिर करता हूँ।","भगवान भक्त की श्रद्धा का संवर्धन स्वयं करते हैं।"],
+["स तया श्रद्धया युक्तस्तस्याराधनमीहते । लभते च ततः कामान्मयैव विहितान्हि तान् ॥ २२ ॥","वह उस श्रद्धा से युक्त होकर आराधन करता है और मेरे द्वारा ही दिए गए उन इच्छित भोगों को प्राप्त करता है।","फल देने की मूल शक्ति भी परमात्मा की ही है।"],
+["अन्तवत्तु फलं तेषां तद्भवत्यल्पमेधसाम् । देवान्देवयजो यान्ति मद्भक्ता यान्ति मामपि ॥ २३ ॥","परन्तु उन अल्पबुद्धिवालों का वह फल नाशवान है; देवता पूजने वाले देवताओं को और मेरे भक्त मुझको प्राप्त होते हैं।","लौकिक फलों की सीमा है, जबकि भक्ति अविनाशी धाम देती है।"],
+["अव्यक्तं व्यक्तिमापन्नं मन्यन्ते मामबुद्धयः । परं भावमजानन्तो ममाव्ययमनुत्तमम् ॥ २४ ॥","मेरे अविनाशी परम भाव को न जानने वाले अज्ञानी मुझे अव्यक्त से व्यक्त (मनुष्यरूप) हुआ मानते हैं।","अवतार को साधारण देह मानना परमात्मा के स्वरूप को न समझना है।"],
+["नाहं प्रकाशः सर्वस्य योगमायासमावृतः । मूढोऽयं नाभिजानाति लोको मामजमव्ययम् ॥ २५ ॥","अपनी योगमाया से छिपा हुआ मैं सबके प्रत्यक्ष नहीं होता, इसलिए यह अज्ञानी संसार मुझे अजन्मा और अविनाशी नहीं जानता।","योगमाया के आवरण के कारण ईश्वर का तत्त्व सब पर प्रकट नहीं होता।"],
+["वेदाहं समतीतानि वर्तमानानि चार्जुन । भविष्याणि च भूतानि मां तु वेद न कश्चन ॥ २६ ॥","हे अर्जुन! भूत, वर्तमान और भविष्य के सब प्राणियों को मैं जानता हूँ, परन्तु भक्तिरहित कोई मुझे नहीं जानता।","सर्वज्ञ ईश्वर का वास्तविक परिचय श्रद्धा से ही होता है।"],
+["इच्छाद्वेषसमुत्थेन द्वन्द्वमोहेन भारत । सर्वभूतानि सम्मोहं सर्गे यान्ति परन्तप ॥ २७ ॥","हे भारत! सृष्टि में इच्छा और द्वेष से उत्पन्न द्वंद्व-मोह के कारण संपूर्ण प्राणी अज्ञान में पड़ रहे हैं।","पसंद-नापसंद का द्वंद्व जीव के विवेक को धुँधला करता है।"],
+["येषां त्वन्तगतं पापं जनानां पुण्यकर्मणाम् । ते द्वन्द्वमोहनिर्मुक्ता भजन्ते मां दृढव्रताः ॥ २८ ॥","परन्तु पुण्यकर्म करने वाले जिन लोगों का पाप नष्ट हो गया है, वे द्वंद्व-मोह से मुक्त होकर दृढ़ निश्चय से मुझे भजते हैं।","निष्काम शुभ कर्मों से चित्त शुद्ध होकर भक्ति में दृढ़ता आती है।"],
+["जरामरणमोक्षाय मामाश्रित्य यतन्ति ये । ते ब्रह्म तद्विदुः कृत्स्नमध्यात्मं कर्म चाखिलम् ॥ २९ ॥","जो मेरे आश्रित होकर जरा और मरण से छूटने का यत्न करते हैं, वे ब्रह्म, संपूर्ण अध्यात्म और कर्म को जान लेते हैं।","मोक्ष के लिए शरणागति जीवन के तीनों रहस्यों का बोध कराती है।"],
+["साधिभूताधिदैवं मां साधियज्ञं च ये विदुः । प्रयाणकालेऽपि च मां ते विदुर्युक्तचेतसः ॥ ३० ॥","जो अधिभूत, अधिदैव और अधियज्ञ के सहित मुझे अंतकाल में भी जानते हैं, वे युक्तचित्त पुरुष मुझे ही प्राप्त होते हैं।","जीवनभर का स्मरण ही अंतकाल में परमात्मा की प्राप्ति कराता है।"]
+];
+
+const container=document.getElementById("verses");
+data.forEach((v,i)=>{
+ const card=document.createElement("section");
+ card.className="verse";
+ card.dataset.search=(i+1)+" "+v.join(" ");
+ card.innerHTML=`
+ <h2><span>॥ श्लोक ${i+1} ॥</span><button class="copy-btn" onclick="copyVerse(${i})">कॉपी</button></h2>
+ <div class="sanskrit">${v[0]}</div>
+ <div class="meaning">
+ <p><span class="label">सरल हिन्दी अर्थ:</span><br>${v[1]}</p>
+ <p class="bhav"><span class="label">भावार्थ:</span> ${v[2]}</p>
+ </div>`;
+ container.appendChild(card);
+});
+
+function filterVerses(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ document.querySelectorAll(".verse").forEach(card=>{
+ card.style.display=card.dataset.search.toLowerCase().includes(q)?"block":"none";
+ });
+}
+let meaningsVisible=true;
+function toggleMeanings(){
+ meaningsVisible=!meaningsVisible;
+ document.querySelectorAll(".meaning").forEach(el=>{
+ el.classList.toggle("hidden",!meaningsVisible);
+ });
+}
+function copyVerse(i){
+ const v=data[i];
+ const txt=`श्रीमद्भगवद्गीता 7.${i+1}\n${v[0]}\nअर्थ: ${v[1]}\nभावार्थ: ${v[2]}`;
+ navigator.clipboard?.writeText(txt).catch(()=>{});
+ const toast=document.getElementById("toast");
+ toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),1800);
+}
+</script>
+</body>
+</html>
