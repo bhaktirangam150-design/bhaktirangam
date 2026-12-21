@@ -1,180 +1,590 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101b2d">
-<meta name="description" content="श्रीमद्भगवद्गीता एकादश अध्याय — विश्वरूपदर्शनयोग। 55 संस्कृत श्लोक, सरल हिन्दी अर्थ और भावार्थ।">
-<title>एकादश अध्याय — विश्वरूपदर्शनयोग | Bhaktirangam</title>
-<style>
-:root{--bg:#101b2d;--panel:#192941;--gold:#e7bd69;--text:#f5f0e5;--muted:#c5cbd5;--line:#35445a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Noto Serif Devanagari",serif;line-height:1.8}
-header{text-align:center;padding:30px 16px 22px;background:linear-gradient(135deg,#101b2d,#263b56);border-bottom:1px solid var(--gold)}
-h1{color:var(--gold);font-size:27px;margin:8px 0}
-.subtitle{color:#e8d7b2}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:15px}
-nav a,.btn{color:var(--gold);border:1px solid #8e7547;border-radius:8px;padding:8px 13px;text-decoration:none;background:#192941;font-size:14px}
-main{max-width:900px;margin:auto;padding:12px}
-.intro,.verse{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:15px 0}
-.intro h2,.verse h2{color:var(--gold);margin-top:0}
-.verse h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.sanskrit{font-size:21px;line-height:2.1;color:#fff4dc;text-align:center;white-space:pre-line}
-.meaning{color:#e8e4da;font-size:16px}
-.bhav{color:#d6c49c;font-size:15px;border-left:3px solid var(--gold);padding-left:12px;margin-top:12px}
-.label{color:var(--gold);font-weight:bold}
-.controls{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
-input{flex:1;min-width:180px;background:#192941;color:white;border:1px solid #68778c;border-radius:8px;padding:12px;font-size:16px}
-button{cursor:pointer}
-.copy-btn{color:var(--gold);border:1px solid #8e7547;border-radius:6px;padding:4px 10px;background:#101b2d;font-size:13px;font-family:inherit}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
-.hidden{display:none}
-#toast{visibility:hidden;min-width:190px;background:#0b1320;color:var(--gold);border:1px solid var(--gold);text-align:center;border-radius:8px;padding:9px 14px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;z-index:99}
-#toast.show{visibility:visible}
-@media(max-width:600px){h1{font-size:23px}.sanskrit{font-size:19px}.intro,.verse{padding:13px}}
-@media print{body{background:white;color:black}.verse,.intro{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.sanskrit,.meaning,.bhav{color:black}nav,.controls,.copy-btn,#toast,footer{display:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>श्रीमद्भगवद्गीता — अध्याय 11: विश्वरूप दर्शन योग | Bhaktirangam Digital Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #08070c;
+      --bg-panel: #13101b;
+      --bg-card: #1a1526;
+      --bg-card-hover: #221b33;
+      --gold: #f0be5b;
+      --gold-bright: #ffe19c;
+      --saffron: #ff7b29;
+      --text: #f7f2e7;
+      --text-soft: #c9beab;
+      --text-dim: #988d7c;
+      --border: rgba(240, 190, 91, 0.25);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.45);
+      --shadow-glow: 0 0 0 1px rgba(240, 190, 91, 0.28), 0 14px 36px rgba(255, 123, 41, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: var(--text);
+      line-height: 1.82;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 6%, rgba(255, 123, 41, 0.18), transparent 34%),
+        radial-gradient(circle at 88% 2%, rgba(240, 190, 91, 0.18), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(143, 45, 44, 0.14), transparent 48%),
+        var(--bg-void);
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--saffron), var(--gold-bright));
+      transition: width 0.12s linear;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 7, 12, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .om-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      color: #160f06;
+      font-weight: 800;
+      background: linear-gradient(145deg, var(--gold-bright), var(--saffron));
+      box-shadow: 0 6px 18px rgba(255, 123, 41, 0.28);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel Decorative', 'Noto Sans Devanagari', serif;
+      font-size: 0.96rem;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      min-width: 220px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-box:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(240, 190, 91, 0.16);
+    }
+
+    .chip-btn {
+      background: var(--bg-card);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-family: inherit;
+    }
+
+    .chip-btn:hover, .chip-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      color: #160f06;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 20px 80px;
+    }
+
+    .chapter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .ch-pill {
+      text-decoration: none;
+      color: var(--text-soft);
+      background: var(--bg-panel);
+      border: 1px solid rgba(240, 190, 91, 0.18);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      transition: 0.2s ease;
+    }
+
+    .ch-pill:hover, .ch-pill.active {
+      background: var(--gold);
+      color: #160f06;
+      font-weight: 700;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      background: linear-gradient(135deg, rgba(26, 21, 38, 0.96), rgba(19, 16, 27, 0.94));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-glow);
+      margin-bottom: 24px;
+    }
+
+    .hero::before {
+      content: "ॐ";
+      position: absolute;
+      right: 28px;
+      top: -12px;
+      font-size: 9rem;
+      color: rgba(240, 190, 91, 0.07);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+      background: rgba(240, 190, 91, 0.12);
+      border: 1px solid rgba(240, 190, 91, 0.28);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.25;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .hero-lead {
+      color: var(--text-soft);
+      max-width: 78ch;
+      font-size: 1.03rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: rgba(8, 7, 12, 0.55);
+      border: 1px solid rgba(240, 190, 91, 0.18);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+    }
+
+    .stat-k {
+      font-size: 0.76rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .stat-v {
+      font-size: 0.96rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .section-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+    }
+
+    .highlight-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(240, 190, 91, 0.16);
+      border-radius: 14px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .highlight-item:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .highlight-cat {
+      font-size: 0.76rem;
+      color: var(--saffron);
+      font-weight: 700;
+    }
+
+    .highlight-val {
+      font-size: 1rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .highlight-ref {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .result-meta {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .verses-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .verse-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(240, 190, 91, 0.18);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .verse-card:hover {
+      border-color: rgba(240, 190, 91, 0.45);
+      background: var(--bg-card-hover);
+    }
+
+    .verse-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed rgba(240, 190, 91, 0.24);
+    }
+
+    .verse-badge {
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-size: 1rem;
+    }
+
+    .verse-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      color: var(--saffron);
+      background: rgba(255, 123, 41, 0.14);
+      border: 1px solid rgba(255, 123, 41, 0.28);
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-soft);
+      border: 1px solid rgba(240, 190, 91, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mini-btn:hover, .mini-btn.saved {
+      background: var(--gold);
+      color: #160f06;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .sanskrit {
+      font-family: 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif;
+      font-size: clamp(1.2rem, 2.3vw, 1.46rem);
+      color: #fff6e0;
+      white-space: pre-line;
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .translit {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .meaning {
+      color: var(--text-soft);
+      font-size: 1rem;
+      padding: 12px 15px;
+      border-left: 3px solid var(--gold);
+      background: rgba(8, 7, 12, 0.35);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .meaning strong {
+      color: var(--gold);
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      color: #160f06;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+    }
+
+    @media print {
+      .topbar, .chapter-strip, .filter-bar, .section-card, .verse-actions, .toast, .progress-track {
+        display: none !important;
+      }
+      body { background: #fff; color: #111; }
+      .hero, .verse-card {
+        background: #fff;
+        color: #111;
+        box-shadow: none;
+        border: 1px solid #bbb;
+        break-inside: avoid;
+      }
+      .hero h1, .verse-badge, .sanskrit, .meaning strong { color: #111; }
+      .meaning { background: #f6f6f6; border-left-color: #333; color: #222; }
+    }
+  </style>
 </head>
 <body>
-<header>
-<div style="color:#e7bd69">॥ श्रीमद्भगवद्गीतायै नमः ॥</div>
-<h1>एकादशोऽध्यायः — विश्वरूपदर्शनयोगः</h1>
-<div class="subtitle">विश्वरूप दर्शन योग • 55 श्लोक</div>
-<div>अर्जुन, संजय और श्रीभगवानुवाच</div>
-</header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
-<nav>
-<a href="index.html">मुख्य पृष्ठ</a>
-<a href="geeta.html">गीता अध्याय सूची</a>
-<a href="adhyay10.html">← अध्याय 10</a>
-<a href="adhyay12.html">अध्याय 12 →</a>
-</nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <div class="om-badge">ॐ</div>
+        <div>
+          <div class="brand-title">Bhaktirangam Digital Library</div>
+          <div class="brand-sub">श्रीमद्भगवद्गीता • अध्याय 11 (विश्वरूप दर्शन योग)</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="searchInput" class="search-box" type="search" placeholder="श्लोक, विषय या अर्थ खोजें..." aria-label="खोजें" />
+        <button id="btnSanskrit" class="chip-btn active" type="button">संस्कृत</button>
+        <button id="btnTranslit" class="chip-btn" type="button">लिप्यंतरण</button>
+        <button id="btnMeaning" class="chip-btn active" type="button">भावार्थ</button>
+        <button id="btnSavedFilter" class="chip-btn" type="button">सहेजे (0)</button>
+        <button id="btnPrint" class="chip-btn" type="button">PDF / Print</button>
+      </div>
+    </div>
+  </header>
 
-<main>
-<section class="intro">
-<h2>अध्याय का सार</h2>
-<p>इस अध्याय में अर्जुन के निवेदन पर भगवान श्रीकृष्ण अपना दिव्य, असीम और भव्य ‘विश्वरूप’ प्रकट करते हैं। संजय इस अद्भुत दृश्य का वर्णन धृतराष्ट्र से करते हैं, जिसमें अनंत नेत्र, मुख, आयुध और तेज से युक्त विराट् ब्रह्म का दर्शन होता है।</p>
-<p>अर्जुन विश्वरूप में काल की संहारक शक्ति देखकर विस्मित और भयभीत हो जाते हैं। भगवान स्पष्ट करते हैं कि योद्धा पहले ही काल द्वारा निमित्त बन चुके हैं, इसलिए अर्जुन को केवल निमित्त मात्र बनकर युद्ध करना चाहिए। अंत में भगवान पुनः अपने सौम्य चतुर्भुज और द्विभुज रूप में लौटते हैं और अनन्य भक्ति को विश्वरूप-दर्शन का सर्वोच्च उपाय बताते हैं।</p>
-<p><b style="color:#e7bd69">मुख्य शिक्षा:</b> सृष्टि और काल का संचालन ईश्वर के अधीन है; साधक को भय त्यागकर अनन्य भक्ति और शरणागति का आश्रय लेना चाहिए।</p>
-</section>
+  <main class="wrap">
+    <nav class="chapter-strip" aria-label="अध्याय सूची">
+      <a class="ch-pill" href="adhyay6.html">अध्याय 6</a>
+      <a class="ch-pill" href="adhyay7.html">अध्याय 7</a>
+      <a class="ch-pill" href="adhyay8.html">अध्याय 8</a>
+      <a class="ch-pill" href="adhyay9.html">अध्याय 9</a>
+      <a class="ch-pill" href="adhyay10.html">अध्याय 10</a>
+      <a class="ch-pill active" href="adhyay11.html">अध्याय 11</a>
+    </nav>
 
-<div class="controls">
-<input id="search" type="search" placeholder="श्लोक संख्या या शब्द खोजें..." oninput="filterVerses()">
-<button class="btn" onclick="toggleMeanings()">अर्थ दिखाएँ / छिपाएँ</button>
-<button class="btn" onclick="window.print()">प्रिंट / PDF</button>
-</div>
+    <section class="hero">
+      <div class="eyebrow">✦ दिव्य चक्षु • 55 श्लोक • काल व भक्ति का संगम</div>
+      <h1>अध्याय 11: विश्वरूप दर्शन योग</h1>
+      <p class="hero-lead">
+        अर्जुन के अनुरोध पर भगवान श्रीकृष्ण दिव्य दृष्टि प्रदान करके अपना अनंत विश्वरूप प्रकट करते हैं।
+        इसमें सृष्टि की संपूर्णता, संहारकारी काल का स्वरूप और अंततः अनन्य भक्ति का परम संदेश निहित है।
+      </p>
+      <div class="hero-grid">
+        <div class="stat-card">
+          <div class="stat-k">प्रमुख संदेश</div>
+          <div class="stat-v">ईश्वर का विराट स्वरूप व शरणागति</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">अमृत श्लोक</div>
+          <div class="stat-v">11.8, 11.32, 11.47, 11.54–11.55</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">संपूर्ण पाठ</div>
+          <div class="stat-v">सभी 55 श्लोक + त्वरित संदर्भ</div>
+        </div>
+      </div>
+    </section>
 
-<div id="verses"></div>
+    <section class="section-card">
+      <div class="section-title">
+        <span>अध्याय के प्रमुख क्षण (क्लिक करके श्लोक पर जाएं)</span>
+        <span class="result-meta">त्वरित संदर्भ</span>
+      </div>
+      <div class="highlight-grid" id="highlightGrid"></div>
+    </section>
 
-<nav>
-<a href="geeta.html">अध्याय सूची</a>
-<a href="adhyay10.html">← पूर्व अध्याय</a>
-<a href="adhyay12.html">अगला अध्याय →</a>
-</nav>
-</main>
+    <div class="filter-bar">
+      <div class="filter-pills" id="categoryPills"></div>
+      <div class="result-meta" id="resultCount">55 श्लोक प्रदर्शित</div>
+    </div>
 
-<footer>
-॥ हरिः ॐ तत्सत् ॥
-<br>Bhaktirangam Global Sanatan Digital Library
-</footer>
+    <section class="verses-grid" id="versesGrid"></section>
 
-<div id="toast">श्लोक कॉपी हो गया</div>
+    <footer class="footer">
+      Bhaktirangam Global Sanatan Digital Library • श्रीमद्भगवद्गीता — अध्याय 11 (विश्वरूप दर्शन योग)
+    </footer>
+  </main>
 
-<script>
-const data = [
-["अर्जुन उवाच । मदनुग्रहाय परमं गुह्यमध्यात्मसंज्ञितम् ।\nयत्त्वयोक्तं वचस्तेन मोहोऽयं विगतो मम ॥ १ ॥","अर्जुन बोले—मुझ पर अनुग्रह करने के लिए आपने जो परम गोपनीय अध्यात्म-विषयक वचन कहा, उससे मेरा यह मोह नष्ट हो गया है।","सत्-उपदेश से संशय और भ्रम दूर होता है।"],
-["भवाप्ययौ हि भूतानां श्रुतौ विस्तरशो मया ।\nत्वत्तः कमलपत्राक्ष माहात्म्यमपि चाव्ययम् ॥ २ ॥","हे कमलनयन! मैंने आपसे प्राणियों की उत्पत्ति और प्रलय तथा आपका अविनाशी माहात्म्य विस्तार से सुना है।","सृष्टि के मूल और भगवान की महिमा का स्मरण।"],
-["एवमेतद्यथात्थ त्वमात्मानं परमेश्वर ।\nद्रष्टुमिच्छामि ते रूपमैश्वरं पुरुषोत्तम ॥ ३ ॥","हे परमेश्वर! हे पुरुषोत्तम! आप अपने को जैसा कहते हैं, वह ठीक वैसा ही है; अब मैं आपके ऐश्वर्यमय रूप को देखना चाहता हूँ।","ज्ञान के पश्चात् साक्षात्कार की आकांक्षा।"],
-["मन्यसे यदि तच्छक्यं मया द्रष्टुमिति प्रभो ।\nयोगेश्वर ततो मे त्वं दर्शयात्मानमव्ययम् ॥ ४ ॥","हे प्रभो! हे योगेश्वर! यदि आप समझते हैं कि मेरे द्वारा वह रूप देखा जाना संभव है, तो आप मुझे अपना अविनाशी स्वरूप दिखाइए।","विनम्रता और पात्रता का निवेदन।"],
-["श्रीभगवानुवाच । पश्य मे पार्थ रूपाणि शतशोऽथ सहस्रशः ।\nनानाविधानि दिव्यानि नानावर्णाकृतीनि च ॥ ५ ॥","श्रीभगवान बोले—हे पार्थ! मेरे सैकड़ों और हजारों दिव्य, अनेक प्रकार के, अनेक रंगों और आकृतियों वाले रूपों को देख।","विश्वरूप की अनंत विविधता।"],
-["पश्यादित्यान्वसून् रुद्रानश्विनौ मरुतस्तथा ।\nबहून्यदृष्टपूर्वाणि पश्याश्चर्याणि भारत ॥ ६ ॥","हे भारत! आदित्यों, वसुओं, रुद्रों, अश्विनीकुमारों और मरुतों को देख; तथा पहले न देखे हुए अनेक आश्चर्यमय रूपों को देख।","समस्त देवगणों का एक ही विराट् में समाहार।"],
-["इहैकस्थं जगत्कृत्स्नं पश्याद्य सचराचरम् ।\nमम देहे गुडाकेश यच्चान्यद्द्रष्टुमिच्छसि ॥ ७ ॥","हे गुडाकेश! आज मेरे इस शरीर में एक ही स्थान पर स्थित चराचर सहित संपूर्ण जगत को देख, और जो कुछ भी तू देखना चाहता है, उसे देख।","एक ही स्वरूप में संपूर्ण ब्रह्मांड का दर्शन।"],
-["न तु मां शक्यसे द्रष्टुमनेनैव स्वचक्षुषा ।\nदिव्यं ददामि ते चक्षुः पश्य मे योगमैश्वरम् ॥ ८ ॥","परन्तु तू इन अपने प्राकृत नेत्रों से मुझे नहीं देख सकता; इसलिए मैं तुझे दिव्य नेत्र देता हूँ, जिससे तू मेरे ऐश्वर्यमय योग को देख।","अलौकिक सत्य के दर्शन के लिए दिव्य दृष्टि आवश्यक है।"],
-["सञ्जय उवाच । एवमुक्त्वा ततो राजन्महायोगेश्वरो हरिः ।\nदर्शयामास पार्थाय परमं रूपमैश्वरम् ॥ ९ ॥","संजय बोले—हे राजन्! ऐसा कहकर महायोगेश्वर भगवान श्रीहरि ने अर्जुन को अपना परम ऐश्वर्यमय रूप दिखाया।","दर्शन का आरंभ।"],
-["अनेकवक्त्रनयनमनेकाद्भुतदर्शनम् ।\nअनेकदिव्याभरणं दिव्यानेकोद्यतायुधम् ॥ १० ॥","अनेक मुख और नेत्रों से युक्त, अनेक अद्भुत दर्शनों वाले, अनेक दिव्य आभूषणों और अनेक उठे हुए दिव्य आयुधों वाले रूप को दिखाया।","विश्वरूप का विराट् अलंकरण और सामर्थ्य।"],
-["दिव्यमाल्याम्बरधरं दिव्यगन्धानुलेपनम् ।\nसर्वाश्चर्यमयं देवमनन्तं विश्वतोमुखम् ॥ ११ ॥","दिव्य माला और वस्त्र धारण किए हुए, दिव्य गंध का लेप लगाए हुए, सर्वाश्चर्यमय, अनंत और सब ओर मुख वाले देव को देखा।","सौंदर्य और विस्मय का अद्भुत संगम।"],
-["दिवि सूर्यसहस्रस्य भवेद्युगपदुत्थिता ।\nयदि भाः सदृशी सा स्याद्भासस्तस्य महात्मनः ॥ १२ ॥","आकाश में यदि हजारों सूर्यों का प्रकाश एक साथ उदय हो, तो वह भी उस महात्मा के रूप के प्रकाश के समान शायद ही हो।","अवर्णनीय दिव्य तेज।"],
-["तत्रैकस्थं जगत्कृत्स्नं प्रविभक्तमनेकधा ।\nअपश्यद्देवदेवस्य शरीरे पाण्डवस्तदा ॥ १३ ॥","तब पांडव ने देवताओं के देव के शरीर में एक स्थान पर स्थित, अनेक प्रकार से विभक्त संपूर्ण जगत को देखा।","एकता में अनेकता का प्रत्यक्ष अनुभव।"],
-["ततः स विस्मयाविष्टो हृष्टरोमा धनञ्जयः ।\nप्रणम्य शिरसा देवं कृताञ्जलिरभाषत ॥ १४ ॥","तब विस्मय से भर गए और रोमांचित हुए धनंजय ने देव को सिर झुकाकर प्रणाम किया और हाथ जोड़कर कहा।","अद्भुत दर्शन पर भक्तिपूर्ण नमन।"],
-["अर्जुन उवाच । पश्यामि देवांस्तव देव देहे\nसर्वांस्तथा भूतविशेषसङ्घान् ।\nब्रह्माणमीशं कमलासनस्थ\nमृषींश्च सर्वानुरगांश्च दिव्यान् ॥ १५ ॥","अर्जुन बोले—हे देव! मैं आपके शरीर में सब देवताओं को तथा प्राणियों के विशेष समूहों को, कमल के आसन पर बैठे ब्रह्मा को, शिव को और सब ऋषियों तथा दिव्य नागों को देखता हूँ।","समस्त सृष्टि का समावेश।"],
-["अनेकबाहूदरवक्त्रनेत्रं\nपश्यामि त्वां सर्वतोऽनन्तरूपम् ।\nनान्तं न मध्यं न पुनस्तवादिं\nपश्यामि विश्वेश्वर विश्वरूप ॥ १६ ॥","हे विश्वेश्वर! हे विश्वरूप! मैं आपको अनेक भुजाओं, उदरों, मुखों और नेत्रों से युक्त तथा सब ओर अनंत रूप वाला देखता हूँ; न आपका अंत देखता हूँ, न मध्य और न ही आदि।","काल और आकार से परे विराट् सत्ता।"],
-["किरीटिनं गदिनं चक्रिणं च\nतेजोराशिं सर्वतो दीप्तिमन्तम् ।\nपश्यामि त्वां दुर्निरीक्ष्यं समन्ताद्\nदीप्तानलार्कद्युतिमप्रमेयम् ॥ १७ ॥","मुकुट, गदा और चक्र धारण किए हुए, तेज के पुंज, सब ओर से चमकते हुए, कठिनता से देखने योग्य, प्रज्वलित अग्नि और सूर्य के समान ज्योति वाले तथा अप्रमेय रूप को मैं देखता हूँ।","भक्ति-चिह्नों और प्रखर तेज का समन्वय।"],
-["त्वमक्षरं परमं वेदितव्यं\nत्वमस्य विश्वस्य परं निधानम् ।\nत्वमव्ययः शाश्वतधर्मगोप्ता\nसनातनस्त्वं पुरुषो मतो मे ॥ १८ ॥","आप परम जानने योग्य अक्षर ब्रह्म हैं, इस विश्व के परम आश्रय हैं, अविनाशी हैं, सनातन धर्म के रक्षक हैं और मेरा मत है कि आप सनातन पुरुष हैं।","धर्म और सृष्टि के शाश्वत आधार।"],
-["अनादिमध्यान्तमनन्तवीर्य\nमनन्तबाहुं शशिसूर्यनेत्रम् ।\nपश्यामि त्वां दीप्तहुताशवक्त्रं\nस्वतेजसा विश्वमिदं तपन्तम् ॥ १९ ॥","आदि, मध्य और अंत से रहित, अनंत सामर्थ्य वाले, अनंत भुजाओं वाले, चंद्रमा और सूर्य को नेत्र बनाए हुए, प्रज्वलित अग्नि के मुख वाले और अपने तेज से इस विश्व को तपाते हुए मैं आपको देखता हूँ।","सृष्टि के प्राण और संहार का तेज।"],
-["द्यावापृथिव्योरिदमन्तरं हि\nव्याप्तं त्वयैकेन दिशश्च सर्वाः ।\nदृष्ट्वाद्भुतं रूपमिदं तवोग्रं\nलोकत्रयं प्रव्यथितं महात्मन् ॥ २० ॥","स्वर्ग और पृथ्वी के बीच का यह सारा अंतरिक्ष तथा सब दिशाएँ केवल आप ही से व्याप्त हैं; हे महात्मन्! आपके इस अद्भुत और उग्र रूप को देखकर तीनों लोक अत्यंत व्यथित हो रहे हैं।","विश्वरूप की भव्यता से उत्पन्न लोक-कंपन।"],
-["अमी हि त्वां सुरसङ्घा विशन्ति\nकेचिद्भीताः प्राञ्जलयो गृणन्ति ।\nस्वस्तीत्युक्त्वा महर्षिसिद्धसङ्घाः\nस्तुवन्ति त्वां स्तुतिभिः पुष्कलाभिः ॥ २१ ॥","ये देवतागण आप में प्रवेश कर रहे हैं; कुछ भयभीत होकर हाथ जोड़े आपका नाम जप रहे हैं; महर्षियों और सिद्धों के समूह ‘स्वस्ति’ कहकर उत्तम स्तुतियों से आपकी स्तुति कर रहे हैं।","देवताओं और संतों की शरणागति।"],
-["रुद्रादित्या वसवो ये च साध्या\nविश्वेऽश्विनौ मरुतश्चोष्मपाश्च ।\nगन्धर्वयक्षासुरसिद्धसङ्घा\nवीक्षन्ते त्वां विस्मिताश्चैव सर्वे ॥ २२ ॥","रुद्र, आदित्य, वसु, साध्य, विश्वेदेव, अश्विनीकुमार, मरुत, ऊष्मप (पितर) तथा गंधर्व, यक्ष, असुर और सिद्धों के समूह—ये सब विस्मित होकर आपको देख रहे हैं।","सभी लोकों में व्याप्त विस्मय।"],
-["रूपं महत्ते बहुवक्त्रनेत्रं\nमहाबाहो बहुबाहूरुपादम् ।\nबहूदरं बहुदंष्ट्राकरालं\nदृष्ट्वा लोकाः प्रव्यथितास्तथाहम् ॥ २३ ॥","हे महाबाहो! आपके बहुत मुख और नेत्रों वाले, बहुत भुजाओं, जाँघों और पैरों वाले, बहुत उदरों तथा बहुत दाढ़ों के कारण विकराल महान रूप को देखकर सब लोक व्यथित हैं और मैं भी।","अत्यंत उग्र स्वरूप का प्रभाव।"],
-["नभःस्पृशं दीप्तमनेकवर्णं\nव्यात्ताननं दीप्तविशालनेत्रम् ।\nदृष्ट्वा हि त्वां प्रव्यथितान्तरात्मा\nधृतिं न विन्दामि शमं च विष्णो ॥ २४ ॥","हे विष्णो! आकाश को छूते हुए, दीप्तिमान, अनेक रंगों वाले, खुले हुए मुख और चमकते हुए विशाल नेत्रों वाले आपको देखकर मेरा अंतःकरण व्यथित हो गया है; मैं धैर्य और शांति नहीं पा रहा हूँ।","विराट् दर्शन में अहंकार का गलना और व्याकुलता।"],
-["दंष्ट्राकरालानि च ते मुखानि\nदृष्ट्वैव कालानलसन्निभानि ।\nदिशो न जाने न लभे च शर्म\nप्रसीद देवेश जगन्निवास ॥ २५ ॥","प्रलय की अग्नि के समान दाढ़ों से विकराल आपके मुखों को देखकर मुझे दिशाओं का ज्ञान नहीं रहा और मैं सुख नहीं पा रहा हूँ; हे देवेश! हे जगन्निवास! प्रसन्न होइए।","काल के उग्र रूप के समक्ष करुणा की याचना।"],
-["अमी च त्वां धृतराष्ट्रस्य पुत्राः\nसर्वैः सहैवावनिपालसङ्घैः ।\nभीष्मो द्रोणः सूतपुत्रस्तथासौ\nसहास्मदीयैरपि योधमुख्यैः ॥ २६ ॥","ये धृतराष्ट्र के पुत्र अपने सब राजाओं के समूह सहित, तथा भीष्म, द्रोण, वह कर्ण और हमारे भी मुख्य योद्धा आप में प्रवेश कर रहे हैं।","युद्ध के भविष्य का स्पष्ट दर्शन।"],
-["वक्त्राणि ते त्वरमाणा विशन्ति\nदंष्ट्राकरालानि भयानकानि ।\nकेचिद्विलग्ना दशनान्तरेषु\nसन्दृश्यन्ते चूर्णितैरुत्तमाङ्गैः ॥ २७ ॥","वे शीघ्रता करते हुए आपके दाढ़ों से विकराल और भयानक मुखों में प्रवेश कर रहे हैं; कुछ के चूर्ण हुए सिर दाँतों के बीच लगे दिखाई दे रहे हैं।","काल की अपरिहार्यता।"],
-["यथा नदीनां बहवोऽम्बुवेगाः\nसमुद्रमेवाभिमुखा द्रवन्ति ।\nतथा तवामी नरलोकवीरा\nविशन्ति वक्त्राण्यभिविज्वलन्ति ॥ २८ ॥","जैसे नदियों के बहुत से जल-प्रवाह समुद्र की ओर ही दौड़ते हैं, वैसे ही नरलोक के ये वीर आपके प्रज्वलित मुखों में प्रवेश कर रहे हैं।","सभी गतियों का परम सत्ता में विलय।"],
-["यथा प्रदीप्तं ज्वलनं पतङ्गा\nविशन्ति नाशाय समृद्धवेगाः ।\nतथैव नाशाय विशन्ति लोकास्\nतवापि वक्त्राणि समृद्धवेगाः ॥ २९ ॥","जैसे पतंगे नाश के लिए प्रज्वलित अग्नि में वेग से प्रवेश करते हैं, वैसे ही ये सब लोग नाश के लिए आपके मुखों में वेग से प्रवेश कर रहे हैं।","मोह और नियति का दृष्टांत।"],
-["लेलिह्यसे ग्रसमानः समन्ताल्\nलोकान्समग्रान्वदनैर्ज्वलद्भिः ।\nतेजोभिरापूर्य जगत्समग्रं\nभासस्तवोग्राः प्रतपन्ति विष्णो ॥ ३० ॥","हे विष्णो! आप प्रज्वलित मुखों से संपूर्ण लोकों को सब ओर से ग्रास करते हुए चाट रहे हैं; आपके उग्र तेज संपूर्ण जगत को भरकर तपा रहे हैं।","कालरूप का संहारक विस्तार।"],
-["आख्याहि मे को भवानुग्ररूपो\nनमोऽस्तु ते देववर प्रसीद ।\nविज्ञातुमिच्छामि भवन्तमाद्यं\nन हि प्रजानामि तव प्रवृत्तिम् ॥ ३१ ॥","इस उग्र रूप वाले आप कौन हैं, यह मुझे बताइए; हे देवश्रेष्ठ! आपको नमस्कार है, प्रसन्न होइए; मैं आदि पुरुष आपको जानना चाहता हूँ, क्योंकि मैं आपकी प्रवृत्ति को नहीं जानता।","रहस्य को समझने की जिज्ञासा।"],
-["श्रीभगवानुवाच । कालोऽस्मि लोकक्षयकृत्प्रवृद्धो\nलोकान्समाहर्तुमिह प्रवृत्तः ।\nऋतेऽपि त्वां न भविष्यन्ति सर्वे\nयेऽवस्थिताः प्रतिनीकेषु योधाः ॥ ३२ ॥","श्रीभगवान बोले—मैं लोकों का नाश करने वाला बढ़ा हुआ काल हूँ, यहाँ लोकों का संहार करने के लिए प्रवृत्त हुआ हूँ; तेरे बिना भी सामने की सेनाओं में खड़े ये सब योद्धा जीवित नहीं रहेंगे।","काल का अटल विधान।"],
-["तस्मात्त्वमुत्तिष्ठ यशो लभस्व\nजित्वा शत्रून्भुङ्क्ष्व राज्यं समृद्धम् ।\nमयैवैते निहताः पूर्वमेव\nनिमित्तमात्रं भव सव्यसाचिन् ॥ ३३ ॥","इसलिए तू उठ, यश प्राप्त कर, शत्रुओं को जीतकर समृद्ध राज्य भोग; ये सब तो पहले ही मेरे द्वारा मारे जा चुके हैं, हे सव्यसाची! तू केवल निमित्त मात्र बन जा।","कर्तव्य-बोध और निमित्त-भाव का सर्वोच्च संदेश।"],
-["द्रोणं च भीष्मं च जयद्रथं च\nकर्णं तथान्यानपि योधवीरान् ।\nमया हतांस्त्वं जहि मा व्यथिष्ठा\nयुध्यस्व जेतासि रणे सपत्नान् ॥ ३४ ॥","द्रोण, भीष्म, जयद्रथ, कर्ण और अन्य वीर योद्धाओं को मेरे द्वारा मारे हुए जानकर तू उन्हें मार, व्यथित मत हो; युद्ध कर, तू रण में शत्रुओं को जीत लेगा।","भयमुक्त होकर कर्तव्य-पालन।"],
-["सञ्जय उवाच । एतच्छ्रुत्वा वचनं केशवस्य\nकृताञ्जलिर्वेपमानः किरीटी ।\nनमस्कृत्वा भूय एवाह कृष्णं\nसगद्गदं भीतभीतः प्रणम्य ॥ ३५ ॥","संजय बोले—केशव का यह वचन सुनकर मुकुटधारी अर्जुन हाथ जोड़े काँपते हुए, नमस्कार करके और अत्यंत भयभीत होकर प्रणाम करते हुए गद्गद वाणी से फिर कृष्ण से बोले।","अर्जुन की भावुक स्थिति।"],
-["अर्जुन उवाच । स्थाने हृषीकेश तव प्रकीर्त्या\nजगत्प्रहृष्यत्यनुरज्यते च ।\nरक्षांसि भीतानि दिशो द्रवन्ति\nसर्वे नमस्यन्ति च सिद्धसङ्घाः ॥ ३६ ॥","अर्जुन बोले—हे हृषीकेश! यह उचित ही है कि आपके कीर्तन से जगत हर्षित होता है और प्रेम करता है; राक्षस भयभीत होकर दिशाओं में भागते हैं और सब सिद्धगण आपको नमस्कार करते हैं।","ईश्वर की महिमा का सार्वभौम प्रभाव।"],
-["कस्माच्च ते न नमेरन्महात्मन्\nगरीयसे ब्रह्मणोऽप्यादिकर्त्रे ।\nअनन्त देवेश जगन्निवास\nत्वमक्षरं सदसत्तत्परं यत् ॥ ३७ ॥","हे महात्मन्! ब्रह्मा के भी आदिकर्ता, आपसे बढ़कर, अनंत, देवेश और जगन्निवास आपको वे क्यों न नमस्कार करें? जो सत्, असत् और उससे भी परे अक्षर हैं।","परमात्मा की सर्वोच्चता।"],
-["त्वमादिदेवः पुरुषः पुराणस्\nत्वमस्य विश्वस्य परं निधानम् ।\nवेत्तासि वेद्यं च परं च धाम\nत्वया ततं विश्वमनन्तरूप ॥ ३८ ॥","आप आदिदेव और पुरातन पुरुष हैं, इस विश्व के परम आश्रय हैं, जानने वाले, जानने योग्य और परम धाम हैं; हे अनंत रूप! यह सारा विश्व आपसे व्याप्त है।","व्यापकता और ज्ञान का स्रोत।"],
-["वायुर्यमोऽग्निर्वरुणः शशाङ्कः\nप्रजापतिस्त्वं प्रपितामहश्च ।\nनमो नमस्तेऽस्तु सहस्रकृत्वः\nपुनश्च भूयोऽपि नमो नमस्ते ॥ ३९ ॥","आप वायु, यम, अग्नि, वरुण, चंद्रमा, प्रजापति और प्रपितामह हैं; आपको सहस्रों बार नमस्कार हो, फिर भी बार-बार नमस्कार हो।","असीम कृतज्ञता और प्रणाम।"],
-["नमः पुरस्तादथ पृष्ठतस्ते\nनमोऽस्तु ते सर्वत एव सर्व ।\nअनन्तवीर्यामितविक्रमस्त्वं\nसर्वं समाप्नोषि ततोऽसि सर्वः ॥ ४० ॥","आपके आगे से, पीछे से और सब ओर से नमस्कार हो; हे सर्व! आप अनंत सामर्थ्य और असीम पराक्रम वाले हैं, सबमें व्याप्त हैं, इसलिए आप ही सब कुछ हैं।","अद्वैत प्रणाम।"],
-["सखेति मत्वा प्रसभं यदुक्तं\nहे कृष्ण हे यादव हे सखेति ।\nअजानता महिमानं तवेदं\nमया प्रमादात्प्रणयेन वापि ॥ ४१ ॥","आपके इस महिमा को न जानते हुए, प्रमाद से या प्रेम से भी, ‘हे कृष्ण! हे यादव! हे सखे!’ कहकर मैंने जो हठपूर्वक कहा है।","मित्रता के भाव से हुए अपराधों की क्षमा-याचना।"],
-["यच्चावहासार्थमसत्कृतोऽसि\nविहारशय्यासनभोजनेषु ।\nएकोऽथवाप्यच्युत तत्समक्षं\nतत्क्षामये त्वामहमप्रमेयम् ॥ ४२ ॥","विहार, शयन, आसन और भोजन में अकेले या सबके सामने परिहास के लिए जो आपका अपमान हुआ है, हे अच्युत! अप्रमेय आपसे मैं उसकी क्षमा माँगता हूँ।","विनम्रता और प्रेम की पराकाष्ठा।"],
-["पितासि लोकस्य चराचरस्य\nत्वमस्य पूज्यश्च गुरुर्गरीयान् ।\nन त्वत्समोऽस्त्यभ्यधिकः कुतोऽन्यो\nलोकत्रयेऽप्यप्रतिमप्रभाव ॥ ४३ ॥","आप इस चराचर जगत के पिता, पूज्य और सबसे बड़े गुरु हैं; हे अप्रतिम प्रभाव वाले! तीनों लोकों में आपके समान कोई नहीं है, तो अधिक कैसे हो सकता है?","अद्वितीय गुरु और पिता।"],
-["तस्मात्प्रणम्य प्रणिधाय कायं\nप्रसादये त्वामहमीशमीड्यम् ।\nपितेव पुत्रस्य सखेव सख्युः\nप्रियः प्रियायार्हसि देव सोढुम् ॥ ४४ ॥","इसलिए शरीर को झुकाकर प्रणाम करते हुए मैं स्तुति करने योग्य आप ईश्वर को प्रसन्न करता हूँ; जैसे पिता पुत्र का, सखा मित्र का और प्रियतम प्रिया का अपराध सहता है, वैसे ही हे देव! आप मेरा अपराध सहन कीजिए।","आत्मीयता से भरी क्षमा-प्रार्थना।"],
-["अदृष्टपूर्वं हृषितोऽस्मि दृष्ट्वा\nभयेन च प्रव्यथितं मनो मे ।\nतदेव मे दर्शय देवरूपं\nप्रसीद देवेश जगन्निवास ॥ ४५ ॥","पहले न देखे हुए इस रूप को देखकर मैं हर्षित हूँ, पर मेरा मन भय से व्यथित है; इसलिए मुझे वही अपना पूर्व रूप दिखाइए; हे देवेश! हे जगन्निवास! प्रसन्न होइए।","सौम्य रूप के दर्शन की विनती।"],
-["किरीटिनं गदिनं चक्रहस्तम्\nइच्छामि त्वां द्रष्टुमहं तथैव ।\nतेनैव रूपेण चतुर्भुजेन\nसहस्रबाहो भव विश्वमूर्ते ॥ ४६ ॥","मुकुट, गदा और हाथ में चक्र धारण किए हुए मैं आपको वैसे ही देखना चाहता हूँ; हे सहस्रबाहो! हे विश्वमूर्ते! उसी चतुर्भुज रूप में प्रकट होइए।","भक्त का प्रिय चतुर्भुज रूप।"],
-["श्रीभगवानुवाच । मया प्रसन्नेन तवार्जुनेदं\nरूपं परं दर्शितमात्मयोगात् ।\nतेजोमयं विश्वमनन्तमाद्यं\nयन्मे त्वदन्येन न दृष्टपूर्वम् ॥ ४७ ॥","श्रीभगवान बोले—हे अर्जुन! मैंने प्रसन्न होकर अपने योगबल से तुझे यह परम, तेजोमय, विश्वव्यापी, अनंत और आदि रूप दिखाया है, जो तुझसे पहले किसी ने नहीं देखा था।","अर्जुन पर विशेष अनुग्रह।"],
-["न वेदयज्ञाध्ययनैर्न दानैर्\nन च क्रियाभिर्न तपोभिरुग्रैः ।\nएवंरूपः शक्य अहं नृलोके\nद्रष्टुं त्वदन्येन कुरुप्रवीर ॥ ४८ ॥","हे कुरुप्रवीर! न वेदों के अध्ययन से, न यज्ञ से, न दान से, न क्रियाओं से और न उग्र तप से ही मैं मनुष्यलोक में तुझसे अन्य के द्वारा इस रूप में देखा जा सकता हूँ।","साधनों की सीमा और कृपा की महिमा।"],
-["मा ते व्यथा मा च विमूढभावो\nदृष्ट्वा रूपं घोरमीदृङ्ममेदम् ।\nव्यपेतभीः प्रीतमनाः पुनस्त्वं\nतदेव मे रूपमिदं प्रपश्य ॥ ४९ ॥","मेरा यह ऐसा घोर रूप देखकर तुझे व्यथा या मूढ़भाव न हो; भय रहित और प्रसन्न मन होकर तू फिर से मेरा वही पूर्व रूप देख।","आश्वासन और शांति।"],
-["सञ्जय उवाच । इत्यर्जुनं वासुदेवस्तथोक्त्वा\nस्वकं रूपं दर्शयामास भूयः ।\nआश्वासयामास च भीतमेनं\nभूत्वा पुनः सौम्यवपुर्महात्मा ॥ ५० ॥","संजय बोले—अर्जुन से ऐसा कहकर वासुदेव ने फिर अपना स्वरूप दिखाया, और महात्मा ने पुनः सौम्य शरीर वाले होकर इस भयभीत अर्जुन को आश्वस्त किया।","सौम्य रूप में वापसी।"],
-["अर्जुन उवाच । दृष्ट्वेदं मानुषं रूपं\nतव सौम्यं जनार्दन ।\nइदानीमस्मि संवृत्तः\nसचेताः प्रकृतिं गतः ॥ ५१ ॥","अर्जुन बोले—हे जनार्दन! आपके इस सौम्य मनुष्य रूप को देखकर अब मैं स्थिर-चित्त हो गया हूँ और अपनी स्वाभाविक स्थिति में आ गया हूँ।","शांति और स्थिरता की प्राप्ति।"],
-["श्रीभगवानुवाच । सुदुर्दर्शमिदं रूपं\nदृष्टवानसि यन्मम ।\nदेवा अप्यस्य रूपस्य\nनित्यं दर्शनकाङ्क्षिणः ॥ ५२ ॥","श्रीभगवान बोले—मेरा यह जो रूप तूने देखा है, वह अत्यंत दुर्लभ है; देवता भी सदा इस रूप के दर्शन की आकांक्षा करते हैं।","विश्वरूप-दर्शन की दुर्लभता।"],
-["नाहं वेदैर्न तपसा\nन दानेन न चेज्यया ।\nशक्य एवंविधो द्रष्टुं\nदृष्टवानसि मां यथा ॥ ५३ ॥","जैसे तूने मुझे देखा है, वैसे मैं वेदों से, तप से, दान से और यज्ञ से भी देखा नहीं जा सकता।","साधन से परे दिव्य कृपा।"],
-["भक्त्या त्वनन्यया शक्य\nअहमेवंविधोऽर्जुन ।\nज्ञातुं द्रष्टुं च तत्त्वेन\nप्रवेष्टुं च परन्तप ॥ ५४ ॥","परन्तु हे परन्तप अर्जुन! अनन्य भक्ति के द्वारा ही मैं इस प्रकार तत्त्व से जाना जा सकता हूँ, देखा जा सकता हूँ और मुझमें प्रवेश किया जा सकता है।","अनन्य भक्ति का सर्वोच्च महत्व।"],
-["मत्कर्मकृन्मत्परमो\nमद्भक्तः सङ्गवर्जितः ।\nनिर्वैरः सर्वभूतेषु\nयः स मामेति पाण्डव ॥ ५५ ॥","हे पांडव! जो मेरे लिए कर्म करने वाला, मेरे परायण, मेरा भक्त, आसक्तिरहित और सब प्राणियों में वैरभाव से रहित है, वह मुझे प्राप्त होता है।","अध्याय का सार: निष्काम कर्म, अनन्य भक्ति और सर्वभूत-मैत्री।"]
-];
+  <div class="toast" id="toast"></div>
 
-const container=document.getElementById("verses");
-data.forEach((v,i)=>{
- const card=document.createElement("section");
- card.className="verse";
- card.dataset.search=(i+1)+" "+v.join(" ");
- card.innerHTML=`
- <h2><span>॥ श्लोक 11.${i+1} ॥</span><button class="copy-btn" onclick="copyVerse(${i})">कॉपी</button></h2>
- <div class="sanskrit">${v[0]}</div>
- <div class="meaning">
- <p><span class="label">सरल हिन्दी अर्थ:</span><br>${v[1]}</p>
- <p class="bhav"><span class="label">भावार्थ:</span> ${v[2]}</p>
- </div>`;
- container.appendChild(card);
-});
+  <script>
+    const HIGHLIGHTS = [
+      { cat: "दिव्य दृष्टि", val: "योगेश्वर का दर्शन", ref: "श्लोक 8–9", jump: 8 },
+      { cat: "काल स्वरूप", val: "कालोऽस्मि लोकक्षयकृत्", ref: "श्लोक 32", jump: 32 },
+      { cat: "उद्धोष", val: "निमित्तमात्रं भव सव्यसाचिन्", ref: "श्लोक 33", jump: 33 },
+      { cat: "प्रणाम", val: "नमस्ते अस्तु सहस्रकृत्वः", ref: "श्लोक 39", jump: 39 },
+      { cat: "सौम्य रूप", val: "प्रसन्न मुख व चतुर्भुज", ref: "श्लोक 46–50", jump: 46 },
+      { cat: "परम भक्ति", val: "अनन्य भक्ति से दर्शन", ref: "श्लोक 54–55", jump: 54 }
+    ];
 
-function filterVerses(){
- const q=document.getElementById("search").value.trim().toLowerCase();
- document.querySelectorAll(".verse").forEach(card=>{
- card.style.display=card.dataset.search.toLowerCase().includes(q)?"block":"none";
- });
-}
-let meaningsVisible=true;
-function toggleMeanings(){
- meaningsVisible=!meaningsVisible;
- document.querySelectorAll(".meaning").forEach(el=>{
- el.classList.toggle("hidden",!meaningsVisible);
- });
-}
-function copyVerse(i){
- const v=data[i];
- const txt=`श्रीमद्भगवद्गीता 11.${i+1}\n${v[0]}\nअर्थ: ${v[1]}\nभावार्थ: ${v[2]}`;
- navigator.clipboard?.writeText(txt).catch(()=>{});
- const toast=document.getElementById("toast");
- toast.classList.add("show");
- setTimeout(()=>toast.classList.remove("show"),1800);
-}
-</script>
-</body>
-</html>
+    const VERSES = [
+      { num: 1, cat: "प्रार्थना", topic: "मोह की समाप्ति", translit: "mad anugrahāya paramaṁ guhyam adhyātmasañjñitam", sanskrit: "अर्जुन उवाच।\nमदनुग्रहाय परमं गुह्यमध्यात्मसञ्ज्ञितम्।\nयत्त्वयोक्तं वचस्तेन मोहोऽयं विगतो मम।।11.1।।", meaning: "अर्जुन कहते हैं—मुझ पर अनुग्रह करने के लिए आपने जो परम गोपनीय आध्यात्मिक वचन कहा, उससे मेरा मोह नष्ट हो गया है।" },
+      { num: 2, cat: "प्रार्थना", topic: "उत्पत्ति व प्रलय", translit: "bhavāpyayau hi bhūtānāṁ śrutau vistarasho mayā", sanskrit: "भवाप्ययौ हि भूतानां श्रुतौ विस्तरशो मया।\nत्वत्तः कमलपत्राक्ष माहात्म्यमपि चाव्ययम्।।11.2।।", meaning: "हे कमलनयन! मैंने आपसे प्राणियों की उत्पत्ति और प्रलय का विस्तार से वर्णन सुना तथा आपका अविनाशी माहात्म्य भी जाना।" },
+      { num: 3, cat: "प्रार्थना", topic: "ईश्वर दर्शन की इच्छा", translit: "evam etad yathāttha tvam ātmānaṁ parameśvara", sanskrit: "एवमेतद्यथात्थ त्वमात्मानं परमेश्वर।\nद्रष्टुमिच्छामि ते रूपमैश्वरं पुरुषोत्तम।।11.3।।", meaning: "हे परमेश्वर पुरुषोत्तम! आप जैसा कहते हैं, वह वैसा ही है; फिर भी मैं आपके ऐश्वर्ययुक्त स्वरूप को देखना चाहता हूँ।" },
+      { num: 4, cat: "प्रार्थना", topic: "योगेश्वर का विश्वास", translit: "manyase yadi tac chakyaṁ mayā draṣṭum iti prabho", sanskrit: "मन्यसे यदि तच्छक्यं मया द्रष्टुमिति प्रभो।\nयोगेश्वर ततो मे त्वं दर्शयात्मानमव्ययम्।।11.4।।", meaning: "हे प्रभो! यदि आप समझते हैं कि मेरे द्वारा वह रूप देखा जाना संभव है, तो हे योगेश्वर, मुझे अपना अविनाशी स्वरूप दिखाइए।" },
+      { num: 5, cat: "विश्वरूप", topic: "शत व सहस्र रूप", translit: "paśya me pārtha rūpāṇi śataśo 'tha sahasraśaḥ", sanskrit: "श्रीभगवानुवाच।\nपश्य मे पार्थ रूपाणि शतशोऽथ सहस्रशः।\nनानाविधानि दिव्यानि नानावर्णाकृतीनि च।।11.5।।", meaning: "श्रीकृष्ण कहते हैं—हे पार्थ! मेरे सैकड़ों और हजारों विविध रंगों व आकृतियों वाले दिव्य रूपों को देखो।" },
+      { num: 6, cat: "विश्वरूप", topic: "संपूर्ण देवता", translit: "paśyādityān vasūn rudrān aśvinau marutas tathā", sanskrit: "पश्यादित्यान्वसून्रुद्रानश्विनौ मरुतस्तथा।\nबहून्यदृष्टपूर्वाणि पश्याश्चर्याणि भारत।।11.6।।", meaning: "हे भारत! आदित्य, वसु, रुद्र, अश्विनीकुमार और मरुतों को देखो; पहले न देखे गए अनेक आश्चर्यों को देखो।" },
+      { num: 7, cat: "विश्वरूप", topic: "एकत्र जगत", translit: "ihaikasthaṁ jagat kṛtsnaṁ paśyādya sacarācaram", sanskrit: "इहैकस्थं जगत्कृत्स्नं पश्याद्य सचराचरम्।\nमम देहे गुडाकेश यच्चान्यद् द्रष्टुमिच्छसि।।11.7।।", meaning: "हे गुडाकेश! आज मेरे शरीर में एक स्थान पर स्थित चर-अचर सहित संपूर्ण जगत को और जो कुछ भी तुम देखना चाहते हो, उसे देखो।" },
+      { num: 8, cat: "विश्वरूप", topic: "दिव्य चक्षु", translit: "na tu māṁ śakyase draṣṭum anenaiva svacakṣuṣā", sanskrit: "न तु मां शक्यसे द्रष्टुमनेनैव स्वचक्षुषा।\nदिव्यं ददामि ते चक्षुः पश्य मे योगमैश्वर्यम्।।11.8।।", meaning: "परंतु तुम अपने इन प्राकृत नेत्रों से मुझे नहीं देख सकते; इसलिए मैं तुम्हें दिव्य दृष्टि देता हूँ—मेरा ऐश्वर्यमय योग देखो।" },
+      { num: 9, cat: "विश्वरूप", topic: "महायोगेश्वर", translit: "evam uktvā tato rājan mahāyogeśvaro hariḥ", sanskrit: "सञ्जय उवाच।\nएवमुक्त्वा ततो राजन्महायोगेश्वरो हरिः।\nदर्शयामास पार्थाय परमं रूपमैश्वरम्।।11.9।।", meaning: "संजय कहते हैं—हे राजन! ऐसा कहकर महायोगेश्वर श्रीहरि ने पार्थ को अपना परम ऐश्वर्यमय स्वरूप दिखाया।" },
+      { num: 10, cat: "विश्वरूप", topic: "अनंत मुख व नेत्र", translit: "anekavaktranayanaṁ anekādbhutadarśanam", sanskrit: "अनेकवक्त्रनयनमनेकाद्भुतदर्शनम्।\nअनेकदिव्याभरणं दिव्यानन्तोद्यतायुधम्।।11.10।।", meaning: "वह स्वरूप अनेक मुखों, नेत्रों, अद्भुत दर्शनों, अनेक दिव्य आभूषणों और अनेक दिव्य आयुधों से युक्त था।" },
+      { num: 11, cat: "विश्वरूप", topic: "विराट तेज", translit: "divyamālyāmbaradharaṁ divyagandhānulepanam", sanskrit: "दिव्यमाल्याम्बरधरं दिव्यगन्धानुलेपनम्।\nसर्वाश्चर्यमयं देवमनन्तं विश्वतोमुखम्।।11.11।।", meaning: "दिव्य माला व वस्त्र धारण किए, दिव्य गंध व लेप से युक्त, सब आश्चर्यों से पूर्ण, अनंत और सब ओर मुख वाला वह देव था।" },
+      { num: 12, cat: "विश्वरूप", topic: "सहस्र सूर्यों की आभा", translit: "divi sūryasahasrasya bhaved yugapad utthitā", sanskrit: "दिवि सूर्यसहस्रस्य भवेद्युगपदुत्थिता।\nयदि भाः सदृशी सा स्याद्भासस्तस्य महात्मनः।।11.12।।", meaning: "आकाश में यदि एक साथ हजारों सूर्य उदित हों, तो उनका प्रकाश भी उस महात्मा के विश्वरूप की प्रभा के सदृश शायद ही हो।" },
+      { num: 13, cat: "विश्वरूप", topic: "अनेकधा विभक्त", translit: "tatraikasthaṁ jagat kṛtsnaṁ pravibhaktam anekadhā", sanskrit: "तत्रैकस्थं जगत्कृत्स्नं प्रविभक्तमनेकधा।\nअपश्यद्देवदेवस्य शरीरे पाण्डवस्तदा।।11.13।।", meaning: "उस समय पांडव ने देवदेव के शरीर में एक स्थान पर स्थित और अनेक प्रकार से विभक्त संपूर्ण जगत को देखा।" },
+      { num: 14, cat: "विस्मय", topic: "रोमांच व प्रणाम", translit: "tataḥ sa vismayāviṣṭo hṛṣṭaromā dhanañjayaḥ", sanskrit: "ततः स विस्मयाविष्टो हृष्टरोमा 
