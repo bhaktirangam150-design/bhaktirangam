@@ -1,592 +1,167 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>श्रीमद्भगवद्गीता — अध्याय 10: विभूति योग | Bhaktirangam Digital Library</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-void: #08070c;
-      --bg-panel: #13101b;
-      --bg-card: #1a1526;
-      --bg-card-hover: #221b33;
-      --gold: #f0be5b;
-      --gold-bright: #ffe19c;
-      --gold-dim: rgba(240, 190, 91, 0.22);
-      --saffron: #ff7b29;
-      --crimson: #8f2d2c;
-      --text: #f7f2e7;
-      --text-soft: #c9beab;
-      --text-dim: #988d7c;
-      --border: rgba(240, 190, 91, 0.25);
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.45);
-      --shadow-glow: 0 0 0 1px rgba(240, 190, 91, 0.28), 0 14px 36px rgba(255, 123, 41, 0.14);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      color: var(--text);
-      line-height: 1.82;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 6%, rgba(255, 123, 41, 0.18), transparent 34%),
-        radial-gradient(circle at 88% 2%, rgba(240, 190, 91, 0.18), transparent 38%),
-        radial-gradient(circle at 50% 100%, rgba(143, 45, 44, 0.14), transparent 48%),
-        var(--bg-void);
-    }
-
-    .progress-track {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--saffron), var(--gold-bright));
-      transition: width 0.12s linear;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(16px);
-      background: rgba(8, 7, 12, 0.86);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 13px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand-mark {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .om-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.45rem;
-      color: #160f06;
-      font-weight: 800;
-      background: linear-gradient(145deg, var(--gold-bright), var(--saffron));
-      box-shadow: 0 6px 18px rgba(255, 123, 41, 0.28);
-    }
-
-    .brand-title {
-      font-family: 'Cinzel Decorative', 'Noto Sans Devanagari', serif;
-      font-size: 0.96rem;
-      color: var(--gold);
-      letter-spacing: 0.03em;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--text-soft);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .search-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      min-width: 220px;
-      outline: none;
-      font-family: inherit;
-    }
-
-    .search-box:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(240, 190, 91, 0.16);
-    }
-
-    .chip-btn {
-      background: var(--bg-card);
-      color: var(--text-soft);
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: 0.2s ease;
-      font-family: inherit;
-    }
-
-    .chip-btn:hover, .chip-btn.active {
-      background: linear-gradient(135deg, var(--gold), var(--saffron));
-      color: #160f06;
-      border-color: transparent;
-      font-weight: 700;
-    }
-
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 26px 20px 80px;
-    }
-
-    .chapter-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .ch-pill {
-      text-decoration: none;
-      color: var(--text-soft);
-      background: var(--bg-panel);
-      border: 1px solid rgba(240, 190, 91, 0.18);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      transition: 0.2s ease;
-    }
-
-    .ch-pill:hover, .ch-pill.active {
-      background: var(--gold);
-      color: #160f06;
-      font-weight: 700;
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius-lg);
-      padding: 36px 32px;
-      background:
-        linear-gradient(135deg, rgba(26, 21, 38, 0.96), rgba(19, 16, 27, 0.94));
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-glow);
-      margin-bottom: 24px;
-    }
-
-    .hero::before {
-      content: "ॐ";
-      position: absolute;
-      right: 28px;
-      top: -12px;
-      font-size: 9rem;
-      color: rgba(240, 190, 91, 0.07);
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      color: var(--gold-bright);
-      background: rgba(240, 190, 91, 0.12);
-      border: 1px solid rgba(240, 190, 91, 0.28);
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.9rem, 4vw, 2.85rem);
-      line-height: 1.25;
-      color: var(--gold-bright);
-      margin-bottom: 10px;
-      font-weight: 800;
-    }
-
-    .hero-lead {
-      color: var(--text-soft);
-      max-width: 78ch;
-      font-size: 1.03rem;
-      margin-bottom: 22px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .stat-card {
-      background: rgba(8, 7, 12, 0.55);
-      border: 1px solid rgba(240, 190, 91, 0.18);
-      border-radius: var(--radius-md);
-      padding: 15px 17px;
-    }
-
-    .stat-k {
-      font-size: 0.76rem;
-      color: var(--gold);
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
-    }
-
-    .stat-v {
-      font-size: 0.96rem;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .section-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px 26px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .section-title {
-      font-size: 1.25rem;
-      color: var(--gold);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .vibhuti-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-
-    .vibhuti-item {
-      background: var(--bg-card);
-      border: 1px solid rgba(240, 190, 91, 0.16);
-      border-radius: 14px;
-      padding: 13px 15px;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .vibhuti-item:hover {
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-
-    .vibhuti-cat {
-      font-size: 0.76rem;
-      color: var(--saffron);
-      font-weight: 700;
-    }
-
-    .vibhuti-val {
-      font-size: 1rem;
-      color: var(--gold-bright);
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .vibhuti-ref {
-      font-size: 0.78rem;
-      color: var(--text-dim);
-      margin-top: 4px;
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .result-meta {
-      font-size: 0.86rem;
-      color: var(--text-soft);
-    }
-
-    .verses-grid {
-      display: grid;
-      gap: 16px;
-    }
-
-    .verse-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(240, 190, 91, 0.18);
-      border-radius: var(--radius-lg);
-      padding: 24px 26px;
-      box-shadow: var(--shadow-card);
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .verse-card:hover {
-      border-color: rgba(240, 190, 91, 0.45);
-      background: var(--bg-card-hover);
-    }
-
-    .verse-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px dashed rgba(240, 190, 91, 0.24);
-    }
-
-    .verse-badge {
-      font-weight: 800;
-      color: var(--gold-bright);
-      font-size: 1rem;
-    }
-
-    .verse-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .tag {
-      font-size: 0.8rem;
-      color: var(--saffron);
-      background: rgba(255, 123, 41, 0.14);
-      border: 1px solid rgba(255, 123, 41, 0.28);
-      padding: 3px 11px;
-      border-radius: 999px;
-    }
-
-    .mini-btn {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-soft);
-      border: 1px solid rgba(240, 190, 91, 0.22);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .mini-btn:hover, .mini-btn.saved {
-      background: var(--gold);
-      color: #160f06;
-      border-color: transparent;
-      font-weight: 700;
-    }
-
-    .sanskrit {
-      font-family: 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif;
-      font-size: clamp(1.2rem, 2.3vw, 1.46rem);
-      color: #fff6e0;
-      white-space: pre-line;
-      margin-bottom: 12px;
-      letter-spacing: 0.01em;
-    }
-
-    .translit {
-      font-size: 0.9rem;
-      color: var(--text-dim);
-      font-style: italic;
-      margin-bottom: 12px;
-    }
-
-    .meaning {
-      color: var(--text-soft);
-      font-size: 1rem;
-      padding: 12px 15px;
-      border-left: 3px solid var(--gold);
-      background: rgba(8, 7, 12, 0.35);
-      border-radius: 0 12px 12px 0;
-    }
-
-    .meaning strong {
-      color: var(--gold);
-    }
-
-    .hidden { display: none !important; }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 90;
-      background: linear-gradient(135deg, var(--gold), var(--saffron));
-      color: #160f06;
-      font-weight: 700;
-      padding: 11px 18px;
-      border-radius: 999px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      transform: translateY(12px);
-      transition: 0.25s ease;
-      pointer-events: none;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .footer {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--text-soft);
-      font-size: 0.9rem;
-    }
-
-    @media print {
-      .topbar, .chapter-strip, .filter-bar, .section-card, .verse-actions, .toast, .progress-track {
-        display: none !important;
-      }
-      body { background: #fff; color: #111; }
-      .hero, .verse-card {
-        background: #fff;
-        color: #111;
-        box-shadow: none;
-        border: 1px solid #bbb;
-        break-inside: avoid;
-      }
-      .hero h1, .verse-badge, .sanskrit, .meaning strong { color: #111; }
-      .meaning { background: #f6f6f6; border-left-color: #333; color: #222; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<meta name="description" content="श्रीमद्भगवद्गीता दशम अध्याय — विभूतियोग। 42 संस्कृत श्लोक, सरल हिन्दी अर्थ और भावार्थ।">
+<title>दशम अध्याय — विभूतियोग | Bhaktirangam</title>
+<style>
+:root{--bg:#101b2d;--panel:#192941;--gold:#e7bd69;--text:#f5f0e5;--muted:#c5cbd5;--line:#35445a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Noto Serif Devanagari",serif;line-height:1.8}
+header{text-align:center;padding:30px 16px 22px;background:linear-gradient(135deg,#101b2d,#263b56);border-bottom:1px solid var(--gold)}
+h1{color:var(--gold);font-size:27px;margin:8px 0}
+.subtitle{color:#e8d7b2}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:15px}
+nav a,.btn{color:var(--gold);border:1px solid #8e7547;border-radius:8px;padding:8px 13px;text-decoration:none;background:#192941;font-size:14px}
+main{max-width:900px;margin:auto;padding:12px}
+.intro,.verse{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:15px 0}
+.intro h2,.verse h2{color:var(--gold);margin-top:0}
+.verse h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sanskrit{font-size:21px;line-height:2.1;color:#fff4dc;text-align:center;white-space:pre-line}
+.meaning{color:#e8e4da;font-size:16px}
+.bhav{color:#d6c49c;font-size:15px;border-left:3px solid var(--gold);padding-left:12px;margin-top:12px}
+.label{color:var(--gold);font-weight:bold}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+input{flex:1;min-width:180px;background:#192941;color:white;border:1px solid #68778c;border-radius:8px;padding:12px;font-size:16px}
+button{cursor:pointer}
+.copy-btn{color:var(--gold);border:1px solid #8e7547;border-radius:6px;padding:4px 10px;background:#101b2d;font-size:13px;font-family:inherit}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.hidden{display:none}
+#toast{visibility:hidden;min-width:190px;background:#0b1320;color:var(--gold);border:1px solid var(--gold);text-align:center;border-radius:8px;padding:9px 14px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;z-index:99}
+#toast.show{visibility:visible}
+@media(max-width:600px){h1{font-size:23px}.sanskrit{font-size:19px}.intro,.verse{padding:13px}}
+@media print{body{background:white;color:black}.verse,.intro{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.sanskrit,.meaning,.bhav{color:black}nav,.controls,.copy-btn,#toast,footer{display:none}}
+</style>
 </head>
 <body>
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<header>
+<div style="color:#e7bd69">॥ श्रीमद्भगवद्गीतायै नमः ॥</div>
+<h1>दशमोऽध्यायः — विभूतियोगः</h1>
+<div class="subtitle">विभूति योग • 42 श्लोक</div>
+<div>श्रीमद्भगवानुवाच</div>
+</header>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-mark">
-        <div class="om-badge">ॐ</div>
-        <div>
-          <div class="brand-title">Bhaktirangam Digital Library</div>
-          <div class="brand-sub">श्रीमद्भगवद्गीता • अध्याय 10 (विभूति योग)</div>
-        </div>
-      </div>
-      <div class="toolbar">
-        <input id="searchInput" class="search-box" type="search" placeholder="श्लोक, विषय या अर्थ खोजें..." aria-label="खोजें" />
-        <button id="btnSanskrit" class="chip-btn active" type="button">संस्कृत</button>
-        <button id="btnTranslit" class="chip-btn" type="button">लिप्यंतरण</button>
-        <button id="btnMeaning" class="chip-btn active" type="button">भावार्थ</button>
-        <button id="btnSavedFilter" class="chip-btn" type="button">सहेजे (0)</button>
-        <button id="btnPrint" class="chip-btn" type="button">PDF / Print</button>
-      </div>
-    </div>
-  </header>
+<nav>
+<a href="index.html">मुख्य पृष्ठ</a>
+<a href="geeta.html">गीता अध्याय सूची</a>
+<a href="adhyay9.html">← अध्याय 9</a>
+<a href="adhyay11.html">अध्याय 11 →</a>
+</nav>
 
-  <main class="wrap">
-    <nav class="chapter-strip" aria-label="अध्याय सूची">
-      <a class="ch-pill" href="adhyay6.html">अध्याय 6</a>
-      <a class="ch-pill" href="adhyay7.html">अध्याय 7</a>
-      <a class="ch-pill" href="adhyay8.html">अध्याय 8</a>
-      <a class="ch-pill" href="adhyay9.html">अध्याय 9</a>
-      <a class="ch-pill active" href="adhyay10.html">अध्याय 10</a>
-    </nav>
+<main>
+<section class="intro">
+<h2>अध्याय का सार</h2>
+<p>इस अध्याय में भगवान श्रीकृष्ण अपने परम ऐश्वर्य, उत्पत्ति के मूल कारण और जगत में व्याप्त अपनी दिव्य विभूतियों का वर्णन करते हैं। वे स्पष्ट करते हैं कि सृष्टि के आदि, मध्य और अंत में केवल वही हैं, और उनके अनन्य भक्तों को वे तत्त्वज्ञान तथा प्रेम प्रदान करते हैं।</p>
+<p>अर्जुन के अनुरोध पर भगवान अपनी प्रमुख विभूतियों—जैसे आत्मा, सूर्य, मरीचि, ओंकार, हिमालय, अश्वत्थ, कामधेनु, ऐरावत, वासुकि, अनंत, प्रह्लाद, काल, व्यास, कवि, गायत्री, मार्गशीर्ष और वसंत—का परिचय देते हुए कहते हैं कि अपनी एक ही अंश-विभूति से वे संपूर्ण जगत को धारण किए हुए हैं।</p>
+<p><b style="color:#e7bd69">मुख्य शिक्षा:</b> सृष्टि के हर उत्कृष्ट और दिव्य रूप में परमात्मा की विभूति का दर्शन कर अनन्य भाव से उनका स्मरण करना।</p>
+</section>
 
-    <section class="hero">
-      <div class="eyebrow">✦ चतुःश्लोकी का आरंभ • 42 श्लोक • भक्ति व ऐश्वर्य</div>
-      <h1>अध्याय 10: विभूति योग</h1>
-      <p class="hero-lead">
-        भगवान श्रीकृष्ण अर्जुन को समझाते हैं कि वे संपूर्ण सृष्टि के आदि, मध्य और अंत हैं।
-        प्रकृति, शास्त्र, कला, शक्ति और साधना में जो भी श्रेष्ठ व तेजस्वी है, वह भगवान के ही तेज का अंश है।
-      </p>
-      <div class="hero-grid">
-        <div class="stat-card">
-          <div class="stat-k">प्रमुख संदेश</div>
-          <div class="stat-v">सृष्टि की हर श्रेष्ठता में ईश्वर दर्शन</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-k">अमृत श्लोक</div>
-          <div class="stat-v">10.8–10.11, 10.20, 10.41–10.42</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-k">संपूर्ण पाठ</div>
-          <div class="stat-v">सभी 42 श्लोक + त्वरित विभूति सूची</div>
-        </div>
-      </div>
-    </section>
+<div class="controls">
+<input id="search" type="search" placeholder="श्लोक संख्या या शब्द खोजें..." oninput="filterVerses()">
+<button class="btn" onclick="toggleMeanings()">अर्थ दिखाएँ / छिपाएँ</button>
+<button class="btn" onclick="window.print()">प्रिंट / PDF</button>
+</div>
 
-    <section class="section-card">
-      <div class="section-title">
-        <span>प्रमुख विभूतियाँ (क्लिक करके श्लोक पर जाएं)</span>
-        <span class="result-meta">त्वरित संदर्भ</span>
-      </div>
-      <div class="vibhuti-grid" id="vibhutiGrid"></div>
-    </section>
+<div id="verses"></div>
 
-    <div class="filter-bar">
-      <div class="filter-pills" id="categoryPills"></div>
-      <div class="result-meta" id="resultCount">42 श्लोक प्रदर्शित</div>
-    </div>
+<nav>
+<a href="geeta.html">अध्याय सूची</a>
+<a href="adhyay9.html">← पूर्व अध्याय</a>
+<a href="adhyay11.html">अगला अध्याय →</a>
+</nav>
+</main>
 
-    <section class="verses-grid" id="versesGrid"></section>
+<footer>
+॥ हरिः ॐ तत्सत् ॥
+<br>Bhaktirangam Global Sanatan Digital Library
+</footer>
 
-    <footer class="footer">
-      Bhaktirangam Global Sanatan Digital Library • श्रीमद्भगवद्गीता — अध्याय 10 (विभूति योग)
-    </footer>
-  </main>
+<div id="toast">श्लोक कॉपी हो गया</div>
 
-  <div class="toast" id="toast"></div>
+<script>
+const data = [
+["श्रीभगवानुवाच । भूय एव महाबाहो शृणु मे परमं वचः ।\nयत्तेऽहं प्रीयमाणाय वक्ष्यामि हितकाम्यया ॥ १ ॥","श्रीभगवान बोले—हे महाबाहो! तू मेरे परम वचन को फिर से सुन, जिसे मैं तुझसे—जो मुझमें प्रेम रखता है—तेरे हित की कामना से कहूँगा।","भगवान का उपदेश भक्त के प्रति करुणा और हित-कामना से प्रेरित है।"],
+["न मे विदुः सुरगणाः प्रभवं न महर्षयः ।\nअहमादिर्हि देवानां महर्षीणां च सर्वशः ॥ २ ॥","मेरी उत्पत्ति को न देवताओं के समूह जानते हैं और न महर्षि ही; क्योंकि मैं सब प्रकार से देवताओं और महर्षियों का भी आदि कारण हूँ।","परमात्मा सृष्टि की हर शक्ति और सत्ता के मूल हैं।"],
+["यो मामजमनादिं च वेत्ति लोकमहेश्वरम् ।\nअसंमूढः स मर्त्येषु सर्वपापैः प्रमुच्यते ॥ ३ ॥","जो मुझे अजन्मा, अनादि और लोकों का महान ईश्वर जानता है, वह मनुष्यों में मोह रहित होकर सब पापों से मुक्त हो जाता है।","भगवान के तत्त्वज्ञान से अज्ञान और पापों का नाश होता है।"],
+["बुद्धिर्ज्ञानमसंमोहः क्षमा सत्यं दमः शमः ।\nसुखं दुःखं भवोऽभावो भयं चाभयमेव च ॥ ४ ॥","बुद्धि, ज्ञान, असम्मोह, क्षमा, सत्य, इन्द्रिय-निग्रह, मन का निग्रह, सुख, दुःख, उत्पत्ति, प्रलय, भय और अभय—ये सब भाव मुझसे ही उत्पन्न होते हैं।","मानसिक और व्यावहारिक अवस्थाएँ परमात्मा की शक्ति से प्रकट होती हैं।"],
+["अहिंसा समता तुष्टिस्तपो दानं यशोऽयशः ।\nभवन्ति भावा भूतानां मत्त एव पृथग्विधाः ॥ ५ ॥","अहिंसा, समता, संतोष, तप, दान, कीर्ति और अपकीर्ति—प्राणियों के ये विविध भाव मुझसे ही होते हैं।","सद्गुण और सांसारिक अनुभवों का स्रोत एक ही है।"],
+["महर्षयः सप्त पूर्वे चत्वारो मनवस्तथा ।\nमद्भावा मानसा जाता येषां लोक इमाः प्रजाः ॥ ६ ॥","सात महर्षि, पहले के चार सनकादि और मनु—ये सब मेरे भाव वाले तथा मेरे संकल्प से उत्पन्न हुए हैं, जिनकी इस लोक में यह सब प्रजा है।","सृष्टि की परंपरा के आचार्यों का मूल भगवान हैं।"],
+["एतां विभूतिं योगं च मम यो वेत्ति तत्त्वतः ।\nसोऽविकम्पेन योगेन युज्यते नात्र संशयः ॥ ७ ॥","जो मेरी इस विभूति और योग को तत्त्व से जानता है, वह अचल भक्तियोग से युक्त हो जाता है; इसमें कोई संदेह नहीं है।","विभूतियों का बोध भक्ति को दृढ़ और अविचल बनाता है।"],
+["अहं सर्वस्य प्रभवो मत्तः सर्वं प्रवर्तते ।\nइति मत्वा भजन्ते मां बुधा भावसमन्विताः ॥ ८ ॥","मैं सबका उत्पत्तिस्थान हूँ और मुझसे ही सब जगत प्रवर्तित होता है—ऐसा समझकर भावयुक्त ज्ञानीजन मेरा भजन करते हैं।","तत्त्वज्ञान और प्रेम के समन्वय से सच्ची उपासना होती है।"],
+["मच्चित्ता मद्गतप्राणा बोधयन्तः परस्परम् ।\nकथयन्तश्च मां नित्यं तुष्यन्ति च रमन्ति च ॥ ९ ॥","मुझमें चित्त लगाने वाले, मुझमें प्राण अर्पण करने वाले, आपस में मेरा बोध कराते हुए और निरन्तर मेरी कथा कहते हुए वे संतुष्ट रहते हैं और रमण करते हैं।","सत्संग और भगवत्कथा भक्त का वास्तविक आनंद है।"],
+["तेषां सततयुक्तानां भजतां प्रीतिपूर्वकम् ।\nददामि बुद्धियोगं तं येन मामुपयान्ति ते ॥ १० ॥","उन निरन्तर युक्त होकर प्रेमपूर्वक भजने वालों को मैं वह बुद्धियोग देता हूँ, जिससे वे मुझको प्राप्त होते हैं।","भक्त के प्रेम के प्रतिउत्तर में भगवान स्वयं भीतर से ज्ञान-प्रकाश देते हैं।"],
+["तेषामेवानुकम्पार्थमहमज्ञानजं तमः ।\nनाशयाम्याज भावस्थो ज्ञानदीपेन भास्वता ॥ ११ ॥","उनके प्रति अनुकंपा के लिए मैं उनके अंतःकरण में स्थित होकर अज्ञान से उत्पन्न अंधकार को प्रकाशमान ज्ञान-दीपक से नष्ट कर देता हूँ।","गुरु और भगवान की कृपा अज्ञान का हरण करती है।"],
+["अर्जुन उवाच । परं ब्रह्म परं धाम पवित्रं परमं भवान् ।\nपुरुषं शाश्वतं दिव्यमादिदेवमजं विभुम् ॥ १२ ॥","अर्जुन बोले—आप परम ब्रह्म, परम धाम, परम पवित्र, शाश्वत, दिव्य पुरुष, आदिदेव, अजन्मा और सर्वव्यापी हैं।","अर्जुन भगवान के स्वरूप की स्तुति करते हैं।"],
+["आहुस्त्वामृषयः सर्वे देवर्षिर्नारदस्तथा ।\nअसङ्गो देवलो व्यासः स्वयं चैव ब्रवीषि मे ॥ १३ ॥","सब ऋषि, देवर्षि नारद, असित, देवल और व्यास भी आपको ऐसा ही कहते हैं, और आप स्वयं भी मुझसे कह रहे हैं।","शास्त्र और संत-वाणी एक स्वर से भगवान की महिमा गाते हैं।"],
+["सर्वमेतदृतं मन्ये यन्मां वदसि केशव ।\nन हि ते भगवन्व्यक्तिं विदुर्देवा न दानवाः ॥ १४ ॥","हे केशव! आप जो कुछ मुझसे कहते हैं, मैं उस सबको सत्य मानता हूँ; हे भगवन्! आपके प्रकट स्वरूप को न देवता जानते हैं और न दानव।","भगवान के वचनों पर पूर्ण विश्वास ही साधक की पूंजी है।"],
+["स्वयमेवात्मनात्मानं वेत्थ त्वं पुरुषोत्तम ।\nभूतभावन भूतेश देवदेव जगत्पते ॥ १५ ॥","हे पुरुषोत्तम! हे भूतभावन! हे भूतेश! हे देवदेव! हे जगत्पते! आप स्वयं ही अपने द्वारा अपने को जानते हैं।","परमात्मा का स्वरूप स्वयंप्रकाश और असीम है।"],
+["वक्तुमर्हस्यशेषेण दिव्या ह्यात्मविभूतयः ।\nयाभिर्विभूतिभिर्लोकानिमांस्त्वं व्याप्य तिष्ठसि ॥ १६ ॥","आप अपनी उन दिव्य विभूतियों को संपूर्णता से कहने में समर्थ हैं, जिन विभूतियों से आप इन लोकों को व्याप्त करके स्थित हैं।","विभूतियों का वर्णन अनंत है।"],
+["कथं विद्यामहं योगिंस्त्वां सदा परिचिन्तयन् ।\nकेषु केषु च भावेषु चिन्त्योऽसि भगवन्मया ॥ १७ ॥","हे योगिन्! निरन्तर आपका चिन्तन करता हुआ मैं आपको कैसे जानूँ, और हे भगवन्! किन-किन भावों में आप मेरे द्वारा चिन्तन करने योग्य हैं?","ध्यान के लिए विशिष्ट आलंबन की जिज्ञासा।"],
+["विस्तरेणात्मनो योगं विभूतिं च जनार्दन ।\nभूयः कथय तृप्तिर्हि शृण्वतो नास्ति मेऽमृतम् ॥ १८ ॥","हे जनार्दन! अपने योग और विभूति को विस्तार से फिर कहिए; क्योंकि आपके अमृत-समान वचनों को सुनते हुए मुझे तृप्ति नहीं होती।","सत्-वचनों के प्रति अनंत प्यास।"],
+["श्रीभगवानुवाच । हन्त ते कथयिष्यामि दिव्या ह्यात्मविभूतयः ।\nप्राधान्यतः कुरुश्रेष्ठ नास्त्यन्तो विस्तरस्य मे ॥ १९ ॥","श्रीभगवान बोले—अच्छा, हे कुरुश्रेष्ठ! मैं तुझसे अपनी दिव्य विभूतियों को प्रधानता से कहूँगा; क्योंकि मेरे विस्तार का कोई अंत नहीं है।","मुख्य विभूतियों का चयन करके ध्यान को सरल बनाना।"],
+["अहमात्मा गुडाकेश सर्वभूताशयस्थितः ।\nअहमादिश्च मध्यं च भूतानामन्त एव च ॥ २० ॥","हे गुडाकेश! मैं सब प्राणियों के हृदय में स्थित आत्मा हूँ; और मैं ही सब प्राणियों का आदि, मध्य और अंत भी हूँ।","अंतर्यामी आत्मा ही प्रथम विभूति है।"],
+["आदित्यानामहं विष्णुर्ज्योतिषां रविरंशुमान् ।\nमरीचिर्मरुतामस्मि नक्षत्राणामहं शशी ॥ २१ ॥","आदित्यों में मैं विष्णु हूँ, ज्योतियों में किरणों वाला सूर्य हूँ, मरुतों में मरीचि हूँ और नक्षत्रों में चंद्रमा हूँ।","आकाशीय और दिव्य तेज में भगवान का रूप।"],
+["वेदानां सामवेदोऽस्मि देवानामस्मि वासवः ।\nइन्द्रियाणां मनश्चास्मि भूतानामस्मि चेतना ॥ २२ ॥","वेदों में मैं सामवेद हूँ, देवताओं में इंद्र हूँ, इन्द्रियों में मन हूँ और प्राणियों में चेतना हूँ।","ज्ञान और चेतना के श्रेष्ठ रूपों में भगवान।"],
+["रुद्राणां शङ्करश्चास्मि वित्तेशो यक्षरक्षसाम् ।\nवसूनां पावकश्चास्मि मेरुः शिखिनामहम् ॥ २३ ॥","रुद्रों में मैं शंकर हूँ, यक्ष और राक्षसों में कुबेर हूँ, वसुओं में अग्नि हूँ और शिखर वालों में मेरु पर्वत हूँ।","संहार, समृद्धि और ऊँचाई के प्रतीकों में ईश्वर।"],
+["पुरोधसां च मुख्यं मां विद्धि पार्थ बृहस्पतिम् ।\nसेनानीनामहं स्कन्दः सरसामस्मि सागरः ॥ २४ ॥","हे पार्थ! पुरोहितों में मुख्य बृहस्पति मुझे जान, सेनापतियों में मैं स्कंद हूँ और जलाशयों में समुद्र हूँ।","मार्गदर्शन, पराक्रम और गंभीरता में भगवान।"],
+["महर्षीणां भृगुरहं गिरामस्म्येकमक्षरम् ।\nयज्ञानां जपयज्ञोऽस्मि स्थावराणां हिमालयः ॥ २५ ॥","महर्षियों में मैं भृगु हूँ, वाणियों में एकाक्षर ॐकार हूँ, यज्ञों में जपयज्ञ हूँ और स्थावरों में हिमालय हूँ।","तप, मंत्र और अचलता के रूप में दिव्यता।"],
+["अश्वत्थः सर्ववृक्षाणां देवर्षीणां च नारदः ।\nगन्धर्वाणां चित्ररथः सिद्धानां कपिलो मुनिः ॥ २६ ॥","सब वृक्षों में मैं अश्वत्थ (पीपल) हूँ, देवर्षियों में नारद हूँ, गंधर्वों में चित्ररथ हूँ और सिद्धों में कपिल मुनि हूँ।","प्रकृति और साधना के उत्कृष्ट स्वरूप।"],
+["उच्चैःश्रवसमश्वानां विद्धि माममृतोद्भवम् ।\nऐरावतं गजेन्द्राणां नराणां च नराधिपम् ॥ २७ ॥","घोड़ों में अमृत से उत्पन्न उच्चैःश्रवा मुझे जान, हाथियों में ऐरावत और मनुष्यों में राजा हूँ।","श्रेष्ठता और नेतृत्व के प्रतीकों में भगवान।"],
+["आयुधानामहं वज्रं धेनूनामस्मि कामधुक् ।\nप्रजनश्चास्मि कन्दर्पः सर्पाणामस्मि वासुकिः ॥ २८ ॥","शस्त्रों में मैं वज्र हूँ, गायों में कामधेनु हूँ, संतान-उत्पत्ति का हेतु कामदेव हूँ और सर्पों में वासुकि हूँ।","सामर्थ्य और पोषण की शक्तियाँ भगवान से हैं।"],
+["अनन्तश्चास्मि नागानां वरुणो यादसामहम् ।\nपितॄणामर्यमा चास्मि यमः संयमतामहम् ॥ २९ ॥","नागों में मैं अनंत हूँ, जलचरों में वरुण हूँ, पितरों में अर्यमा हूँ और शासन करने वालों में यम हूँ।","व्यवस्था, मर्यादा और न्याय का अधिष्ठान।"],
+["प्रह्लादश्चास्मि दैत्यानां कालः कलयतामहम् ।\nमृगाणां च मृगेन्द्रोऽहं वैनतेयश्च पक्षिणाम् ॥ ३० ॥","दैत्यों में मैं प्रह्लाद हूँ, गणना करने वालों में काल हूँ, पशुओं में सिंह हूँ और पक्षियों में गरुड़ हूँ।","भक्ति, समय और पराक्रम के सर्वोच्च उदाहरण।"],
+["पवनः पवतामस्मि रामः शस्त्रभृतामहम् ।\nझषाणां मकरश्चास्मि स्रोतसामस्मि जाह्नवी ॥ ३१ ॥","पवित्र करने वालों में मैं पवन हूँ, शस्त्रधारियों में श्रीराम हूँ, मछलियों में मगर हूँ और नदियों में गंगा हूँ।","पावनता और मर्यादा के प्रतीक।"],
+["सर्गाणामादिरन्तश्च मध्यं चैवाहमर्जुन ।\nअध्यात्मविद्या विद्यानां वादः प्रवदतामहम् ॥ ३२ ॥","हे अर्जुन! सृष्टियों का आदि, अंत और मध्य मैं ही हूँ; विद्याओं में अध्यात्मविद्या हूँ और वाद करने वालों में तत्त्व-निर्णय का वाद हूँ।","सत्य की खोज और शास्त्र-ज्ञान का सार।"],
+["अक्षराणामकारोऽस्मि द्वन्द्वः सामासिकस्य च ।\nअहमेवाक्षयः कालो धाताहं विश्वतोमुखः ॥ ३३ ॥","अक्षरों में मैं ‘अ’कार हूँ, समासों में द्वंद्व समास हूँ, मैं ही अक्षय काल हूँ और सब ओर मुख वाला विराट् धाता हूँ।","भाषा, समय और सृष्टि के आधार में भगवान।"],
+["मृत्युः सर्वहरश्चाहमुद्भवश्च भविष्यताम् ।\nकीर्तिः श्रीर्वाक्च नारीणां स्मृतिर्मेधा धृतिः क्षमा ॥ ३४ ॥","सबका हरण करने वाली मृत्यु मैं ही हूँ और भविष्य में उत्पन्न होने वालों का उद्भव भी मैं ही हूँ; स्त्रियों में कीर्ति, श्री, वाक्, स्मृति, मेधा, धृति और क्षमा मैं हूँ।","गुणों और परिवर्तनों में दिव्य उपस्थिति।"],
+["बृहत्साम तथा साम्नां गायत्री छन्दसामहम् ।\nमासानां मार्गशीर्षोऽहमृतूनां कुसुमाकरः ॥ ३५ ॥","सामवेद के मंत्रों में मैं बृहत्साम हूँ, छंदों में गायत्री हूँ, महीनों में मार्गशीर्ष हूँ और ऋतुओं में वसंत हूँ।","संगीत, छंद और ऋतुओं की शोभा में परमात्मा।"],
+["द्यूतं छलयतामस्मि तेजस्तेजस्विनामहम् ।\nजयोऽस्मि व्यवसायोऽस्मि सत्त्वं सत्त्ववतामहम् ॥ ३६ ॥","छल करने वालों में मैं द्यूत हूँ, तेजस्वियों का तेज हूँ, जय हूँ, निश्चय हूँ और सात्त्विकों का सत्त्व हूँ।","शक्ति, संकल्प और सात्त्विकता का रूप।"],
+["वृष्णीनां वासुदेवोऽस्मि पाण्डवानां धनञ्जयः ।\nमुनीनामप्यहं व्यासः कवीनामुशना कविः ॥ ३७ ॥","वृष्णिवंशियों में मैं वासुदेव हूँ, पांडवों में अर्जुन हूँ, मुनियों में व्यास हूँ और कवियों में शुक्राचार्य हूँ।","इतिहास और ज्ञान के शिखर-पुरुषों में भगवान।"],
+["दण्डो दमयतामस्मि नीतिरस्मि जिगीषताम् ।\nमौनं चैवास्मि गुह्यानां ज्ञानं ज्ञानवतामहम् ॥ ३८ ॥","दमन करने वालों में दंड हूँ, विजय चाहने वालों की नीति हूँ, गुह्य भावों में मौन हूँ और ज्ञानियों का ज्ञान हूँ।","अनुशासन, विवेक और मौन की महिमा।"],
+["यच्चापि सर्वभूतानां बीजं तदहमर्जुन ।\nन तदस्ति विना यत्स्यान्मया भूतं चराचरम् ॥ ३९ ॥","हे अर्जुन! सब प्राणियों का जो बीज है, वह मैं ही हूँ; मेरे बिना ऐसा कोई चराचर प्राणी नहीं है, जो हो सके।","अस्तित्व का कोई भी कण ईश्वर से शून्य नहीं है।"],
+["नान्तोऽस्ति मम दिव्यानां विभूतीनां परन्तप ।\nएष तूद्देशतः प्रोक्तो विभूतेर्विस्तरो मया ॥ ४० ॥","हे परन्तप! मेरी दिव्य विभूतियों का अंत नहीं है; यह तो मैंने संक्षेप में विभूति के विस्तार का कथन किया है।","विभूतियों का संक्षिप्त उपसंहार।"],
+["यद्यद्विभूतिमत्सत्त्वं श्रीमदूर्जितमेव वा ।\nतत्तदेवावगच्छ त्वं मम तेजोऽंशसम्भवम् ॥ ४१ ॥","जो-जो भी विभूतियुक्त, ऐश्वर्यशाली और कांतिमान वस्तु है, उन सबको तू मेरे तेज के अंश से उत्पन्न ही जान।","हर सुंदर, समर्थ और दिव्य वस्तु भगवान का अंश है।"],
+["अथवा बहुनैतेन किं ज्ञातेन तवार्जुन ।\nविष्टभ्याहमिदं कृत्स्नमेकांशेन स्थितो जगत् ॥ ४२ ॥","अथवा हे अर्जुन! इस बहुत जानने से तेरा क्या प्रयोजन? मैं इस संपूर्ण जगत को अपने एक अंश से धारण करके स्थित हूँ।","अध्याय का चरम सार: एक ही अंश में संपूर्ण ब्रह्मांड समाहित है।"]
+];
 
-  <script>
-    const VIBHUTI_QUICK = [
-      { cat: "वेद व वाणी", val: "सामवेद व ॐ", ref: "श्लोक 22, 25", jump: 22 },
-      { cat: "यज्ञ व पर्वत", val: "जपयज्ञ व हिमालय", ref: "श्लोक 25", jump: 25 },
-      { cat: "वृक्ष व ऋषि", val: "पीपल व नारद", ref: "श्लोक 26", jump: 26 },
-      { cat: "भक्त व काल", val: "प्रह्लाद व काल", ref: "श्लोक 30", jump: 30 },
-      { cat: "नदी व विद्या", val: "गंगा व अध्यात्मविद्या", ref: "श्लोक 31–32", jump: 31 },
-      { cat: "छंद व ऋतु", val: "गायत्री व वसंत", ref: "श्लोक 35", jump: 35 }
-    ];
+const container=document.getElementById("verses");
+data.forEach((v,i)=>{
+ const card=document.createElement("section");
+ card.className="verse";
+ card.dataset.search=(i+1)+" "+v.join(" ");
+ card.innerHTML=`
+ <h2><span>॥ श्लोक 10.${i+1} ॥</span><button class="copy-btn" onclick="copyVerse(${i})">कॉपी</button></h2>
+ <div class="sanskrit">${v[0]}</div>
+ <div class="meaning">
+ <p><span class="label">सरल हिन्दी अर्थ:</span><br>${v[1]}</p>
+ <p class="bhav"><span class="label">भावार्थ:</span> ${v[2]}</p>
+ </div>`;
+ container.appendChild(card);
+});
 
-    const VERSES = [
-      { num: 1, cat: "तत्त्व", topic: "परम उपदेश", translit: "bhūya eva mahābāho śṛṇu me paramaṁ vacaḥ", sanskrit: "श्रीभगवानुवाच।\nभूय एव महाबाहो शृणु मे परमं वचः।\nयत्तेऽहं प्रीयमाणाय वक्ष्यामि हितकाम्यया।।10.1।।", meaning: "श्रीकृष्ण कहते हैं—हे महाबाहो अर्जुन, मैं तुम्हारे हित की कामना से और तुम्हारे प्रति स्नेह के कारण अपना यह परम वचन पुनः कहता हूँ।" },
-      { num: 2, cat: "तत्त्व", topic: "उत्पत्ति का रहस्य", translit: "na me viduḥ suragaṇāḥ prabhavaṁ na maharṣayaḥ", sanskrit: "न मे विदुः सुरगणाः प्रभवं न महर्षयः।\nअहमादिर्हि देवानां महर्षीणां च सर्वशः।।10.2।।", meaning: "मेरी उत्पत्ति को देवता और महर्षि भी पूर्णतः नहीं जानते, क्योंकि मैं ही सब प्रकार से देवताओं और महर्षियों का आदि कारण हूँ।" },
-      { num: 3, cat: "तत्त्व", topic: "अजन्मा ईश्वर", translit: "yo mām ajam anādiṁ ca vetti lokamaheśvaram", sanskrit: "यो मामजमनादिं च वेत्ति लोकमहेश्वरम्।\nअसंमूढः स मर्त्येषु सर्वपापैः प्रमुच्यते।।10.3।।", meaning: "जो मुझे अजन्मा, अनादि और समस्त लोकों का महेश्वर जानता है, वह मनुष्यों में मोह रहित होकर सब पापों से मुक्त हो जाता है।" },
-      { num: 4, cat: "तत्त्व", topic: "मानसिक भाव", translit: "buddhir jñānam asammohaḥ kṣamā satyaṁ damaḥ śamaḥ", sanskrit: "बुद्धिर्ज्ञानमसंमोहः क्षमा सत्यं दमः शमः।\nसुखं दुःखं भवोऽभावो भयं चाभयमेव च।।10.4।।", meaning: "बुद्धि, ज्ञान, असम्मोह, क्षमा, सत्य, इंद्रिय-संयम, मन का शम, सुख-दुःख, उत्पत्ति-प्रलय तथा भय और अभय—ये सब मुझसे ही उत्पन्न होते हैं।" },
-      { num: 5, cat: "तत्त्व", topic: "विविध गुण", translit: "ahiṁsā samatā tuṣṭis tapo dānaṁ yaśo 'yaśaḥ", sanskrit: "अहिंसा समता तुष्टिस्तपो दानं यशोऽयशः।\nभवन्ति भावा भूतानां मत्ता एव पृथग्विधाः।।10.5।।", meaning: "अहिंसा, समता, संतोष, तप, दान, कीर्ति और अपकीर्ति—प्राणियों के ये विविध भाव मुझसे ही प्रकट होते हैं।" },
-      { num: 6, cat: "तत्त्व", topic: "सप्तर्षि व मनु", translit: "maharṣayaḥ sapta pūrve catvāro manavas tathā", sanskrit: "महर्षयः सप्त पूर्वे चत्वारो मनवस्तथा।\nमद्भावा मानसा जाता येषां लोक इमाः प्रजाः।।10.6।।", meaning: "सात महर्षि, उनसे पूर्व चार सनकादि और मनु—ये सब मेरे संकल्प से उत्पन्न हुए हैं, जिनसे संसार की यह प्रजा उत्पन्न हुई है।" },
-      { num: 7, cat: "भक्ति", topic: "विभूति व योग", translit: "etāṁ vibhūtiṁ yogaṁ ca mama yo vetti tattvataḥ", sanskrit: "एतां विभूतिं योगं च मम यो वेत्ति तत्त्वतः।\nसोऽविकम्पेन योगेन युज्यते nātra saṁśayaḥ।।10.7।।".replace("nātra saṁśayaḥ", "नात्र संशयः"), meaning: "जो मेरी इस विभूति और योग को तत्त्व से जानता है, वह अटल भक्ति-योग से युक्त हो जाता है—इसमें कोई संदेह नहीं है।" },
-      { num: 8, cat: "भक्ति", topic: "सर्वमूल", translit: "ahaṁ sarvasya prabhavo mattaḥ sarvaṁ pravartate", sanskrit: "अहं सर्वस्य प्रभवो मत्तः सर्वं प्रवर्तते।\nइति मत्वा भजन्ते मां budhā bhāvasamanvitāḥ।।10.8।।".replace("budhā bhāvasamanvitāḥ", "बुधा भावसमन्विताः"), meaning: "मैं ही संपूर्ण जगत का उद्गम हूँ और मुझसे ही सब कुछ प्रवर्तित होता है—ऐसा मानकर ज्ञानीजन भावपूर्वक मेरा भजन करते हैं।" },
-      { num: 9, cat: "भक्ति", topic: "प्रेममय सत्संग", translit: "maccittā madgataprāṇā bodhayantaḥ parasparam", sanskrit: "मच्चित्ता मद्गतप्राणा बोधयन्तः परस्परम्।\nकथयन्तश्च मां नित्यं तुष्यन्ति च रमन्ति च।।10.9।।", meaning: "मुझमें चित्त लगाए और मुझमें प्राण अर्पित किए हुए भक्त परस्पर मेरा बोध कराते और मेरी कथा करते हुए संतुष्ट व आनंदित रहते हैं।" },
-      { num: 10, cat: "भक्ति", topic: "बुद्धि-योग की कृपा", translit: "teṣāṁ satatayuktānāṁ bhajatāṁ prītipūrvakam", sanskrit: "तेषां सततयुक्तानां भजतां प्रीतिपूर्वकम्।\nददामि बुद्धियोगं तं येन māṁ upayānti te।।10.10।।".replace("māṁ upayānti te", "मामुपयान्ति ते"), meaning: "उन निरंतर युक्त और प्रेमपूर्वक भजने वालों को मैं वह बुद्धि-योग देता हूँ, जिससे वे मुझको प्राप्त होते हैं।" },
-      { num: 11, cat: "भक्ति", topic: "अज्ञान का नाश", translit: "teṣām evānukampārtham aham ajñānajaṁ tamaḥ", sanskrit: "तेषामेवानुकम्पार्थमहमज्ञानजं तमः।\nनाशयाम्यात्मभावस्थो ज्ञानदीपेन भास्वता।।10.11।।", meaning: "उन पर अनुग्रह करने के लिए मैं उनके अंतःकरण में स्थित होकर ज्ञान के प्रकाशमान दीपक से अज्ञानजनित अंधकार को नष्ट कर देता हूँ।" },
-      { num: 12, cat: "स्तुति", topic: "अर्जुन की स्तुति", translit: "paraṁ brahma paraṁ dhāma pavitraṁ paramaṁ bhavān", sanskrit: "अर्जुन उवाच।\nपरं ब्रह्म परं धाम पवित्रं परमं भवान्।\nपुरुषं शाश्वतं दिव्यमादिदेवमजं विभुम्।।10.12।।", meaning: "अर्जुन कहते हैं—आप परब्रह्म, परम धाम, परम पवित्र, शाश्वत, दिव्य, आदिदेव, अजन्मा और सर्वव्यापी पुरुष हैं।" },
-      { num: 13, cat: "स्तुति", topic: "ऋषियों का साक्ष्य", translit: "āhus tvām ṛṣayaḥ sarve devarṣir nāradas tathā", sanskrit: "आहुस्त्वामृषयः सर्वे देवर्षिर्नारदस्तथा।\nअसितो देवलो व्यासः स्वयं चैव ब्रवीषि मे।।10.13।।", meaning: "देवर्षि नारद, असित, देवल और व्यास आदि सभी ऋषि आपको ऐसा कहते हैं, और आप स्वयं भी मुझसे यही कह रहे हैं।" },
-      { num: 14, cat: "स्तुति", topic: "सत्यनिष्ठा", t
+function filterVerses(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ document.querySelectorAll(".verse").forEach(card=>{
+ card.style.display=card.dataset.search.toLowerCase().includes(q)?"block":"none";
+ });
+}
+let meaningsVisible=true;
+function toggleMeanings(){
+ meaningsVisible=!meaningsVisible;
+ document.querySelectorAll(".meaning").forEach(el=>{
+ el.classList.toggle("hidden",!meaningsVisible);
+ });
+}
+function copyVerse(i){
+ const v=data[i];
+ const txt=`श्रीमद्भगवद्गीता 10.${i+1}\n${v[0]}\nअर्थ: ${v[1]}\nभावार्थ: ${v[2]}`;
+ navigator.clipboard?.writeText(txt).catch(()=>{});
+ const toast=document.getElementById("toast");
+ toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),1800);
+}
+</script>
+</body>
+</html>
