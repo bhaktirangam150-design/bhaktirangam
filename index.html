@@ -1,340 +1,118 @@
-<!DOCTYPE html>
-<html lang="hi" data-theme="light">
+<!doctype html>
+<html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>भक्तिरंगम (Bhaktirangam) – Global Sanatan Digital Library</title>
-    <meta name="description" content="भक्तिरंगम (Bhaktirangam) – सनातन ज्ञान — प्रमाण सहित, सरल भाषा में, सम्पूर्ण विश्व के लिए। Founder/Editor: Hitesh Shastri.">
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="manifest" href="manifest.json">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b2618">
+<title>Bhaktirangam | Global Sanatan Digital Library</title>
+<style>
+:root{--bg:#fffaf2;--ink:#2b211c;--muted:#75665d;--brand:#7b2f1d;--gold:#d69b35;--card:#fff;--line:#eadcc9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#4b1e16,#8c3c20);color:#fff;padding:30px 18px 25px;text-align:center}
+header h1{margin:0;font-size:clamp(25px,5vw,40px)}header p{margin:8px auto 0;max-width:760px;color:#f6e4cf}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav a{color:var(--brand);text-decoration:none;font-weight:650;padding:5px 9px}
+main{max-width:1100px;margin:auto;padding:20px 15px 50px}
+.notice{background:#fff2d9;border:1px solid #e8c987;border-radius:12px;padding:13px 15px;margin:12px 0 20px}
+.search{display:flex;gap:8px;margin:18px 0}.search input{flex:1;min-width:0;padding:13px;border:1px solid #d9c8b5;border-radius:10px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 3px 12px #4b1e1608}
+.card h3{margin:0 0 6px;color:var(--brand);font-size:18px}.card p{margin:5px 0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;background:#f6ead8;color:#75401e;padding:3px 8px;border-radius:30px;font-size:12px;margin-top:8px}
+h2{color:var(--brand);margin:28px 0 12px}.section{scroll-margin-top:70px}
+.entry{padding:16px;border-left:4px solid var(--gold);background:#fff;border-radius:10px;margin:12px 0}
+.sanskrit{font-size:19px;font-weight:650;color:#4d2418}.meaning{margin-top:8px}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line);font-size:13px}
+button{border:0;background:var(--brand);color:white;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer}
+small{color:var(--muted)}.empty{display:none;padding:20px;text-align:center;color:var(--muted)}
+</style>
 </head>
 <body>
-    <!-- Top Institutional Bar -->
-    <div class="top-bar">
-        <div class="container top-bar-inner">
-            <span class="motto" data-i18n="motto">“सनातन ज्ञान — प्रमाण सहित, सरल भाषा में, सम्पूर्ण विश्व के लिए।”</span>
-            <div class="top-controls">
-                <div class="lang-switcher" role="group" aria-label="Language Switcher">
-                    <button class="lang-btn active" data-lang="hi">हिन्दी</button>
-                    <button class="lang-btn" data-lang="sa">संस्कृतम्</button>
-                    <button class="lang-btn" data-lang="en">English</button>
-                </div>
-                <button id="themeToggle" class="icon-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">🌓</button>
-                <button id="bookmarksDrawerBtn" class="icon-btn" title="Saved Bookmarks" aria-label="Bookmarks">🔖 <span id="bookmarkCount">0</span></button>
-                <button id="adminToggleBtn" class="icon-btn admin-pill" title="Editorial CMS">⚙️ CMS</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Main Header -->
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="#home" class="brand" id="brandHomeLink">
-                <img src="assets/favicon.svg" alt="Bhaktirangam Emblem" class="brand-logo">
-                <div>
-                    <h1 class="brand-title">भक्तिरंगम <span class="brand-en">BHAKTIRANGAM</span></h1>
-                    <p class="brand-sub" data-i18n="subtitle">वैश्विक सनातन डिजिटल पुस्तकालय | Global Sanatan Digital Library</p>
-                </div>
-            </a>
-
-            <!-- Global Search Bar -->
-            <div class="global-search-wrap">
-                <form id="globalSearchForm" class="search-form" role="search">
-                    <select id="searchCategoryFilter" aria-label="Filter by Collection">
-                        <option value="all">सभी संग्रह (All Collections)</option>
-                        <option value="vedas">1. चतुर्वेद (Four Vedas)</option>
-                        <option value="vedanga_darshana">2. वेदांग एवं षड्दर्शन (Vedanga & Philosophy)</option>
-                        <option value="puranas">3. अष्टादश महापुराण (18 Mahapuranas)</option>
-                        <option value="bhagavata">4. श्रीमद्भागवत महापुराण (Shrimad Bhagavata)</option>
-                        <option value="gita">5. श्रीमद्भगवद्गीता (Bhagavad Gita)</option>
-                        <option value="itihasa">6. रामायण एवं महाभारत (Itihasa)</option>
-                        <option value="mantra_stotra">7. मन्त्र एवं स्तोत्र कोष (Mantra & Stotra)</option>
-                        <option value="devata">8. देवता एवं अवतार कोष (Devata & Avatar)</option>
-                        <option value="bhakti">9. भक्ति एवं सन्त साहित्य (Bhakti & Sant)</option>
-                        <option value="padavali">10. पदावली एवं भक्ति संगीत (Padavali & Music)</option>
-                        <option value="sanskrit_univ">11. संस्कृत शिक्षण विश्वविद्यालय (Sanskrit Univ)</option>
-                        <option value="jyotisha">12. ज्योतिष शास्त्र (Jyotisha Shastra)</option>
-                        <option value="kala_ayurveda">13. संगीत, योग एवं आयुर्वेद (Arts, Yoga & Ayurveda)</option>
-                    </select>
-                    <input type="search" id="globalSearchInput" placeholder="मन्त्र, श्लोक, ऋषि, देवता, अध्याय या शब्द खोजें... (Search verse, deity, keyword)" autocomplete="off">
-                    <button type="submit" class="btn-primary">खोजें / Search</button>
-                </form>
-                <div class="quick-tags">
-                    <span>लोकप्रिय:</span>
-                    <button class="tag-chip" data-query="गायत्री">गायत्री मन्त्र</button>
-                    <button class="tag-chip" data-query="2.47">गीता 2.47</button>
-                    <button class="tag-chip" data-query="अग्निमीळे">ऋग्वेद 1.1.1</button>
-                    <button class="tag-chip" data-query="ईशावास्य">ईशोपनिषद्</button>
-                    <button class="tag-chip" data-query="मीरा">मीरा पदावली</button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Primary Taxonomy Navigation -->
-    <nav class="main-nav" aria-label="Primary Library Sections">
-        <div class="container">
-            <ul class="nav-list" id="primaryNavList">
-                <!-- Populated dynamically by app.js from catalog schema -->
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Main Content Viewport -->
-    <main class="container main-layout">
-        <!-- Left Sidebar: Taxonomy Tree & Filters -->
-        <aside class="sidebar" id="librarySidebar">
-            <div class="sidebar-card">
-                <h2 class="sidebar-heading">शास्त्र अनुक्रमणिका (Catalog Tree)</h2>
-                <div id="catalogTree" class="catalog-tree"></div>
-            </div>
-
-            <div class="sidebar-card">
-                <h3 class="sidebar-heading">शास्त्रीय मानक (Verification Filter)</h3>
-                <label class="checkbox-row">
-                    <input type="checkbox" id="filterVerifiedOnly" checked>
-                    <span>केवल प्रमाणित मूल पाठ (Verified Authentic Texts)</span>
-                </label>
-                <label class="checkbox-row">
-                    <input type="checkbox" id="filterHasAudio">
-                    <span>सस्वर उच्चारण सहित (With Audio/TTS)</span>
-                </label>
-                <label class="checkbox-row">
-                    <input type="checkbox" id="filterHasCommentary">
-                    <span>आचार्य भाष्य सहित (With Bhashya)</span>
-                </label>
-            </div>
-
-            <div class="sidebar-card founder-card">
-                <div class="badge-authentic">प्रमाणित संस्करण • Authentic Edition</div>
-                <h4>संस्थापक एवं सम्पादक</h4>
-                <p class="founder-name">हितेश शास्त्री (Hitesh Shastri)</p>
-                <p class="founder-org">भक्तिरंगम शोध एवं डिजिटल अभिलेखागार</p>
-                <button id="openManifestBtn" class="btn-outline btn-sm full-width">संग्रह स्थिति (Collection Manifest)</button>
-            </div>
-        </aside>
-
-        <!-- Center Stage: Dynamic Reader / Browser / Encyclopedia / University -->
-        <section class="content-stage" id="contentStage">
-            <!-- Hero Banner (Home View) -->
-            <div id="homeHero" class="hero-banner">
-                <div class="hero-text">
-                    <span class="hero-kicker">अन्तर्राष्ट्रीय सनातन ज्ञानकोश • International Digital Archive</span>
-                    <h2>वेद, उपनिषद्, पुराण, इतिहास, दर्शन एवं भक्ति साहित्य का प्रमाणिक डिजिटल पुस्तकालय</h2>
-                    <p>प्रत्येक प्रविष्टि में मूल संस्कृत पाठ, लिप्यन्तरण, पदच्छेद, अन्वय, शब्दार्थ, सरल हिन्दी अर्थ, विस्तृत भावार्थ, दार्शनिक व्याख्या, अंग्रेजी अनुवाद तथा शास्त्रीय सन्दर्भ उपलब्ध हैं।</p>
-                    <div class="hero-actions">
-                        <button class="btn-primary" onclick="BhaktiApp.navigateToSection('vedas')">चतुर्वेद संग्रह देखें</button>
-                        <button class="btn-secondary" onclick="BhaktiApp.navigateToSection('gita')">श्रीमद्भगवद्गीता पाठ</button>
-                        <button class="btn-outline" onclick="BhaktiApp.navigateToSection('sanskrit_univ')">संस्कृत विश्वविद्यालय</button>
-                    </div>
-                </div>
-                <div class="hero-stats" id="heroStatsGrid">
-                    <!-- Populated dynamically -->
-                </div>
-            </div>
-
-            <!-- Active Section Header & Breadcrumb -->
-            <div id="sectionHeader" class="section-header hidden">
-                <nav class="breadcrumb" id="breadcrumbNav"></nav>
-                <div class="section-title-row">
-                    <div>
-                        <h2 id="activeSectionTitle"></h2>
-                        <p id="activeSectionDesc" class="section-desc"></p>
-                    </div>
-                    <div class="section-tools">
-                        <button id="printPageBtn" class="btn-outline btn-sm" title="Print Friendly View">🖨️ मुद्रण (Print)</button>
-                        <button id="exportJsonBtn" class="btn-outline btn-sm" title="Download Citation JSON">📥 सन्दर्भ (Cite)</button>
-                    </div>
-                </div>
-                <div id="subCategoryPills" class="sub-pills"></div>
-            </div>
-
-            <!-- 14-Point Standard Scripture Reader & Encyclopedia Cards -->
-            <div id="recordsContainer" class="records-container"></div>
-
-            <!-- Pagination Controls -->
-            <div id="paginationBar" class="pagination-bar"></div>
-        </section>
-    </main>
-
-    <!-- Floating Audio / Vedic Recitation Bar -->
-    <div id="audioPlayerBar" class="audio-bar hidden" role="region" aria-label="Scripture Audio Player">
-        <div class="container audio-bar-inner">
-            <div class="audio-info">
-                <span class="audio-badge">🔊 सस्वर पाठ</span>
-                <strong id="audioTrackTitle">मन्त्र / श्लोक चयन करें</strong>
-                <span id="audioTrackMeta" class="audio-meta">Devanagari Speech & Svara Engine</span>
-            </div>
-            <div class="audio-controls">
-                <button id="audioPlayPauseBtn" class="btn-primary btn-sm">▶ चलाएँ (Play)</button>
-                <button id="audioStopBtn" class="btn-outline btn-sm">⏹ रोकें (Stop)</button>
-                <label class="speed-control">गति:
-                    <select id="audioSpeedSelect">
-                        <option value="0.75">0.75x (अध्ययन)</option>
-                        <option value="0.95" selected>1.0x (सामान्य)</option>
-                        <option value="1.2">1.2x</option>
-                    </select>
-                </label>
-            </div>
-        </div>
-    </div>
-
-    <!-- Bookmarks Slide-over Drawer -->
-    <div id="bookmarksDrawer" class="drawer hidden" aria-hidden="true">
-        <div class="drawer-panel">
-            <div class="drawer-header">
-                <h3>🔖 सहेजे गए पाठ (Personal Reading List)</h3>
-                <button id="closeBookmarksBtn" class="icon-btn">✕</button>
-            </div>
-            <div id="bookmarksList" class="drawer-body"></div>
-        </div>
-    </div>
-
-    <!-- Editorial CMS & Database Admin Modal -->
-    <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
-        <div class="modal-card modal-lg">
-            <div class="modal-header">
-                <h3 id="adminModalTitle">⚙️ भक्तिरंगम सम्पादकीय प्रबन्धन प्रणाली (Editorial CMS & Verification Portal)</h3>
-                <button id="closeAdminModalBtn" class="icon-btn">✕</button>
-            </div>
-            <div class="modal-body">
-                <p class="cms-notice"><strong>शास्त्रीय नियम:</strong> किसी भी अप्रमाणित मन्त्र, स्वर या आधुनिक कॉपीराइट अनुवाद को बिना अनुमति न जोड़ें। अपूर्ण ग्रन्थों को स्पष्ट रूप से <em>Pending Verification</em> चिह्नित करें।</p>
-                <form id="cmsEntryForm" class="cms-form">
-                    <div class="form-grid-2">
-                        <label>संग्रह क्षेत्र (Domain)*
-                            <select name="domain" required>
-                                <option value="vedas">1. Four Vedas (चतुर्वेद)</option>
-                                <option value="vedanga_darshana">2. Vedanga & Philosophy</option>
-                                <option value="puranas">3. 18 Mahapuranas</option>
-                                <option value="bhagavata">4. Shrimad Bhagavata</option>
-                                <option value="gita">5. Bhagavad Gita</option>
-                                <option value="itihasa">6. Ramayana & Mahabharata</option>
-                                <option value="mantra_stotra">7. Mantra & Stotra</option>
-                                <option value="devata">8. Devata & Avatar</option>
-                                <option value="bhakti">9. Bhakti & Sant</option>
-                                <option value="padavali">10. Padavali & Music</option>
-                                <option value="sanskrit_univ">11. Sanskrit University</option>
-                                <option value="jyotisha">12. Jyotisha Shastra</option>
-                                <option value="kala_ayurveda">13. Music, Yoga & Ayurveda</option>
-                            </select>
-                        </label>
-                        <label>1. ग्रन्थ का नाम (Scripture Name)*
-                            <input type="text" name="scriptureName" required placeholder="उदा. ऋग्वेद संहिता">
-                        </label>
-                        <label>2. संस्करण एवं स्रोत (Edition & Source)*
-                            <input type="text" name="editionSource" required placeholder="उदा. शाकल शाखा, पब्लिक डोमेन मुद्रित संस्करण">
-                        </label>
-                        <label>3. अध्याय / मण्डल / सूत्र संख्या*
-                            <input type="text" name="referenceNumber" required placeholder="उदा. मण्डल 1, सूक्त 1, मन्त्र 1">
-                        </label>
-                    </div>
-                    <label>4. मूल संस्कृत पाठ (Original Sanskrit Text)*
-                        <textarea name="sanskritText" rows="2" required placeholder="मूल देवनागरी पाठ लिखें..."></textarea>
-                    </label>
-                    <div class="form-grid-2">
-                        <label>5. लिप्यन्तरण (IAST Transliteration)
-                            <input type="text" name="transliteration" placeholder="IAST Romanization">
-                        </label>
-                        <label>6. पदच्छेद (Padaccheda)
-                            <input type="text" name="padaccheda" placeholder="सन्धि-विच्छेदित पद">
-                        </label>
-                        <label>7. अन्वय (Anvaya)
-                            <input type="text" name="anvaya" placeholder="गद्य क्रम">
-                        </label>
-                        <label>ऋषि / देवता / छन्द (Rishi, Devata, Chhanda)
-                            <input type="text" name="rishiDevataChhanda" placeholder="ऋषि: मधुच्छन्दा, देवता: अग्नि, छन्द: गायत्री">
-                        </label>
-                    </div>
-                    <label>8. शब्दार्थ (Word-by-Word Meaning)*
-                        <textarea name="wordMeanings" rows="2" required></textarea>
-                    </label>
-                    <label>9. सरल हिन्दी अर्थ (Simple Hindi Meaning)*
-                        <textarea name="hindiMeaning" rows="2" required></textarea>
-                    </label>
-                    <label>10. विस्तृत भावार्थ (Detailed Bhavartha)*
-                        <textarea name="detailedBhavartha" rows="2" required></textarea>
-                    </label>
-                    <div class="form-grid-2">
-                        <label>11. दार्शनिक व्याख्या (Philosophical Commentary)
-                            <textarea name="philosophicalCommentary" rows="2"></textarea>
-                        </label>
-                        <label>12. अंग्रेजी अनुवाद (English Translation)
-                            <textarea name="englishTranslation" rows="2"></textarea>
-                        </label>
-                    </div>
-                    <div class="form-grid-2">
-                        <label>13. उच्चारण / स्वर निर्देश (Audio/Pronunciation Notes)
-                            <input type="text" name="audioNotes" value="Web Speech Devanagari TTS Available">
-                        </label>
-                        <label>14. सन्दर्भ एवं पाठभेद (References & Textual Notes)*
-                            <input type="text" name="referencesNotes" required placeholder="Public Domain Critical Edition">
-                        </label>
-                    </div>
-                    <div class="cms-actions">
-                        <button type="submit" class="btn-primary">प्रविष्टि सहेजें (Save to Local Database)</button>
-                        <button type="button" id="exportFullDbBtn" class="btn-outline">सम्पूर्ण डेटाबेस JSON निर्यात करें</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Collection Authenticity & Completeness Manifest Modal -->
-    <div id="manifestModal" class="modal hidden" role="dialog" aria-modal="true">
-        <div class="modal-card modal-lg">
-            <div class="modal-header">
-                <h3>📜 भक्तिरंगम संग्रह प्रमाणिकता एवं पूर्णता विवरण (Collection Manifest)</h3>
-                <button id="closeManifestModalBtn" class="icon-btn">✕</button>
-            </div>
-            <div class="modal-body" id="manifestBody"></div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container footer-grid">
-            <div>
-                <h4>भक्तिरंगम (Bhaktirangam)</h4>
-                <p>वैश्विक सनातन डिजिटल पुस्तकालय — प्रमाणिक संस्कृत वाङ्मय, वेदांग, दर्शन, पुराण, इतिहास एवं भक्ति साहित्य का सार्वजनिक ज्ञानकोश।</p>
-                <p class="copyright-line"><strong>संस्थापक एवं प्रधान सम्पादक:</strong> हितेश शास्त्री (Hitesh Shastri)</p>
-            </div>
-            <div>
-                <h4>शास्त्रीय प्रतिबद्धता (Editorial Standards)</h4>
-                <ul class="footer-links">
-                    <li>केवल प्रमाणित पब्लिक-डोमेन मूल पाठ</li>
-                    <li>१४-स्तरीय मानक शास्त्र प्रस्तुति संरचना</li>
-                    <li>पाठभेद एवं संस्करण सन्दर्भ का स्पष्ट उल्लेख</li>
-                    <li>कदापि कल्पित मन्त्र या अपुष्ट उद्धरण नहीं</li>
-                </ul>
-            </div>
-            <div>
-                <h4>तकनीकी एवं अभिगम्यता</h4>
-                <ul class="footer-links">
-                    <li>त्रिभाषी इंटरफ़ेस (हिन्दी • संस्कृतम् • English)</li>
-                    <li>ऑफ़लाइन पठन (PWA Service Worker समर्थित)</li>
-                    <li>देवनागरी सस्वर उच्चारण एवं मुद्रण अनुकूल पृष्ठ</li>
-                    <li>लाखों अभिलेखों हेतु स्केलेबल स्कीमा</li>
-                </ul>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Modular Data & Application Scripts -->
-    <script src="js/data/taxonomy.js"></script>
-    <script src="js/data/vedas_vedanga.js"></script>
-    <script src="js/data/puranas_bhagavata_gita.js"></script>
-    <script src="js/data/itihasa_mantra_devata.js"></script>
-    <script src="js/data/bhakti_sanskrit_jyotisha_arts.js"></script>
-    <script src="js/data/vedas_vedanga_v2.js"></script>
-    <script src="js/data/puranas_gita_itihasa_v2.js"></script>
-    <script src="js/data/mantra_bhakti_sanskrit_music_v2.js"></script>
-    <script src="js/modules/search.js"></script>
-    <script src="js/modules/audio.js"></script>
-    <script src="js/modules/i18n.js"></script>
-    <script src="js/app.js"></script>
+<header>
+<h1>भक्तिरंगम्</h1>
+<p>Bhaktirangam Global Sanatan Digital Library</p>
+<p>प्रमाण-आधारित सनातन ज्ञानकोश — मूल पाठ, हिन्दी अर्थ, भावार्थ और संदर्भ सहित</p>
+</header>
+<nav>
+<a href="#library">ग्रन्थ-संग्रह</a><a href="#sample">नमूना अध्ययन</a><a href="#policy">प्रमाण नीति</a><a href="#about">परिचय</a>
+</nav>
+<main>
+<div class="notice"><strong>महत्वपूर्ण:</strong> यह पूरी वेबसाइट-फाइल और पुस्तकालय का ढाँचा है। सभी ग्रन्थों के सम्पूर्ण श्लोक/पाठ इसमें अभी भरे हुए नहीं हैं। जहाँ मूल पाठ और स्रोत की जाँच नहीं हुई है, वहाँ सामग्री को प्रमाणित बताकर नहीं दिखाया गया है।</div>
+<section id="library" class="section">
+<h2>ग्रन्थ एवं अध्ययन विभाग</h2>
+<div class="search"><input id="q" type="search" placeholder="ग्रन्थ या विषय खोजें…"><button id="clear">साफ़ करें</button></div>
+<div class="grid" id="catalog"></div><div class="empty" id="empty">कोई मिलान नहीं मिला। दूसरा शब्द खोजें।</div>
+</section>
+<section id="sample" class="section">
+<h2>अध्ययन प्रारूप — नमूना</h2>
+<div class="entry">
+<div><strong>श्रीमद्भगवद्गीता — अध्याय २, श्लोक ४७</strong></div>
+<div class="sanskrit">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥</div>
+<div class="meaning"><strong>हिन्दी अर्थ:</strong> तुम्हारा अधिकार केवल कर्म करने में है, उसके फलों में कभी नहीं। तुम कर्मफल को ही अपना उद्देश्य मत बनाओ और तुम्हारी आसक्ति अकर्मण्यता में भी न हो।</div>
+<small>सन्दर्भ: श्रीमद्भगवद्गीता २.४७। पाठ/अर्थ को प्रकाशित संस्करण से मिलाकर अंतिम सम्पादकीय जाँच करें।</small>
+</div>
+<div class="entry">
+<strong>हर ग्रन्थ की प्रविष्टि में प्रस्तावित विवरण</strong>
+<p>मूल संस्कृत/प्राकृत पाठ · लिप्यन्तरण · पदच्छेद · अन्वय · शब्दार्थ · हिन्दी अनुवाद · भावार्थ · टीका/व्याख्या · ग्रन्थ/अध्याय/श्लोक · संस्करण/सम्पादक/प्रकाशक · पृष्ठ/URL · सत्यापन स्थिति।</p>
+</div>
+</section>
+<section id="policy" class="section">
+<h2>प्रमाण एवं सम्पादकीय नीति</h2>
+<div class="card">
+<ul>
+<li>बिना प्रमाण के कोई श्लोक, मन्त्र, उद्धरण या ग्रन्थ-सन्दर्भ नहीं गढ़ा जाएगा।</li>
+<li>मूल पाठ, शब्दार्थ, हिन्दी अनुवाद और भावार्थ अलग-अलग रखे जाएँगे।</li>
+<li>हर प्रविष्टि में सम्भव हो तो ग्रन्थ, स्कन्ध/अध्याय, श्लोक संख्या और प्रकाशित संस्करण दिया जाएगा।</li>
+<li>स्रोत की पुष्टि न होने पर स्पष्ट रूप से “सत्यापन शेष” लिखा जाएगा।</li>
+<li>पाठभेद होने पर अलग-अलग पाठ और उनके स्रोत दर्ज किए जाएँगे।</li>
+<li>“देवी पुराण” जैसे नामों की ग्रन्थ-पहचान और संस्करण पहले प्रमाणित किए जाएँगे।</li>
+<li>यह संग्रह अध्ययन-सहायक है; परम्परागत आचार्य-टीकाओं और मूल संस्करणों का स्थानापन्न नहीं।</li>
+</ul>
+</div>
+</section>
+<section id="about" class="section">
+<h2>इस डिजिटल पुस्तकालय के विषय</h2>
+<p>इस परियोजना का उद्देश्य भारतीय सनातन वाङ्मय, भक्ति-परम्परा, दर्शन, ज्योतिष, कर्मकाण्ड और साधना-साहित्य को व्यवस्थित, खोजयोग्य और संदर्भ-सहित प्रस्तुत करना है। चारों वेद इस परियोजना के वर्तमान दायरे में शामिल नहीं हैं।</p>
+</section>
+</main>
+<footer>© Bhaktirangam Global Sanatan Digital Library · ज्ञान, भक्ति और प्रमाण</footer>
+<script>
+const categories = [
+["श्रीमद्भगवद्गीता","सम्पूर्ण १८ अध्याय; श्लोक, हिन्दी अर्थ, भावार्थ और टीका।","ग्रन्थ"],
+["महाभारत","पर्ववार अध्ययन; मूल श्लोक, हिन्दी अनुवाद और प्रसंग।","इतिहास"],
+["श्रीमद्भागवत महापुराण","१२ स्कन्ध; अध्याय एवं श्लोकवार पाठ, अर्थ और कथा-प्रसंग।","महापुराण"],
+["भक्तमाल","भक्तमाल के छप्पय/पद, पाठभेद, हिन्दी अर्थ और भक्त-परिचय।","भक्ति"],
+["भक्त चरित्र","प्रमुख भक्तों, सन्तों और आचार्यों के जीवन, साधना और उपदेश।","जीवनियाँ"],
+["सम्पूर्ण ज्योतिष","सिद्धान्त, संहिता, होरा, गणित, जातक, प्रश्न, मुहूर्त और अन्य अंग।","शास्त्र"],
+["वेदान्त","उपनिषद्-आधारित विचार, ब्रह्मसूत्र, प्रमुख भाष्य और सम्प्रदाय।","दर्शन"],
+["अठारह महापुराण","१८ महापुराणों की सूची, परिचय, प्रमाणित पाठ और हिन्दी अर्थ।","पुराण"],
+["कर्मकाण्ड","संस्कार, नित्य-नैमित्तिक कर्म, पूजा-विधान और श्रौत/स्मार्त संदर्भ।","अनुष्ठान"],
+["देवीभागवत महापुराण","स्कन्धवार पाठ, देवी-माहात्म्य, श्लोक और हिन्दी अर्थ।","शाक्त"],
+["देवी पुराण","ग्रन्थ-पहचान, संस्करण और पाठ की पुष्टि के बाद सामग्री।","शाक्त"],
+["वाल्मीकि रामायण","काण्डवार मूल श्लोक, अनुवाद, प्रसंग और टीका।","इतिहास"],
+["श्रीरामचरितमानस","काण्डवार चौपाई-दोहा, अर्थ, भावार्थ और सन्दर्भ।","भक्ति"],
+["उपनिषद्","प्रमुख उपनिषदों के मन्त्र, पदच्छेद, अर्थ और भाष्य।","दर्शन"],
+["स्तोत्र एवं सहस्रनाम","प्रमाणित स्तोत्र-पाठ, विनियोग जहाँ स्रोत-सिद्ध हो, अर्थ और फलश्रुति।","उपासना"],
+["मन्त्र एवं उपासना","मन्त्र-स्रोत, परम्परा, अर्थ और साधना-संबंधी सावधानियाँ।","उपासना"],
+["षड्दर्शन","न्याय, वैशेषिक, सांख्य, योग, मीमांसा और वेदान्त।","दर्शन"],
+["स्मृति एवं धर्मशास्त्र","मनुस्मृति आदि ग्रन्थों का सन्दर्भ-सहित अध्ययन और पाठभेद।","धर्म"],
+["आगम एवं तन्त्र","शैव, शाक्त, वैष्णव आगम-तन्त्र परम्पराओं का प्रमाण-आधारित परिचय।","शास्त्र"],
+["संस्कृत अध्ययन","वर्ण, व्याकरण, सन्धि, समास, धातु, छन्द और अनुवाद-अभ्यास।","शिक्षा"],
+["सनातन संस्कृति एवं धर्म","आचार, पर्व, तीर्थ, परम्परा और सांस्कृतिक इतिहास।","संस्कृति"],
+["भगवान की लीलाएँ","कृष्ण, राम, शिव, देवी और अन्य अवतार/देव-लीला के स्रोत-सहित प्रसंग।","लीला"],
+["रोचक धार्मिक कथाएँ","शास्त्रीय स्रोत के साथ प्रेरक एवं शिक्षाप्रद कथाएँ।","कथा"],
+["सन्त एवं आचार्य","आचार्यों की परम्परा, ग्रन्थ, सिद्धान्त और जीवन-परिचय।","परम्परा"]
+];
+const catalog=document.getElementById("catalog"), q=document.getElementById("q"), empty=document.getElementById("empty");
+function render(){
+ const term=q.value.trim().toLocaleLowerCase("hi");
+ const matches=categories.filter(x=>x.join(" ").toLocaleLowerCase("hi").includes(term));
+ catalog.innerHTML=matches.map(x=>`<article class="card"><h3>${x[0]}</h3><p>${x[1]}</p><span class="tag">${x[2]}</span></article>`).join("");
+ empty.style.display=matches.length?"none":"block";
+}
+q.addEventListener("input",render);
+document.getElementById("clear").addEventListener("click",()=>{q.value="";render();q.focus()});
+render();
+</script>
 </body>
 </html>
