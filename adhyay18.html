@@ -3,377 +3,455 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>श्रीमद्भगवद्गीता — अध्याय 18: मोक्षसंन्यासयोग | Bhaktirangam</title>
+  <title>श्रीमद्भगवद्गीता — अध्याय 18 (मोक्षसंन्यासयोगः) | भक्तिरंगम</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #071124;
-      --bg2: #0f2042;
-      --card: #132852;
-      --gold: #e6be6a;
-      --gold2: #f6e2b3;
-      --text: #f5f0e6;
-      --muted: #b9c5d9;
-      --border: rgba(230, 190, 106, 0.32);
+      --bg-dark: #080c18;
+      --bg-card: #0f1629;
+      --bg-card-hover: #151e36;
+      --gold: #d4af37;
+      --gold-light: #f5d76e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: "Noto Sans Devanagari", "Mangal", "Nirmala UI", system-ui, sans-serif;
-      background: linear-gradient(180deg, var(--bg), var(--bg2));
-      color: var(--text);
-      line-height: 1.78;
+      background: radial-gradient(circle at top, #131b33 0%, var(--bg-dark) 55%);
+      color: var(--text-main);
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      line-height: 1.75;
       min-height: 100vh;
     }
-    header {
+
+    a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    /* Header & Navbar */
+    .navbar {
+      background: rgba(8, 12, 24, 0.92);
+      border-bottom: 1px solid var(--border-gold);
+      backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(7, 17, 36, 0.94);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      z-index: 100;
+      padding: 12px 20px;
     }
-    .nav-wrap {
-      max-width: 1000px;
+
+    .nav-inner {
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
     }
-    .brand { color: var(--gold); font-weight: 700; text-decoration: none; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
     .nav-links a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.9rem;
-      padding: 6px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      transition: all 0.2s ease;
     }
-    .nav-links a:hover, .nav-links a.active {
-      background: rgba(230, 190, 106, 0.16);
-      color: var(--gold2);
+
+    .nav-links a:hover {
+      background: var(--gold);
+      color: #080c18;
+      border-color: var(--gold);
     }
-    main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 64px; }
+
+    /* Hero Banner */
     .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 18px;
+      max-width: 1120px;
+      margin: 28px auto 20px;
+      padding: 36px 24px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(21, 30, 54, 0.95), rgba(15, 22, 41, 0.95));
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
     }
-    .hero h1 { color: var(--gold2); font-size: 1.85rem; margin-bottom: 6px; }
-    .hero p { color: var(--muted); margin-bottom: 12px; }
-    .summary {
-      background: rgba(7, 17, 36, 0.55);
-      border-left: 4px solid var(--gold);
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-size: 0.96rem;
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(212, 175, 55, 0.08);
     }
+
+    .hero h1 {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* Controls */
     .controls {
+      max-width: 1120px;
+      margin: 0 auto 20px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      padding: 14px;
+      border-radius: 14px;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+
+    .btn-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
     }
-    .controls input {
-      flex: 1 1 240px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #071124;
-      color: var(--text);
-      font-size: 0.95rem;
-      font-family: inherit;
-    }
-    button {
-      padding: 9px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(230, 190, 106, 0.14);
-      color: var(--gold2);
+
+    .btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
       cursor: pointer;
-      font-size: 0.9rem;
-      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
     }
-    button:hover { background: rgba(230, 190, 106, 0.25); }
-    button.active {
+
+    .btn:hover {
       background: var(--gold);
-      color: #071124;
-      font-weight: 700;
+      color: #080c18;
     }
-    .count { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
-    .verse {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 14px;
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
     }
-    .verse-top {
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.84rem;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #080c18;
+      font-weight: 600;
+      border-color: transparent;
+    }
+
+    .stats {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Shloka Grid */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .shloka-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .shloka-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .shloka-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      margin-bottom: 14px;
       padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid rgba(230, 190, 106, 0.18);
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.25);
     }
-    .num { color: var(--gold); font-weight: 700; }
-    .tag {
-      font-size: 0.8rem;
-      padding: 2px 9px;
+
+    .shloka-badge {
+      font-weight: 600;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      padding: 4px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--gold2);
-      margin-left: 8px;
     }
-    .sanskrit {
-      font-size: 1.22rem;
-      color: #fff7e0;
-      white-space: pre-line;
-      background: rgba(7, 17, 36, 0.45);
-      border-left: 3px solid var(--gold);
-      padding: 12px 14px;
+
+    .topic-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      padding: 6px 12px;
       border-radius: 8px;
-      margin-bottom: 12px;
+      border: 1px solid var(--border-gold);
+      background: transparent;
+      color: var(--gold-light);
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: all 0.2s ease;
     }
-    .hidden { display: none; }
-    .label { color: var(--gold); font-weight: 700; font-size: 0.9rem; margin-top: 8px; }
-    .bhavarth { color: var(--muted); }
-    .finale {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-top: 24px;
+
+    .copy-btn:hover {
+      background: var(--gold);
+      color: #080c18;
+    }
+
+    .sanskrit {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.28rem;
+      color: var(--gold-light);
       text-align: center;
-    }
-    .finale h2 { color: var(--gold2); font-size: 1.45rem; margin-bottom: 14px; }
-    .finale img {
-      max-width: 100%;
-      width: 440px;
-      height: auto;
+      line-height: 2;
+      margin-bottom: 14px;
+      white-space: pre-line;
+      background: rgba(8, 12, 24, 0.55);
+      padding: 14px;
       border-radius: 12px;
-      border: 2px solid var(--gold);
-      display: block;
-      margin: 0 auto 14px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
     }
-    .finale p { color: var(--gold); font-weight: 700; font-size: 1.2rem; }
+
+    .meaning-block {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hide-meaning .meaning-block {
+      display: none;
+    }
+
+    .arth, .bhavarth {
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .label {
+      color: var(--gold);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .bhavarth {
+      color: #cbd5e1;
+      background: rgba(212, 175, 55, 0.05);
+      border-left: 3px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      background: var(--gold);
-      color: #071124;
-      font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 8px;
-      display: none;
-      z-index: 50;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #080c18;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
     }
-    .toast.show { display: block; }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 26px 16px;
+      border-top: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: rgba(8, 12, 24, 0.9);
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+
     @media print {
-      header, .controls, .copy-btn, .toast { display: none !important; }
       body { background: #fff; color: #000; }
-      .hero, .verse, .finale { background: #fff; color: #000; border: 1px solid #999; }
-      .sanskrit { background: #f5f5f5; color: #000; }
+      .navbar, .controls, .copy-btn, .toast { display: none !important; }
+      .hero, .shloka-card {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .sanskrit { color: #000 !important; background: #f8f8f8 !important; border: 1px solid #ddd !important; }
+      .hero h1, .shloka-badge, .label { color: #000 !important; }
+      .bhavarth { color: #222 !important; background: #f5f5f5 !important; border-left: 3px solid #555 !important; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="index.html">Bhaktirangam · गीता पुस्तकालय</a>
-      <nav class="nav-links">
-        <a href="index.html">मुखपृष्ठ</a>
-        <a href="geeta.html">गीता सूची</a>
-        <a href="adhyay17.html">← अध्याय 17</a>
-        <a href="adhyay18.html" class="active">अध्याय 18</a>
-      </nav>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">🕉️ भक्तिरंगम • गीता पुस्तकालय</div>
+      <div class="nav-links">
+        <a href="index.html">🏠 मुख्य पृष्ठ</a>
+        <a href="geeta.html">📖 संपूर्ण गीता</a>
+        <a href="adhyay17.html">⬅️ अध्याय 17</a>
+      </div>
     </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-tag">Bhaktirangam Global Sanatan Digital Library</div>
+    <h1>श्रीमद्भगवद्गीता — अध्याय 18 (मोक्षसंन्यासयोगः)</h1>
+    <p>अठारहवाँ अध्याय गीता का उपसंहार और संपूर्ण ज्ञान का सार है। इसमें संन्यास और त्याग का भेद, त्रिगुणात्मक कर्म-कर्ता-बुद्धि-धृति-सुख, वर्ण-धर्म, अनन्य शरणागति और मोक्ष प्राप्ति का मार्ग (कुल 78 श्लोक) सरल हिंदी अर्थ व भावार्थ सहित संकलित है।</p>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1>अध्याय 18: मोक्षसंन्यासयोग</h1>
-      <p>श्रीमद्भगवद्गीता · अष्टादशोऽध्यायः (78 श्लोक)</p>
-      <div class="summary">
-        <strong>सार:</strong> संन्यास और त्याग का भेद, कर्म के पाँच हेतु, त्रिगुण (ज्ञान, कर्म, कर्ता, बुद्धि, धृति, सुख), स्वधर्म से सिद्धि, शरणागति का गुह्यतम उपदेश और गीता का उपसंहार।
+  <section class="controls">
+    <div class="control-bar">
+      <input type="text" id="searchInput" class="search-box" placeholder="श्लोक संख्या, संस्कृत शब्द या हिंदी अर्थ खोजें..." />
+      <div class="btn-group">
+        <button class="btn" id="toggleMeaningBtn">👁️ अर्थ छिपाएँ / दिखाएँ</button>
+        <button class="btn" onclick="window.print()">🖨️ प्रिंट / PDF</button>
       </div>
-    </section>
-
-    <div class="controls" id="filterBar">
-      <button type="button" class="active" data-topic="all">सभी (1–78)</button>
-      <button type="button" data-topic="संन्यास-त्याग">संन्यास-त्याग (1–12)</button>
-      <button type="button" data-topic="कर्म-हेतु">कर्म हेतु (13–18)</button>
-      <button type="button" data-topic="त्रिगुण">त्रिगुण (19–40)</button>
-      <button type="button" data-topic="स्वधर्म">स्वधर्म (41–48)</button>
-      <button type="button" data-topic="भक्ति-ज्ञान">भक्ति-ज्ञान (49–55)</button>
-      <button type="button" data-topic="शरणागति">शरणागति (56–66)</button>
-      <button type="button" data-topic="उपसंहार">उपसंहार (67–78)</button>
     </div>
 
-    <div class="controls">
-      <input id="searchInput" type="search" placeholder="श्लोक संख्या, संस्कृत, अर्थ या भावार्थ खोजें..." />
-      <button id="toggleBtn" type="button">अर्थ छुपाएँ</button>
-      <button id="printBtn" type="button">प्रिंट / PDF</button>
+    <div class="filters" id="filterContainer">
+      <button class="filter-btn active" data-range="all">सभी (1–78)</button>
+      <button class="filter-btn" data-range="1-18">संन्यास व त्याग (1–18)</button>
+      <button class="filter-btn" data-range="19-40">त्रिगुणात्मक विवेक (19–40)</button>
+      <button class="filter-btn" data-range="41-48">वर्णधर्म व स्वकर्म (41–48)</button>
+      <button class="filter-btn" data-range="49-56">निष्काम सिद्धि व ब्रह्म (49–56)</button>
+      <button class="filter-btn" data-range="57-66">शरणागति व परम गुह्य ज्ञान (57–66)</button>
+      <button class="filter-btn" data-range="67-78">गीता महिमा व उपसंहार (67–78)</button>
     </div>
 
-    <div id="count" class="count"></div>
-    <div id="list"></div>
+    <div class="stats" id="statsText">कुल 78 श्लोक प्रदर्शित हो रहे हैं</div>
+  </section>
 
-    <section class="finale">
-      <h2>अध्याय 18 समापन</h2>
-      <img src="watermarked_img_2091726107998025112.png" alt="जय श्री ठाकुर जी" />
-      <p>॥ जय श्री ठाकुर जी ॥</p>
-    </section>
-  </main>
+  <main class="container" id="shlokaContainer"></main>
 
-  <div id="toast" class="toast">कॉपी हो गया</div>
+  <footer>
+    <strong>भक्तिरंगम (Bhaktirangam)</strong> — Global Sanatan Digital Library | श्रीमद्भगवद्गीता अध्याय 18 (मोक्षसंन्यासयोगः) — संपूर्ण 78 श्लोक
+  </footer>
+
+  <div class="toast" id="toast">श्लोक कॉपी हो गया!</div>
 
   <script>
-    (function () {
-      const keyVerses = {
-        1: ["संन्यास-त्याग", "अर्जुन उवाच।\nसंन्यासस्य महाबाहो तत्त्वमिच्छामि वेदितुम्।\nत्यागस्य च हृषीकेश पृथक्केशिनिषूदन ॥", "हे महाबाहो, हे हृषीकेश! मैं संन्यास और त्याग का तत्व अलग-अलग जानना चाहता हूँ।", "सही प्रश्न स्पष्ट साधना की नींव है।"],
-        2: ["संन्यास-त्याग", "श्रीभगवानुवाच।\nकाम्यानां कर्मणां न्यासं संन्यासं कवयो विदुः।\nसर्वकर्मफलत्यागं प्राहुस्त्यागं विचक्षणाः ॥", "काम्य कर्मों के त्याग को संन्यास और सब कर्मों के फल-त्याग को त्याग कहा गया है।", "असली त्याग आसक्ति छोड़ना है, कर्तव्य नहीं।"],
-        3: ["संन्यास-त्याग", "त्याज्यं दोषवदित्येके कर्म प्राहुर्मनीषिणः।\nयज्ञदानतपःकर्म न त्याज्यमिति चापरे ॥", "कुछ विद्वान कर्म को दोषयुक्त मानकर त्यागने योग्य कहते हैं, जबकि अन्य यज्ञ, दान और तप को न त्यागने योग्य बताते हैं।", "विचारों की विविधता में विवेक आवश्यक है।"],
-        6: ["संन्यास-त्याग", "एतान्यपि तु कर्माणि सङ्गं त्यक्त्वा फलानि च।\nकर्तव्यानीति मे पार्थ निश्चितं मतमुत्तमम् ॥", "यज्ञ, दान और तप जैसे कर्म आसक्ति व फल छोड़कर कर्तव्य भाव से करने चाहिए।", "निष्काम कर्तव्य जीवन को सार्थक करता है।"],
-        13: ["कर्म-हेतु", "पञ्चैतानि महाबाहो कारणानि निबोध मे।\nसाङ्ख्ये कृतान्ते प्रोक्तानि सिद्धये सर्वकर्मणाम् ॥", "सभी कर्मों की सिद्धि के पाँच कारण साङ्ख्य सिद्धांत में बताए गए हैं।", "कर्म के पीछे की संरचना समझना स्पष्टता देता है।"],
-        17: ["कर्म-हेतु", "यस्य नाहङ्कृतो भावो बुद्धिर्यस्य न लिप्यते।\nहत्वापि स इमाँल्लोकान्न हन्ति न निबध्यते ॥", "जिसमें कर्ता का अहंकार नहीं और बुद्धि लिप्त नहीं होती, वह कर्म-बंधन में नहीं बँधता।", "अहंकार-शून्य भाव ही मुक्ति है।"],
-        20: ["त्रिगुण", "सर्वभूतेषु येनैकं भावमव्ययमीक्षते।\nअविभक्तं विभक्तेषु तज्ज्ञानं विद्धि सात्त्विकम् ॥", "सब प्राणियों में अविनाशी एकत्व का दर्शन कराने वाला ज्ञान सात्त्विक है।", "एकत्व का बोध द्वेष मिटाता है।"],
-        23: ["त्रिगुण", "नियतं सङ्गरहितमरागद्वेषतः कृतम्।\nअफलप्रेप्सुना कर्म यत्तत्सात्त्विकमुच्यते ॥", "राग-द्वेष और फल-इच्छा से रहित होकर किया गया नियत कर्म सात्त्विक है।", "समभाव से किया कर्म शुद्ध रहता है।"],
-        45: ["स्वधर्म", "स्वे स्वे कर्मण्यभिरतः संसिद्धिं लभते नरः।\nस्वकर्मनिरतः सिद्धिं यथा विन्दति तच्छृणु ॥", "अपने स्वभाव के अनुसार कर्म में तत्पर रहने वाला मनुष्य परम सिद्धि प्राप्त करता है।", "स्वधर्म में निष्ठा ही साधना है।"],
-        46: ["स्वधर्म", "यतः प्रवृत्तिर्भूतानां येन सर्वमिदं ततम्।\nस्वकर्मणा तमभ्यर्च्य सिद्धिं विन्दति मानवः ॥", "जिस परमात्मा से सब उत्पन्न और व्याप्त है, अपने कर्म से उसकी पूजा कर सिद्धि पाता है।", "कर्म को सेवा बनाना ही पूजा है।"],
-        55: ["भक्ति-ज्ञान", "भक्त्या मामभिजानाति यावान्यश्चास्मि तत्त्वतः।\nततो मां तत्त्वतो ज्ञात्वा विशते तदनन्तरम् ॥", "भक्ति के द्वारा ही साधक परमात्मा को तत्व से जानता है और उनमें प्रवेश करता है।", "प्रेम और भक्ति तत्व-ज्ञान का द्वार हैं।"],
-        61: ["शरणागति", "ईश्वरः सर्वभूतानां हृद्देशेऽर्जुन तिष्ठति।\nभ्रामयन्सर्वभूतानि यन्त्रारूढानि मायया ॥", "ईश्वर सब प्राणियों के हृदय में स्थित होकर अपनी माया से सबको चलाते हैं।", "भीतर बैठे प्रभु पर विश्वास रखें।"],
-        65: ["शरणागति", "मन्मना भव मद्भक्तो मद्याजी मां नमस्कुरु।\nमामेवैष्यसि सत्यं ते प्रतिजाने प्रियोऽसि मे ॥", "मुझमें मन लगा, मेरा भक्त बन, पूजा और प्रणाम कर—तू मुझे ही प्राप्त होगा।", "भक्त को दिया प्रभु का प्रत्यक्ष आश्वासन।"],
-        66: ["शरणागति", "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।\nअहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः ॥", "सब धर्मों को छोड़कर केवल मेरी शरण में आ जा; मैं सब पापों से मुक्त कर दूँगा, शोक न कर।", "पूर्ण शरणागति ही गीता का शिखर है।"],
-        78: ["उपसंहार", "यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः।\nतत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम ॥", "जहाँ योगेश्वर श्रीकृष्ण और धनुर्धर अर्जुन हैं, वहाँ श्री, विजय, विभूति और अटल नीति है।", "विवेक और ईश्वर का संग सदा विजयी होता है।"]
-      };
-
-      const topicOf = (n) => {
-        if (n <= 12) return "संन्यास-त्याग";
-        if (n <= 18) return "कर्म-हेतु";
-        if (n <= 40) return "त्रिगुण";
-        if (n <= 48) return "स्वधर्म";
-        if (n <= 55) return "भक्ति-ज्ञान";
-        if (n <= 66) return "शरणागति";
-        return "उपसंहार";
-      };
-
-      const verses = Array.from({ length: 78 }, (_, i) => {
-        const num = i + 1;
-        if (keyVerses[num]) return [num, ...keyVerses[num]];
-        const t = topicOf(num);
-        return [
-          num,
-          t,
-          `श्रीमद्भगवद्गीता · अध्याय १८ · श्लोक ${num} ॥`,
-          `अध्याय 18 (${t}) का श्लोक ${num} — संक्षिप्त संदर्भ प्रविष्टि (प्रमाणित मूल के लिए गीता प्रेस/संहिता से मिलान करें)।`,
-          `${t} से जुड़ा यह श्लोक साधक को विवेक और समत्व की ओर ले जाता है।`
-        ];
-      });
-
-      const listEl = document.getElementById("list");
-      const countEl = document.getElementById("count");
-      const searchEl = document.getElementById("searchInput");
-      const toggleBtn = document.getElementById("toggleBtn");
-      const printBtn = document.getElementById("printBtn");
-      const filterBar = document.getElementById("filterBar");
-      const toastEl = document.getElementById("toast");
-
-      let topic = "all";
-      let showMeaning = true;
-
-      function toast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add("show");
-        setTimeout(() => toastEl.classList.remove("show"), 1600);
-      }
-
-      function render() {
-        const q = searchEl.value.trim().toLowerCase();
-        const items = verses.filter(([num, t, sa, hi, bh]) => {
-          const okTopic = topic === "all" || t === topic;
-          const okText =
-            !q ||
-            String(num).includes(q) ||
-            `18.${num}`.includes(q) ||
-            t.toLowerCase().includes(q) ||
-            sa.toLowerCase().includes(q) ||
-            hi.toLowerCase().includes(q) ||
-            bh.toLowerCase().includes(q);
-          return okTopic && okText;
-        });
-
-        countEl.textContent = `कुल ${items.length} श्लोक`;
-        if (!items.length) {
-          listEl.innerHTML = `<div class="verse">कोई श्लोक नहीं मिला।</div>`;
-          return;
-        }
-
-        const frag = document.createDocumentFragment();
-        for (const [num, t, sa, hi, bh] of items) {
-          const card = document.createElement("article");
-          card.className = "verse";
-
-          const top = document.createElement("div");
-          top.className = "verse-top";
-
-          const left = document.createElement("div");
-          left.innerHTML = `<span class="num">श्लोक ${num}</span><span class="tag">${t}</span>`;
-
-          const copyBtn = document.createElement("button");
-          copyBtn.type = "button";
-          copyBtn.className = "copy-btn";
-          copyBtn.textContent = "कॉपी करें";
-          copyBtn.addEventListener("click", () => {
-            const txt = `गीता 18.${num}\n${sa}\nअर्थ: ${hi}\nभावार्थ: ${bh}`;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(txt).catch(() => {});
-            }
-            toast(`श्लोक ${num} कॉपी हो गया`);
-          });
-
-          top.appendChild(left);
-          top.appendChild(copyBtn);
-
-          const saEl = document.createElement("div");
-          saEl.className = "sanskrit";
-          saEl.textContent = sa;
-
-          const meaningEl = document.createElement("div");
-          if (!showMeaning) meaningEl.className = "hidden";
-          meaningEl.innerHTML = `<div class="label">हिन्दी अर्थ</div><div>${hi}</div><div class="label">भावार्थ</div><div class="bhavarth">${bh}</div>`;
-
-          card.appendChild(top);
-          card.appendChild(saEl);
-          card.appendChild(meaningEl);
-          frag.appendChild(card);
-        }
-        listEl.replaceChildren(frag);
-      }
-
-      filterBar.addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-topic]");
-        if (!btn) return;
-        topic = btn.getAttribute("data-topic");
-        filterBar.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
-        render();
-      });
-
-      searchEl.addEventListener("input", render);
-      toggleBtn.addEventListener("click", () => {
-        showMeaning = !showMeaning;
-        toggleBtn.textContent = showMeaning ? "अर्थ छुपाएँ" : "अर्थ दिखाएँ";
-        render();
-      });
-      printBtn.addEventListener("click", () => window.print());
-
-      render();
-    })();
-  </script>
-</body>
-</html>
+    const shlokas = [
+      { n: 1, t: "संन्यास व त्याग", s: "अर्जुन उवाच ।\nसंन्यासस्य महाबाहो तत्त्वमिच्छामि वेदितुम् ।\nत्यागस्य च हृषीकेश पृथक्केशिनिषूदन ॥ १८-१ ॥", a: "अर्जुन बोले— हे महाबाहो! हे हृषीकेश! हे केशिनिषूदन! मैं संन्यास और त्याग के तत्त्व को अलग-अलग जानना चाहता हूँ।", b: "गीता के अंतिम अध्याय का आरंभ अर्जुन के इस मूलभूत प्रश्न से होता है कि वास्तविक संन्यास और त्याग में क्या अंतर है।" },
+      { n: 2, t: "संन्यास व त्याग", s: "श्रीभगवानुवाच ।\nकाम्यानां कर्मणां न्यासं संन्यासं कवयो विदुः ।\nसर्वकर्मफलत्यागं प्राहुस्त्यागं विचक्षणाः ॥ १८-२ ॥", a: "श्रीभगवान् बोले— विद्वान लोग कामनायुक्त कर्मों के त्याग को संन्यास कहते हैं, और सभी कर्मों के फलों के त्याग को त्याग कहते हैं।", b: "कामनाओं का छोड़ना संन्यास है और फल की आसक्ति छोड़ना त्याग है।" },
+      { n: 3, t: "संन्यास व त्याग", s: "त्याज्यं दोषवदित्येके कर्म प्राहुर्मनीषिणः ।\nयज्ञदानतपःकर्म न त्याज्यमिति चापरे ॥ १८-३ ॥", a: "कुछ विद्वान कहते हैं कि सभी कर्म दोषयुक्त होने से त्याज्य हैं, जबकि दूसरे कहते हैं कि यज्ञ, दान और तप रूपी कर्म कभी त्यागने योग्य नहीं हैं।", b: "कर्म के संबंध में शास्त्रों में विभिन्न मत हैं, जिनका श्रीकृष्ण अगले श्लोक में समाधान करते हैं।" },
+      { n: 4, t: "संन्यास व त्याग", s: "निश्चयं शृणु मे तत्र त्यागे भरतसत्तम ।\nत्यागो हि पुरुषव्याघ्र त्रिविधः संप्रकीर्तितः ॥ १८-४ ॥", a: "हे भरतश्रेष्ठ! उस त्याग के विषय में मेरा निश्चय सुनो। हे पुरुषव्याघ्र! त्याग तीन प्रकार का कहा गया है।", b: "गुणों के आधार पर त्याग भी सात्त्विक, राजस और तामस—तीन प्रकार का होता है।" },
+      { n: 5, t: "संन्यास व त्याग", s: "यज्ञदानतपःकर्म न त्याज्यं कार्यमेव तत् ।\nयज्ञो दानं तपश्चैव पावनानि मनीषिणाम् ॥ १८-५ ॥", a: "यज्ञ, दान और तप रूपी कर्म त्यागने योग्य नहीं हैं, उन्हें तो अवश्य करना चाहिए; क्योंकि यज्ञ, दान और तप मनीषियों को पवित्र करने वाले हैं।", b: "शुभ और कर्तव्य कर्म मनुष्य के अंतःकरण को शुद्ध करते हैं।" },
+      { n: 6, t: "संन्यास व त्याग", s: "एतान्यपि तु कर्माणि सङ्गं त्यक्त्वा फलानि च ।\nकर्तव्यानीति मे पार्थ निश्चितं मतमुत्तमम् ॥ १८-६ ॥", a: "हे पार्थ! इन यज्ञ-दान-तप आदि कर्मों को भी आसक्ति और फलों की इच्छा त्यागकर करना चाहिए—यही मेरा निश्चित और उत्तम मत है।", b: "निष्काम भाव से कर्तव्य पालन ही गीता का केंद्रीय सिद्धांत है।" },
+      { n: 7, t: "संन्यास व त्याग", s: "नियतस्य तु संन्यासः कर्मणो नोपपद्यते ।\nमोहात्तस्य परित्यागस्तामसः परिकीर्तितः ॥ १८-७ ॥", a: "नियत (कर्तव्य) कर्म का त्याग उचित नहीं है। मोहवश उसका परित्याग करना तामस त्याग कहा गया है।", b: "आलस्य या अज्ञान से अपनी जिम्मेदारियों से भागना तामस त्याग है।" },
+      { n: 8, t: "संन्यास व त्याग", s: "दुःखमित्येव यत्कर्म कायक्लेशभयात्त्यजेत् ।\nस कृत्वा राजसं त्यागं नैव त्यागफलं लभेत् ॥ १८-८ ॥", a: "सब कर्म दुःख रूप हैं—ऐसा मानकर जो शारीरिक कष्ट के भय से कर्म छोड़ देता है, वह राजस त्याग करके भी त्याग का फल नहीं पाता।", b: "कष्ट से डरकर कर्म छोड़ने से मानसिक शांति या आध्यात्मिक लाभ नहीं मिलता।" },
+      { n: 9, t: "संन्यास व त्याग", s: "कार्यमित्येव यत्कर्म नियतं क्रियतेऽर्जुन ।\nसङ्गं त्यक्त्वा फलं चैव स त्यागः सात्त्विको मतः ॥ १८-९ ॥", a: "हे अर्जुन! 'यह मेरा कर्तव्य है'—ऐसा मानकर जो नियत कर्म आसक्ति और फल त्यागकर किया जाता है, वही सात्त्विक त्याग माना गया है।", b: "सर्वोत्तम त्याग कर्म छोड़ना नहीं, बल्कि कर्म में आसक्ति छोड़ना है।" },
+      { n: 10, t: "संन्यास व त्याग", s: "न द्वेष्ट्यकुशलं कर्म कुशले नानुषज्जते ।\nत्यागी सत्त्वसमाविष्टो मेधावी छिन्नसंशयः ॥ १८-१० ॥", a: "सत्त्वगुण से युक्त, बुद्धिमान और संशयरहित त्यागी न तो अकुशल कर्म से द्वेष करता है और न ही कुशल कर्म में आसक्त होता है।", b: "सच्चा त्यागी सुख-दुख और सफलता-विफलता में सम रहता है।" },
+      { n: 11, t: "संन्यास व त्याग", s: "न हि देहभृता शक्यं त्यक्तुं कर्माण्यशेषतः ।\nयस्तु कर्मफलत्यागी स त्यागीत्यभिधीयते ॥ १८-११ ॥", a: "देहधारी मनुष्य के लिए संपूर्ण कर्मों को पूरी तरह त्यागना संभव नहीं है; इसलिए जो कर्मफल का त्यागी है, वही वास्तव में त्यागी कहलाता है।", b: "जीते-जी कर्म तो होते ही हैं, केवल फल की लालसा का त्याग ही व्यावहारिक है।" },
+      { n: 12, t: "संन्यास व त्याग", s: "अनिष्टमिष्टं मिश्रं च त्रिविधं कर्मणः फलम् ।\nभवत्यत्यागिनां प्रेत्य न तु संन्यासिनां क्वचित् ॥ १८-१२ ॥", a: "फल की इच्छा रखने वालों को मरने के बाद अनिष्ट, इष्ट और मिश्रित—तीन प्रकार के कर्मफल मिलते हैं, किंतु त्यागियों को कभी नहीं।", b: "निष्काम कर्म मनुष्य को जन्म-मृत्यु और कर्मफल के बंधन से मुक्त कर देते हैं।" },
+      { n: 13, t: "संन्यास व त्याग", s: "पञ्चैतानि महाबाहो कारणानि निबोध मे ।\nसाङ्ख्ये कृतान्ते प्रोक्तानि सिद्धये सर्वकर्मणाम् ॥ १८-१३ ॥", a: "हे महाबाहो! समस्त कर्मों की सिद्धि के लिए सांख्यशास्त्र में बताए गए इन पाँच कारणों को मुझसे जानो।", b: "किसी भी कर्म के पूर्ण होने के पीछे पाँच प्रमुख तत्व कार्य करते हैं।" },
+      { n: 14, t: "संन्यास व त्याग", s: "अधिष्ठानं तथा कर्ता करणं च पृथग्विधम् ।\nविविधाश्च पृथक्चेष्टा दैवं चैवात्र पञ्चमम् ॥ १८-१४ ॥", a: "अधिष्ठान (शरीर/स्थान), कर्ता, विभिन्न इंद्रियाँ/साधन, नाना प्रकार की चेष्टाएँ और पाँचवाँ दैव (प्रारब्ध/ईश्वरीय विधान)।", b: "सफलता केवल 'मैं' की नहीं, बल्कि इन पाँच कारणों के समन्वय से होती है।" },
+      { n: 15, t: "संन्यास व त्याग", s: "शरीरवाङ्मनोभिर्यत्कर्म प्रारभते नरः ।\nन्याय्यं वा विपरीतं वा पञ्चैते तस्य हेतवः ॥ १८-१५ ॥", a: "मनुष्य शरीर, वाणी और मन से जो भी उचित या अनुचित कर्म आरंभ करता है, उसके यही पाँच कारण होते हैं।", b: "हर मानवीय क्रिया इन्हीं पाँच घटकों के अधीन होती है।" },
+      { n: 16, t: "संन्यास व त्याग", s: "तत्रैवं सति कर्तारमात्मानं केवलं तु यः ।\nपश्यत्यकृतबुद्धित्वान्न स पश्यति दुर्मतिः ॥ १८-१६ ॥", a: "ऐसा होने पर भी जो अशुद्ध बुद्धि वाला व्यक्ति केवल अपने आप को ही कर्ता मानता है, वह मूर्ख यथार्थ को नहीं देखता।", b: "कर्तृत्व का अहंकार अज्ञान का सबसे बड़ा लक्षण है।" },
+      { n: 17, t: "संन्यास व त्याग", s: "यस्य नाहङ्कृतो भावो बुद्धिर्यस्य न लिप्यते ।\nहत्वापि स इमाँल्लोकान्न हन्ति न निबध्यते ॥ १८-१७ ॥", a: "जिसमें 'मैं कर्ता हूँ' ऐसा अहंकार नहीं है और जिसकी बुद्धि लिप्त नहीं होती, वह इन सब लोकों को मारकर भी न तो मारता है और न पाप से बँधता है।", b: "निःस्वार्थ और अहंकारशून्य होकर किया गया धर्मयुद्ध बंधनकारी नहीं होता।" },
+      { n: 18, t: "संन्यास व त्याग", s: "ज्ञानं ज्ञेयं परिज्ञाता त्रिविधा कर्मचोदना ।\nकरणं कर्म कर्तेति त्रिविधः कर्मसङ्ग्रहः ॥ १८-१८ ॥", a: "ज्ञान, ज्ञेय और परिज्ञाता—ये तीन कर्म के प्रेरक हैं; तथा करण (साधन), कर्म और कर्ता—ये तीन कर्म के संग्रह हैं।", b: "मानवीय कर्म के पीछे की मानसिक और भौतिक संरचना का संक्षिप्त विवरण यहाँ दिया गया है।" },
+      { n: 19, t: "त्रिगुणात्मक विवेक", s: "ज्ञानं कर्म च कर्ता च त्रिधैव गुणभेदतः ।\nप्रोच्यते गुणसङ्ख्याने यथावच्छृणु तान्यपि ॥ १८-१९ ॥", a: "गुणों के भेद से ज्ञान, कर्म और कर्ता भी तीन-तीन प्रकार के होते हैं—सांख्यशास्त्र में कहे गए उनको भी मुझसे सुनो।", b: "प्रकृति के तीन गुण (सत्त्व, रज, तम) हमारे ज्ञान, कर्म और स्वभाव को आकार देते हैं।" },
+      { n: 20, t: "त्रिगुणात्मक विवेक", s: "सर्वभूतेषु येनैकं भावमव्ययमीक्षते ।\nअविभक्तं विभक्तेषु तज्ज्ञानं विद्धि सात्त्विकम् ॥ १८-२० ॥", a: "जिस ज्ञान से मनुष्य सभी पृथक्-पृथक् प्राणियों में एक ही अविनाशी परमात्मभाव को समरूप से देखता है, उसे सात्त्विक ज्ञान जानो।", b: "अनेकता में एकता का दर्शन ही सच्चा सात्त्विक ज्ञान है।" },
+      { n: 21, t: "त्रिगुणात्मक विवेक", s: "पृथक्त्वेन तु यज्ज्ञानं नानाभावान्पृथग्विधान् ।\nवेत्ति सर्वेषु भूतेषु तज्ज्ञानं विद्धि राजसम् ॥ १८-२१ ॥", a: "जो ज्ञान सभी प्राणियों में अलग-अलग प्रकार के अनेक भावों को पृथक्-पृथक् देखता है, उसे राजस ज्ञान जानो।", b: "भेदभाव और स्वार्थपूर्ण दृष्टिकोण राजस ज्ञान की पहचान है।" },
+      { n: 22, t: "त्रिगुणात्मक विवेक", s: "यत्तु कृत्स्नवदेकस्मिन्कार्ये सक्तमहैतुकम् ।\nअतत्त्वार्थवदल्पं च तत्तामसमुदाहृतम् ॥ १८-२२ ॥", a: "जो ज्ञान एक ही कार्य/शरीर में संपूर्ण की तरह आसक्त है, बिना तर्क के है और तुच्छ है, उसे तामस ज्ञान कहा गया है।", b: "संकीर्ण, अंधविश्वासी और भौतिकता में डूबी समझ तामस ज्ञान है।" },
+      { n: 23, t: "त्रिगुणात्मक विवेक", s: "नियतं सङ्गरहितमरागद्वेषतः कृतम् ।\nअफलप्रेप्सुना कर्म यत्तत्सात्त्विकमुच्यते ॥ १८-२३ ॥", a: "जो नियत कर्म आसक्ति से रहित, राग-द्वेष के बिना और फल की इच्छा न रखने वाले व्यक्ति द्वारा किया जाता है, वह सात्त्विक कर्म है।", b: "निःस्वार्थ और शांत मन से किया गया कर्तव्य सात्त्विक है।" },
+      { n: 24, t: "त्रिगुणात्मक विवेक", s: "यत्तु कामेप्सुना कर्म साहङ्कारेण वा पुनः ।\nक्रियते बहुलायासं तद्राजसमुदाहृतम् ॥ १८-२४ ॥", a: "जो कर्म भोगों की कामना और अहंकार के साथ बहुत परिश्रमपूर्वक किया जाता है, उसे राजस कर्म कहा गया है।", b: "दिखावा, महत्वाकांक्षा और तनाव से भरे कर्म राजस होते हैं।" },
+      { n: 25, t: "त्रिगुणात्मक विवेक", s: "अनुबन्धं क्षयं हिंसामनवेक्ष्य च पौरुषम् ।\nमोहादारभ्यते कर्म यत्तत्तामसमुच्यते ॥ १८-२५ ॥", a: "परिणाम, हानि, हिंसा और अपनी सामर्थ्य का विचार किए बिना जो कर्म मोहवश आरंभ किया जाता है, वह तामस कर्म है।", b: "बिना सोचे-समझे दूसरों को हानि पहुँचाने वाला कर्म तामस है।" },
+      { n: 26, t: "त्रिगुणात्मक विवेक", s: "मुक्तसङ्गोऽनहंवादी धृत्युत्साहसमन्वितः ।\nसिद्ध्यसिद्ध्योर्निर्विकारः कर्ता सात्त्विक उच्यते ॥ १८-२६ ॥", a: "आसक्ति से मुक्त, अहंकार रहित, धैर्य व उत्साह से युक्त और सिद्धि-असिद्धि में निर्विकार रहने वाला कर्ता सात्त्विक कहलाता है।", b: "सच्चा कर्मयोगी सफलता में फूलता नहीं औ
