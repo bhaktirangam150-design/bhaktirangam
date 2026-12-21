@@ -1,216 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bhaktirangam Global Sanatan Digital Library</title>
-  <meta name="description" content="Bhaktirangam Global Sanatan Digital Library — सनातन धर्मग्रंथों, दर्शन, ज्योतिष और भक्ति साहित्य का डिजिटल ज्ञानकोश।">
-  <style>
-    :root {
-      --brown: #542b18;
-      --saffron: #a6531d;
-      --gold: #d6a64f;
-      --cream: #fff9ee;
-      --paper: #fffdf8;
-      --ink: #33271e;
-      --muted: #75695e;
-      --line: #eadcc8;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--cream);
-      font-family: system-ui, "Noto Sans Devanagari", "Mangal", sans-serif;
-      line-height: 1.65;
-    }
-    header {
-      color: white;
-      text-align: center;
-      padding: 34px 16px 28px;
-      background: linear-gradient(135deg, #472313, #7b3c1b 65%, #a6531d);
-    }
-    .brand-mark { font-size: 36px; margin-bottom: 5px; }
-    header h1 { margin: 0; font-size: clamp(24px, 5vw, 36px); }
-    header p { margin: 8px auto 0; max-width: 720px; color: #ffead0; }
-    .top-note {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 5px 12px;
-      border: 1px solid #d6a64f;
-      border-radius: 30px;
-      color: #ffe6b8;
-      font-size: 13px;
-    }
-    main { max-width: 1050px; margin: auto; padding: 18px 14px 45px; }
-    .intro {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 18px;
-      margin: 4px 0 18px;
-    }
-    .intro h2 { margin: 0 0 5px; color: var(--brown); font-size: 21px; }
-    .intro p { margin: 0; color: var(--muted); }
-    .search-wrap { margin: 18px 0; }
-    #search {
-      width: 100%;
-      padding: 13px 15px;
-      border: 1px solid #d9c7ae;
-      border-radius: 11px;
-      background: white;
-      color: var(--ink);
-      font-size: 16px;
-      outline-color: var(--gold);
-    }
-    .section-title {
-      margin: 25px 2px 12px;
-      color: var(--brown);
-      font-size: 21px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 13px;
-    }
-    .card-link { color: inherit; text-decoration: none; display: block; }
-    .card {
-      height: 100%;
-      padding: 16px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      transition: transform .15s ease, border-color .15s ease;
-    }
-    .card-link:active .card { transform: scale(.985); }
-    .card-link:hover .card { border-color: var(--gold); }
-    .card h3 { margin: 0 0 6px; color: var(--brown); font-size: 18px; }
-    .card p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
-    .tag {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 20px;
-      background: #f6ead6;
-      color: #78421f;
-      font-size: 12px;
-    }
-    .card.disabled { opacity: .82; }
-    .card.disabled .tag { background: #eee9e1; color: #70665c; }
-    #empty { display: none; color: var(--muted); padding: 18px; text-align: center; }
-    footer {
-      background: #3f2417;
-      color: #f8e8d3;
-      text-align: center;
-      padding: 22px 14px;
-      font-size: 13px;
-    }
-    footer p { margin: 4px 0; }
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>अध्याय 2 — सांख्ययोग | Bhaktirangam</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#342719;font-family:system-ui,"Noto Sans Devanagari",sans-serif;line-height:1.8}
+header{background:#5b2c16;color:#fff;text-align:center;padding:22px 14px}h1{font-size:25px;margin:0}header p{margin:5px 0}
+main{max-width:850px;margin:auto;padding:14px}.tools{position:sticky;top:0;background:#fffaf0;padding:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:160px;padding:11px;border:1px solid #c8b9a7;border-radius:9px;font-size:16px}
+button{padding:10px 14px;border:0;border-radius:9px;background:#8b4513;color:#fff;font-size:15px}
+.card{background:#fff;border:1px solid #eadfce;border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 2px 7px #0000000a}
+.no{font-weight:700;color:#8b4513}.sanskrit{font-size:20px;white-space:pre-line;text-align:center;line-height:2;margin:10px 0}.meaning{border-top:1px solid #eee0d0;padding-top:9px}
+.note{font-size:13px;color:#766b5d}#status{padding:14px;background:#fff;border-radius:10px}
+</style></head>
 <body>
-  <header>
-    <div class="brand-mark">ॐ</div>
-    <h1>Bhaktirangam</h1>
-    <p>Global Sanatan Digital Library</p>
-    <div class="top-note">सनातन ज्ञान • भक्ति • दर्शन • संस्कृति</div>
-  </header>
-
-  <main>
-    <section class="intro">
-      <h2>सनातन ज्ञानकोश में आपका स्वागत है</h2>
-      <p>यह पुस्तकालय धर्मग्रंथों, श्लोकों, हिन्दी अर्थों, भक्त-चरित्रों, दर्शन और ज्योतिष के अध्ययन के लिए विकसित किया जा रहा है। सामग्री को स्रोत और प्रमाण के साथ क्रमशः जोड़ा जाएगा।</p>
-    </section>
-
-    <div class="search-wrap">
-      <input id="search" type="search" placeholder="ग्रंथ या विषय खोजें…" aria-label="ग्रंथ या विषय खोजें">
-    </div>
-
-    <h2 class="section-title">प्रमुख ग्रंथ</h2>
-    <section class="grid" id="mainCatalog">
-      <a class="card-link" href="geeta.html">
-        <article class="card">
-          <h3>श्रीमद्भगवद्गीता</h3>
-          <p>अध्याय, संस्कृत श्लोक और हिन्दी अर्थ सहित।</p>
-          <span class="tag">पुस्तक खोलें</span>
-        </article>
-      </a>
-      <a class="card-link" href="adhyay2.html">
-        <article class="card">
-          <h3>गीता — अध्याय 2</h3>
-          <p>सांख्ययोग: अध्याय का अलग अध्ययन पृष्ठ।</p>
-          <span class="tag">अध्याय खोलें</span>
-        </article>
-      </a>
-      <article class="card disabled">
-        <h3>श्रीमद्भागवत महापुराण</h3>
-        <p>स्कन्ध, अध्याय, श्लोक और हिन्दी अर्थ।</p>
-        <span class="tag">शीघ्र उपलब्ध होगा</span>
-      </article>
-      <article class="card disabled">
-        <h3>महाभारत</h3>
-        <p>पर्वानुसार मूल श्लोक और हिन्दी अर्थ।</p>
-        <span class="tag">शीघ्र उपलब्ध होगा</span>
-      </article>
-      <article class="card disabled">
-        <h3>वाल्मीकि रामायण</h3>
-        <p>काण्ड, सर्ग, श्लोक और हिन्दी अर्थ।</p>
-        <span class="tag">शीघ्र उपलब्ध होगा</span>
-      </article>
-      <article class="card disabled">
-        <h3>रामचरितमानस</h3>
-        <p>काण्ड, दोहा, चौपाई और भावार्थ।</p>
-        <span class="tag">शीघ्र उपलब्ध होगा</span>
-      </article>
-      <article class="card disabled">
-        <h3>18 महापुराण</h3>
-        <p>पुराणों का परिचय, प्रमाणित पाठ और अर्थ।</p>
-        <span class="tag">शीघ्र उपलब्ध होगा</span>
-      </article>
-      <article class="card disabled">
-        <h3>देवी भागवत</h3>
-        <p>देवी-माहात्म्य, आख्यान और शास्त्रीय संदर्भ।</p>
-        <span class="tag">शीघ्र उपलब्ध होगा</span>
-      </article>
-      <article class="card disabled">
-        <h3>भक्तमाल</h3>
-        <p>छप्पय, पद, भक्त-चरित्र और अर्थ।</p>
-        <span class="tag">शीघ्र उपलब्ध होगा</span>
-      </article>
-    </section>
-
-    <h2 class="section-title">अध्ययन के अन्य विभाग</h2>
-    <section class="grid" id="otherCatalog">
-      <article class="card disabled"><h3>ज्योतिष</h3><p>सिद्धान्त, होरा, संहिता और ज्योतिष के विविध अंग।</p><span class="tag">शीघ्र उपलब्ध होगा</span></article>
-      <article class="card disabled"><h3>वेदान्त एवं दर्शन</h3><p>उपनिषद्, ब्रह्मसूत्र और भारतीय दर्शन परंपराएँ।</p><span class="tag">शीघ्र उपलब्ध होगा</span></article>
-      <article class="card disabled"><h3>कर्मकाण्ड</h3><p>संस्कार, पूजा-विधान और अनुष्ठान-संबंधी अध्ययन।</p><span class="tag">शीघ्र उपलब्ध होगा</span></article>
-      <article class="card disabled"><h3>स्तुति एवं सहस्रनाम</h3><p>स्तोत्र, कवच, अष्टक और सहस्रनाम।</p><span class="tag">शीघ्र उपलब्ध होगा</span></article>
-      <article class="card disabled"><h3>मन्त्र एवं उपासना</h3><p>परंपरा, ग्रंथ-संदर्भ और साधना का शास्त्रीय परिचय।</p><span class="tag">शीघ्र उपलब्ध होगा</span></article>
-      <article class="card disabled"><h3>भक्त चरित्र</h3><p>संतों, आचार्यों और भक्तों के जीवन-प्रसंग।</p><span class="tag">शीघ्र उपलब्ध होगा</span></article>
-    </section>
-    <p id="empty">आपकी खोज से मिलता-जुलता कोई विभाग नहीं मिला।</p>
-  </main>
-
-  <footer>
-    <p><strong>Bhaktirangam Global Sanatan Digital Library</strong></p>
-    <p>अध्ययन, संदर्भ और भक्ति के लिए समर्पित डिजिटल प्रयास।</p>
-    <p>ॐ तत्सत्</p>
-  </footer>
-
-  <script>
-    const searchInput = document.getElementById("search");
-    const cards = Array.from(document.querySelectorAll(".card"));
-    const empty = document.getElementById("empty");
-
-    searchInput.addEventListener("input", function () {
-      const query = this.value.trim().toLocaleLowerCase("hi");
-      let visible = 0;
-      cards.forEach(function (card) {
-        const match = card.innerText.toLocaleLowerCase("hi").includes(query);
-        card.parentElement ? card.parentElement.style.display = match ? "" : "none" : card.style.display = match ? "" : "none";
-        if (match) visible++;
-      });
-      empty.style.display = visible === 0 ? "block" : "none";
-    });
-  </script>
-</body>
-</html>
+<header><h1>श्रीमद्भगवद्गीता</h1><p>अध्याय 2 — सांख्ययोग</p><p>72 श्लोक · संस्कृत मूल पाठ एवं हिन्दी अर्थ</p></header>
+<main>
+<div class="tools"><input id="search" placeholder="श्लोक क्रमांक या शब्द खोजें"><button id="show">अर्थ दिखाएँ</button><button id="hide">अर्थ छिपाएँ</button></div>
+<div id="status">72 श्लोक लोड हो रहे हैं… कृपया इंटरनेट चालू रखें।</div>
+<div id="list"></div>
+<p class="note">स्रोत: Geeta API (Hindi chapter-wise shloka data). पाठ और अर्थ का प्रकाशन से पहले प्रमाणित मुद्रित संस्करण से संपादकीय मिलान करें। यदि स्रोत उपलब्ध न हो तो यह पृष्ठ त्रुटि दिखाएगा; श्लोक गढ़कर नहीं दिखाएगा।</p>
+</main>
+<script>
+const endpoint="https://geeta-api.vercel.app/shlok/2";
+let verses=[];
+const list=document.getElementById("list"), statusBox=document.getElementById("status");
+function pick(obj,keys){for(const k of keys){if(obj && typeof obj[k]==="string" && obj[k].trim())return obj[k]}return ""}
+function render(q=""){
+ list.innerHTML="";
+ const term=q.trim().toLowerCase();
+ const filtered=verses.filter((v,i)=>{
+   const no=String(v.number||i+1), text=(v.text+" "+v.meaning+" "+no).toLowerCase();
+   return !term || text.includes(term) || no===term;
+ });
+ filtered.forEach((v,i)=>{
+  const n=v.number||i+1, card=document.createElement("article");card.className="card";
+  const no=document.createElement("div");no.className="no";no.textContent="श्लोक 2."+n;
+  const s=document.createElement("div");s.className="sanskrit";s.textContent=v.text;
+  const m=document.createElement("div");m.className="meaning";
+  const b=document.createElement("b");b.textContent="हिन्दी अर्थ: ";
+  const t=document.createElement("span");t.textContent=v.meaning;
+  m.append(b,t);card.append(no,s,m);list.append(card);
+ });
+ statusBox.textContent=filtered.length+" श्लोक प्रदर्शित हो रहे हैं। कुल उपलब्ध: "+verses.length+" / 72";
+}
+async function load(){
+ try{
+  const r=await fetch(endpoint,{cache:"no-store"});
+  if(!r.ok)throw new Error("स्रोत सर्वर ने उत्तर नहीं दिया ("+r.status+")");
+  const data=await r.json();
+  const arr=Array.isArray(data)?data:(data.shlokas||data.verses||data.data||[]);
+  verses=arr.map((x,i)=>({
+   number:Number(x.number||x.verse||x.shlokNo||i+1),
+   text:pick(x,["text","shlok","slok","verseText"]),
+   meaning:pick(x,["meaning","hindi","translation","arth"])
+  })).filter(x=>x.text && x.meaning).sort((a,b)=>a.number-b.number);
+  if(verses.length!==72)throw new Error("स्रोत से पूरे 72 श्लोक नहीं मिले; केवल "+verses.length+" मिले। सुरक्षा के लिए अधूरा पाठ नहीं दिखाया गया।");
+  statusBox.textContent="सभी 72 श्लोक सफलतापूर्वक लोड हो गए।";
+  render();
+ }catch(e){
+  statusBox.textContent="श्लोक लोड नहीं हो पाए: "+e.message+"। इंटरनेट जाँचकर पेज रीफ्रेश करें।";
+ }
+}
+document.getElementById("search").addEventListener("input",e=>render(e.target.value));
+document.getElementById("show").onclick=()=>document.querySelectorAll(".meaning").forEach(x=>x.style.display="block");
+document.getElementById("hide").onclick=()=>document.querySelectorAll(".meaning").forEach(x=>x.style.display="none");
+load();
+</script>
+</body></html>
