@@ -7,351 +7,82 @@
 <meta name="description" content="श्रीमद्भगवद्गीता एकादश अध्याय — विश्वरूपदर्शनयोग। 55 संस्कृत श्लोक, सरल हिन्दी अर्थ और भावार्थ।">
 <title>एकादश अध्याय — विश्वरूपदर्शनयोग | Bhaktirangam</title>
 <style>
-:root{
-  --bg:#101b2d;
-  --panel:#192941;
-  --panel-2:#142237;
-  --gold:#e7bd69;
-  --gold-soft:#c9a354;
-  --text:#f5f0e5;
-  --muted:#c5cbd5;
-  --line:#35445a;
-  --reader-bg:transparent;
-}
+:root{--bg:#101b2d;--panel:#192941;--gold:#e7bd69;--text:#f5f0e5;--muted:#c5cbd5;--line:#35445a}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Georgia,"Noto Serif Devanagari",serif;
-  line-height:1.8;
-}
-header{
-  text-align:center;
-  padding:32px 16px 24px;
-  background:radial-gradient(circle at top,#2b4364 0%,var(--bg) 72%);
-  border-bottom:1px solid var(--gold);
-}
-.om-line{color:var(--gold);letter-spacing:1px;font-size:15px}
-h1{color:var(--gold);font-size:28px;margin:8px 0 4px}
-.subtitle{color:#e8d7b2;font-size:15px}
-.speaker{color:var(--muted);font-size:14px;margin-top:4px}
-
-nav{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:9px;
-  padding:14px 12px;
-}
-nav a,.btn{
-  color:var(--gold);
-  border:1px solid #8e7547;
-  border-radius:8px;
-  padding:8px 13px;
-  text-decoration:none;
-  background:var(--panel);
-  font-size:14px;
-  font-family:inherit;
-  transition:background .15s ease,border-color .15s ease,transform .15s ease;
-}
-nav a:hover,.btn:hover,.copy-btn:hover,.chip:hover,.pill:hover{
-  background:#223654;
-  border-color:var(--gold);
-}
-.btn.active,.pill.active{
-  background:var(--gold);
-  color:#101b2d;
-  border-color:var(--gold);
-  font-weight:bold;
-}
-
-main{max-width:920px;margin:auto;padding:10px 14px 24px}
-
-.intro,.highlights,.verse{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:18px;
-  margin:15px 0;
-  box-shadow:0 8px 24px rgba(0,0,0,.18);
-}
-.intro h2,.highlights h2,.verse h2{color:var(--gold);margin-top:0}
-.intro p:last-child{margin-bottom:0}
-
-.highlights-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(195px,1fr));
-  gap:10px;
-  margin-top:10px;
-}
-.chip{
-  display:block;
-  text-align:left;
-  background:var(--panel-2);
-  border:1px solid #485b75;
-  border-radius:10px;
-  padding:10px 12px;
-  color:var(--text);
-  font-family:inherit;
-  font-size:14px;
-  cursor:pointer;
-}
-.chip span{display:block;color:var(--gold);font-weight:bold;font-size:13px}
-
-.controls{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin:16px 0 10px;
-  align-items:center;
-}
-input{
-  flex:1 1 220px;
-  min-width:190px;
-  background:var(--panel);
-  color:#fff;
-  border:1px solid #68778c;
-  border-radius:9px;
-  padding:11px 13px;
-  font-size:15px;
-  font-family:inherit;
-}
-input:focus{outline:none;border-color:var(--gold)}
-button{cursor:pointer}
-
-.filter-pills{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin:6px 0 12px;
-}
-.pill{
-  background:var(--panel-2);
-  color:var(--muted);
-  border:1px solid #485b75;
-  border-radius:999px;
-  padding:5px 12px;
-  font-size:13px;
-  font-family:inherit;
-}
-.pill.active{color:#101b2d}
-
-.meta-bar{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:8px;
-  color:var(--muted);
-  font-size:13px;
-  margin:6px 0 14px;
-  padding:0 2px;
-}
-
-.verse{scroll-margin-top:16px}
-.verse.bookmarked{border-color:var(--gold)}
-.verse h2{
-  font-size:19px;
-  border-bottom:1px solid var(--line);
-  padding-bottom:9px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.verse-title-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.speaker-tag{
-  font-size:12px;
-  font-weight:normal;
-  color:#e8d7b2;
-  background:var(--panel-2);
-  border:1px solid #4e627e;
-  border-radius:999px;
-  padding:2px 9px;
-}
-.verse-actions{display:flex;gap:7px;align-items:center}
-.copy-btn{
-  color:var(--gold);
-  border:1px solid #8e7547;
-  border-radius:7px;
-  padding:4px 10px;
-  background:var(--bg);
-  font-size:13px;
-  font-family:inherit;
-}
-.bookmark-btn.active{
-  background:var(--gold);
-  color:#101b2d;
-  border-color:var(--gold);
-  font-weight:bold;
-}
-
-.sanskrit{
-  font-size:21px;
-  line-height:2.1;
-  color:#fff4dc;
-  text-align:center;
-  white-space:pre-line;
-  padding:6px 4px;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Noto Serif Devanagari",serif;line-height:1.8}
+header{text-align:center;padding:30px 16px 22px;background:linear-gradient(135deg,#101b2d,#263b56);border-bottom:1px solid var(--gold)}
+h1{color:var(--gold);font-size:27px;margin:8px 0}
+.subtitle{color:#e8d7b2}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:15px}
+nav a,.btn{color:var(--gold);border:1px solid #8e7547;border-radius:8px;padding:8px 13px;text-decoration:none;background:#192941;font-size:14px}
+main{max-width:900px;margin:auto;padding:12px}
+.intro,.verse{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:15px 0}
+.intro h2,.verse h2{color:var(--gold);margin-top:0}
+.verse h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sanskrit{font-size:21px;line-height:2.1;color:#fff4dc;text-align:center;white-space:pre-line}
 .meaning{color:#e8e4da;font-size:16px}
-.bhav{
-  color:#d6c49c;
-  font-size:15px;
-  border-left:3px solid var(--gold);
-  padding-left:12px;
-  margin-top:12px;
-}
+.bhav{color:#d6c49c;font-size:15px;border-left:3px solid var(--gold);padding-left:12px;margin-top:12px}
 .label{color:var(--gold);font-weight:bold}
-
-.empty-state{
-  text-align:center;
-  padding:32px 16px;
-  background:var(--panel);
-  border:1px dashed #5d708c;
-  border-radius:14px;
-  color:var(--muted);
-}
-
-#topBtn{
-  position:fixed;
-  right:18px;
-  bottom:20px;
-  z-index:90;
-  border-radius:999px;
-  padding:10px 14px;
-  box-shadow:0 6px 18px rgba(0,0,0,.35);
-  display:none;
-}
-#topBtn.show{display:inline-block}
-
-footer{text-align:center;color:var(--muted);padding:26px 14px 36px;font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+input{flex:1;min-width:180px;background:#192941;color:white;border:1px solid #68778c;border-radius:8px;padding:12px;font-size:16px}
+button{cursor:pointer}
+.copy-btn{color:var(--gold);border:1px solid #8e7547;border-radius:6px;padding:4px 10px;background:#101b2d;font-size:13px;font-family:inherit}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
 .hidden{display:none}
-
-#toast{
-  visibility:hidden;
-  min-width:210px;
-  background:#0b1320;
-  color:var(--gold);
-  border:1px solid var(--gold);
-  text-align:center;
-  border-radius:9px;
-  padding:10px 15px;
-  position:fixed;
-  left:50%;
-  bottom:24px;
-  transform:translateX(-50%);
-  font-size:14px;
-  z-index:99;
-}
+#toast{visibility:hidden;min-width:190px;background:#0b1320;color:var(--gold);border:1px solid var(--gold);text-align:center;border-radius:8px;padding:9px 14px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;z-index:99}
 #toast.show{visibility:visible}
-
-@media(max-width:600px){
-  h1{font-size:23px}
-  .sanskrit{font-size:19px}
-  .intro,.highlights,.verse{padding:14px}
-  #topBtn{right:12px;bottom:14px;padding:8px 12px}
-}
-@media print{
-  body{background:#fff;color:#000}
-  .verse,.intro,.highlights{background:#fff;color:#000;border:1px solid #aaa;box-shadow:none;break-inside:avoid}
-  .sanskrit,.meaning,.bhav,.speaker-tag{color:#000;border-color:#aaa}
-  nav,.controls,.filter-pills,.meta-bar,.highlights,.copy-btn,#topBtn,#toast,footer{display:none}
-}
+@media(max-width:600px){h1{font-size:23px}.sanskrit{font-size:19px}.intro,.verse{padding:13px}}
+@media print{body{background:white;color:black}.verse,.intro{background:white;color:black;border:1px solid #aaa;break-inside:avoid}.sanskrit,.meaning,.bhav{color:black}nav,.controls,.copy-btn,#toast,footer{display:none}}
 </style>
 </head>
 <body>
 <header>
-  <div class="om-line">॥ श्रीमद्भगवद्गीतायै नमः ॥</div>
-  <h1>एकादशोऽध्यायः — विश्वरूपदर्शनयोगः</h1>
-  <div class="subtitle">विश्वरूप दर्शन योग • 55 श्लोक</div>
-  <div class="speaker">संवाद: अर्जुन, संजय और श्रीभगवान</div>
+<div style="color:#e7bd69">॥ श्रीमद्भगवद्गीतायै नमः ॥</div>
+<h1>एकादशोऽध्यायः — विश्वरूपदर्शनयोगः</h1>
+<div class="subtitle">विश्वरूप दर्शन योग • 55 श्लोक</div>
+<div>अर्जुन, संजय और श्रीभगवानुवाच</div>
 </header>
 
 <nav>
-  <a href="index.html">मुख्य पृष्ठ</a>
-  <a href="geeta.html">गीता अध्याय सूची</a>
-  <a href="adhyay10.html">← अध्याय 10</a>
-  <a href="adhyay12.html">अध्याय 12 →</a>
+<a href="index.html">मुख्य पृष्ठ</a>
+<a href="geeta.html">गीता अध्याय सूची</a>
+<a href="adhyay10.html">← अध्याय 10</a>
+<a href="adhyay12.html">अध्याय 12 →</a>
 </nav>
 
 <main>
-  <section class="intro">
-    <h2>अध्याय का सार</h2>
-    <p>इस अध्याय में अर्जुन के निवेदन पर भगवान श्रीकृष्ण अपना दिव्य, असीम और भव्य ‘विश्वरूप’ प्रकट करते हैं। संजय इस अद्भुत दृश्य का वर्णन धृतराष्ट्र से करते हैं, जिसमें अनंत नेत्र, मुख, आयुध और तेज से युक्त विराट् ब्रह्म का दर्शन होता है।</p>
-    <p>अर्जुन विश्वरूप में काल की संहारक शक्ति देखकर विस्मित और भयभीत हो जाते हैं। भगवान स्पष्ट करते हैं कि योद्धा पहले ही काल द्वारा निमित्त बन चुके हैं, इसलिए अर्जुन को केवल निमित्त मात्र बनकर युद्ध करना चाहिए। अंत में भगवान पुनः अपने सौम्य चतुर्भुज और द्विभुज रूप में लौटते हैं और अनन्य भक्ति को विश्वरूप-दर्शन का सर्वोच्च उपाय बताते हैं।</p>
-    <p><b style="color:#e7bd69">मुख्य शिक्षा:</b> सृष्टि और काल का संचालन ईश्वर के अधीन है; साधक को भय त्यागकर अनन्य भक्ति और शरणागति का आश्रय लेना चाहिए।</p>
-  </section>
+<section class="intro">
+<h2>अध्याय का सार</h2>
+<p>इस अध्याय में अर्जुन के निवेदन पर भगवान श्रीकृष्ण अपना दिव्य, असीम और भव्य ‘विश्वरूप’ प्रकट करते हैं। संजय इस अद्भुत दृश्य का वर्णन धृतराष्ट्र से करते हैं, जिसमें अनंत नेत्र, मुख, आयुध और तेज से युक्त विराट् ब्रह्म का दर्शन होता है।</p>
+<p>अर्जुन विश्वरूप में काल की संहारक शक्ति देखकर विस्मित और भयभीत हो जाते हैं। भगवान स्पष्ट करते हैं कि योद्धा पहले ही काल द्वारा निमित्त बन चुके हैं, इसलिए अर्जुन को केवल निमित्त मात्र बनकर युद्ध करना चाहिए। अंत में भगवान पुनः अपने सौम्य चतुर्भुज और द्विभुज रूप में लौटते हैं और अनन्य भक्ति को विश्वरूप-दर्शन का सर्वोच्च उपाय बताते हैं।</p>
+<p><b style="color:#e7bd69">मुख्य शिक्षा:</b> सृष्टि और काल का संचालन ईश्वर के अधीन है; साधक को भय त्यागकर अनन्य भक्ति और शरणागति का आश्रय लेना चाहिए।</p>
+</section>
 
-  <section class="highlights">
-    <h2>प्रमुख प्रसंग (त्वरित श्लोक-दर्शन)</h2>
-    <div class="highlights-grid">
-      <button class="chip" onclick="jumpToVerse(8)"><span>श्लोक 11.8</span>दिव्य दृष्टि का वरदान</button>
-      <button class="chip" onclick="jumpToVerse(12)"><span>श्लोक 11.12</span>हजार सूर्यों का तेज</button>
-      <button class="chip" onclick="jumpToVerse(32)"><span>श्लोक 11.32</span>कालोऽस्मि लोकक्षयकृत्</button>
-      <button class="chip" onclick="jumpToVerse(33)"><span>श्लोक 11.33</span>निमित्तमात्रं भव सव्यसाचिन्</button>
-      <button class="chip" onclick="jumpToVerse(46)"><span>श्लोक 11.46</span>चतुर्भुज रूप की प्रार्थना</button>
-      <button class="chip" onclick="jumpToVerse(55)"><span>श्लोक 11.55</span>मत्कर्मकृन्मत्परमो</button>
-    </div>
-  </section>
+<div class="controls">
+<input id="search" type="search" placeholder="श्लोक संख्या या शब्द खोजें..." oninput="filterVerses()">
+<button class="btn" onclick="toggleMeanings()">अर्थ दिखाएँ / छिपाएँ</button>
+<button class="btn" onclick="window.print()">प्रिंट / PDF</button>
+</div>
 
-  <div class="controls">
-    <input id="search" type="search" placeholder="श्लोक संख्या, संस्कृत या हिन्दी शब्द खोजें..." oninput="filterVerses()">
-    <button class="btn" id="bookmarkFilterBtn" onclick="toggleBookmarkFilter()">सहेजे गए (0)</button>
-    <button class="btn" id="meaningToggleBtn" onclick="toggleMeanings()">अर्थ छिपाएँ</button>
-    <button class="btn" id="fontBtn" onclick="cycleFontSize()">अक्षर: मानक</button>
-    <button class="btn" onclick="window.print()">प्रिंट / PDF</button>
-  </div>
+<div id="verses"></div>
 
-  <div class="filter-pills" role="group" aria-label="वक्ता अनुसार फ़िल्टर">
-    <button class="pill active" data-speaker="all" onclick="setSpeaker('all',this)">सभी श्लोक</button>
-    <button class="pill" data-speaker="अर्जुन" onclick="setSpeaker('अर्जुन',this)">अर्जुन</button>
-    <button class="pill" data-speaker="श्रीभगवान" onclick="setSpeaker('श्रीभगवान',this)">श्रीभगवान</button>
-    <button class="pill" data-speaker="संजय" onclick="setSpeaker('संजय',this)">संजय</button>
-  </div>
-
-  <div class="meta-bar">
-    <span id="countLabel">कुल श्लोक: 55</span>
-    <span id="lastReadLabel"></span>
-  </div>
-
-  <div id="verses"></div>
-  <div id="emptyState" class="empty-state hidden">इस खोज या फ़िल्टर के लिए कोई श्लोक नहीं मिला।</div>
-
-  <nav>
-    <a href="geeta.html">अध्याय सूची</a>
-    <a href="adhyay10.html">← पूर्व अध्याय</a>
-    <a href="adhyay12.html">अगला अध्याय →</a>
-  </nav>
+<nav>
+<a href="geeta.html">अध्याय सूची</a>
+<a href="adhyay10.html">← पूर्व अध्याय</a>
+<a href="adhyay12.html">अगला अध्याय →</a>
+</nav>
 </main>
 
-<button id="topBtn" class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ ऊपर</button>
-
 <footer>
-  ॥ हरिः ॐ तत्सत् ॥
-  <br>Bhaktirangam Global Sanatan Digital Library
+॥ हरिः ॐ तत्सत् ॥
+<br>Bhaktirangam Global Sanatan Digital Library
 </footer>
 
 <div id="toast">श्लोक कॉपी हो गया</div>
 
 <script>
-const STORAGE_KEY = "bhaktirangam_gita_11_bookmarks";
-const LAST_KEY = "bhaktirangam_gita_11_last";
-let bookmarks = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
-let onlyBookmarks = false;
-let meaningsVisible = true;
-let activeSpeaker = "all";
-const fontSteps = [
-  { label: "मानक", sk: 21, hi: 16 },
-  { label: "बड़ा", sk: 24, hi: 18 },
-  { label: "अति-बड़ा", sk: 28, hi: 20 }
-];
-let fontIndex = 0;
-
 const data = [
-["अर्जुन उवाच । मदन‍ुग्रहाय परमं गुह्यमध्यात्मसंज्ञितम् ।\nयत्त्वयोक्तं वचस्तेन मोहोऽयं विगतो मम ॥ १ ॥","अर्जुन बोले—मुझ पर अनुग्रह करने के लिए आपने जो परम गोपनीय अध्यात्म-विषयक वचन कहा, उससे मेरा यह मोह नष्ट हो गया है।","सत्-उपदेश से संशय और भ्रम दूर होता है।"],
+["अर्जुन उवाच । मदनुग्रहाय परमं गुह्यमध्यात्मसंज्ञितम् ।\nयत्त्वयोक्तं वचस्तेन मोहोऽयं विगतो मम ॥ १ ॥","अर्जुन बोले—मुझ पर अनुग्रह करने के लिए आपने जो परम गोपनीय अध्यात्म-विषयक वचन कहा, उससे मेरा यह मोह नष्ट हो गया है।","सत्-उपदेश से संशय और भ्रम दूर होता है।"],
 ["भवाप्ययौ हि भूतानां श्रुतौ विस्तरशो मया ।\nत्वत्तः कमलपत्राक्ष माहात्म्यमपि चाव्ययम् ॥ २ ॥","हे कमलनयन! मैंने आपसे प्राणियों की उत्पत्ति और प्रलय तथा आपका अविनाशी माहात्म्य विस्तार से सुना है।","सृष्टि के मूल और भगवान की महिमा का स्मरण।"],
 ["एवमेतद्यथात्थ त्वमात्मानं परमेश्वर ।\nद्रष्टुमिच्छामि ते रूपमैश्वरं पुरुषोत्तम ॥ ३ ॥","हे परमेश्वर! हे पुरुषोत्तम! आप अपने को जैसा कहते हैं, वह ठीक वैसा ही है; अब मैं आपके ऐश्वर्यमय रूप को देखना चाहता हूँ।","ज्ञान के पश्चात् साक्षात्कार की आकांक्षा।"],
 ["मन्यसे यदि तच्छक्यं मया द्रष्टुमिति प्रभो ।\nयोगेश्वर ततो मे त्वं दर्शयात्मानमव्ययम् ॥ ४ ॥","हे प्रभो! हे योगेश्वर! यदि आप समझते हैं कि मेरे द्वारा वह रूप देखा जाना संभव है, तो आप मुझे अपना अविनाशी स्वरूप दिखाइए।","विनम्रता और पात्रता का निवेदन।"],
@@ -385,4 +116,65 @@ const data = [
 ["श्रीभगवानुवाच । कालोऽस्मि लोकक्षयकृत्प्रवृद्धो\nलोकान्समाहर्तुमिह प्रवृत्तः ।\nऋतेऽपि त्वां न भविष्यन्ति सर्वे\nयेऽवस्थिताः प्रतिनीकेषु योधाः ॥ ३२ ॥","श्रीभगवान बोले—मैं लोकों का नाश करने वाला बढ़ा हुआ काल हूँ, यहाँ लोकों का संहार करने के लिए प्रवृत्त हुआ हूँ; तेरे बिना भी सामने की सेनाओं में खड़े ये सब योद्धा जीवित नहीं रहेंगे।","काल का अटल विधान।"],
 ["तस्मात्त्वमुत्तिष्ठ यशो लभस्व\nजित्वा शत्रून्भुङ्क्ष्व राज्यं समृद्धम् ।\nमयैवैते निहताः पूर्वमेव\nनिमित्तमात्रं भव सव्यसाचिन् ॥ ३३ ॥","इसलिए तू उठ, यश प्राप्त कर, शत्रुओं को जीतकर समृद्ध राज्य भोग; ये सब तो पहले ही मेरे द्वारा मारे जा चुके हैं, हे सव्यसाची! तू केवल निमित्त मात्र बन जा।","कर्तव्य-बोध और निमित्त-भाव का सर्वोच्च संदेश।"],
 ["द्रोणं च भीष्मं च जयद्रथं च\nकर्णं तथान्यानपि योधवीरान् ।\nमया हतांस्त्वं जहि मा व्यथिष्ठा\nयुध्यस्व जेतासि रणे सपत्नान् ॥ ३४ ॥","द्रोण, भीष्म, जयद्रथ, कर्ण और अन्य वीर योद्धाओं को मेरे द्वारा मारे हुए जानकर तू उन्हें मार, व्यथित मत हो; युद्ध कर, तू रण में शत्रुओं को जीत लेगा।","भयमुक्त होकर कर्तव्य-पालन।"],
-["सञ्जय उवाच । एतच्छ्रुत्वा वचनं केशवस्य\nकृताञ्जलिर्वेपम
+["सञ्जय उवाच । एतच्छ्रुत्वा वचनं केशवस्य\nकृताञ्जलिर्वेपमानः किरीटी ।\nनमस्कृत्वा भूय एवाह कृष्णं\nसगद्गदं भीतभीतः प्रणम्य ॥ ३५ ॥","संजय बोले—केशव का यह वचन सुनकर मुकुटधारी अर्जुन हाथ जोड़े काँपते हुए, नमस्कार करके और अत्यंत भयभीत होकर प्रणाम करते हुए गद्गद वाणी से फिर कृष्ण से बोले।","अर्जुन की भावुक स्थिति।"],
+["अर्जुन उवाच । स्थाने हृषीकेश तव प्रकीर्त्या\nजगत्प्रहृष्यत्यनुरज्यते च ।\nरक्षांसि भीतानि दिशो द्रवन्ति\nसर्वे नमस्यन्ति च सिद्धसङ्घाः ॥ ३६ ॥","अर्जुन बोले—हे हृषीकेश! यह उचित ही है कि आपके कीर्तन से जगत हर्षित होता है और प्रेम करता है; राक्षस भयभीत होकर दिशाओं में भागते हैं और सब सिद्धगण आपको नमस्कार करते हैं।","ईश्वर की महिमा का सार्वभौम प्रभाव।"],
+["कस्माच्च ते न नमेरन्महात्मन्\nगरीयसे ब्रह्मणोऽप्यादिकर्त्रे ।\nअनन्त देवेश जगन्निवास\nत्वमक्षरं सदसत्तत्परं यत् ॥ ३७ ॥","हे महात्मन्! ब्रह्मा के भी आदिकर्ता, आपसे बढ़कर, अनंत, देवेश और जगन्निवास आपको वे क्यों न नमस्कार करें? जो सत्, असत् और उससे भी परे अक्षर हैं।","परमात्मा की सर्वोच्चता।"],
+["त्वमादिदेवः पुरुषः पुराणस्\nत्वमस्य विश्वस्य परं निधानम् ।\nवेत्तासि वेद्यं च परं च धाम\nत्वया ततं विश्वमनन्तरूप ॥ ३८ ॥","आप आदिदेव और पुरातन पुरुष हैं, इस विश्व के परम आश्रय हैं, जानने वाले, जानने योग्य और परम धाम हैं; हे अनंत रूप! यह सारा विश्व आपसे व्याप्त है।","व्यापकता और ज्ञान का स्रोत।"],
+["वायुर्यमोऽग्निर्वरुणः शशाङ्कः\nप्रजापतिस्त्वं प्रपितामहश्च ।\nनमो नमस्तेऽस्तु सहस्रकृत्वः\nपुनश्च भूयोऽपि नमो नमस्ते ॥ ३९ ॥","आप वायु, यम, अग्नि, वरुण, चंद्रमा, प्रजापति और प्रपितामह हैं; आपको सहस्रों बार नमस्कार हो, फिर भी बार-बार नमस्कार हो।","असीम कृतज्ञता और प्रणाम।"],
+["नमः पुरस्तादथ पृष्ठतस्ते\nनमोऽस्तु ते सर्वत एव सर्व ।\nअनन्तवीर्यामितविक्रमस्त्वं\nसर्वं समाप्नोषि ततोऽसि सर्वः ॥ ४० ॥","आपके आगे से, पीछे से और सब ओर से नमस्कार हो; हे सर्व! आप अनंत सामर्थ्य और असीम पराक्रम वाले हैं, सबमें व्याप्त हैं, इसलिए आप ही सब कुछ हैं।","अद्वैत प्रणाम।"],
+["सखेति मत्वा प्रसभं यदुक्तं\nहे कृष्ण हे यादव हे सखेति ।\nअजानता महिमानं तवेदं\nमया प्रमादात्प्रणयेन वापि ॥ ४१ ॥","आपके इस महिमा को न जानते हुए, प्रमाद से या प्रेम से भी, ‘हे कृष्ण! हे यादव! हे सखे!’ कहकर मैंने जो हठपूर्वक कहा है।","मित्रता के भाव से हुए अपराधों की क्षमा-याचना।"],
+["यच्चावहासार्थमसत्कृतोऽसि\nविहारशय्यासनभोजनेषु ।\nएकोऽथवाप्यच्युत तत्समक्षं\nतत्क्षामये त्वामहमप्रमेयम् ॥ ४२ ॥","विहार, शयन, आसन और भोजन में अकेले या सबके सामने परिहास के लिए जो आपका अपमान हुआ है, हे अच्युत! अप्रमेय आपसे मैं उसकी क्षमा माँगता हूँ।","विनम्रता और प्रेम की पराकाष्ठा।"],
+["पितासि लोकस्य चराचरस्य\nत्वमस्य पूज्यश्च गुरुर्गरीयान् ।\nन त्वत्समोऽस्त्यभ्यधिकः कुतोऽन्यो\nलोकत्रयेऽप्यप्रतिमप्रभाव ॥ ४३ ॥","आप इस चराचर जगत के पिता, पूज्य और सबसे बड़े गुरु हैं; हे अप्रतिम प्रभाव वाले! तीनों लोकों में आपके समान कोई नहीं है, तो अधिक कैसे हो सकता है?","अद्वितीय गुरु और पिता।"],
+["तस्मात्प्रणम्य प्रणिधाय कायं\nप्रसादये त्वामहमीशमीड्यम् ।\nपितेव पुत्रस्य सखेव सख्युः\nप्रियः प्रियायार्हसि देव सोढुम् ॥ ४४ ॥","इसलिए शरीर को झुकाकर प्रणाम करते हुए मैं स्तुति करने योग्य आप ईश्वर को प्रसन्न करता हूँ; जैसे पिता पुत्र का, सखा मित्र का और प्रियतम प्रिया का अपराध सहता है, वैसे ही हे देव! आप मेरा अपराध सहन कीजिए।","आत्मीयता से भरी क्षमा-प्रार्थना।"],
+["अदृष्टपूर्वं हृषितोऽस्मि दृष्ट्वा\nभयेन च प्रव्यथितं मनो मे ।\nतदेव मे दर्शय देवरूपं\nप्रसीद देवेश जगन्निवास ॥ ४५ ॥","पहले न देखे हुए इस रूप को देखकर मैं हर्षित हूँ, पर मेरा मन भय से व्यथित है; इसलिए मुझे वही अपना पूर्व रूप दिखाइए; हे देवेश! हे जगन्निवास! प्रसन्न होइए।","सौम्य रूप के दर्शन की विनती।"],
+["किरीटिनं गदिनं चक्रहस्तम्\nइच्छामि त्वां द्रष्टुमहं तथैव ।\nतेनैव रूपेण चतुर्भुजेन\nसहस्रबाहो भव विश्वमूर्ते ॥ ४६ ॥","मुकुट, गदा और हाथ में चक्र धारण किए हुए मैं आपको वैसे ही देखना चाहता हूँ; हे सहस्रबाहो! हे विश्वमूर्ते! उसी चतुर्भुज रूप में प्रकट होइए।","भक्त का प्रिय चतुर्भुज रूप।"],
+["श्रीभगवानुवाच । मया प्रसन्नेन तवार्जुनेदं\nरूपं परं दर्शितमात्मयोगात् ।\nतेजोमयं विश्वमनन्तमाद्यं\nयन्मे त्वदन्येन न दृष्टपूर्वम् ॥ ४७ ॥","श्रीभगवान बोले—हे अर्जुन! मैंने प्रसन्न होकर अपने योगबल से तुझे यह परम, तेजोमय, विश्वव्यापी, अनंत और आदि रूप दिखाया है, जो तुझसे पहले किसी ने नहीं देखा था।","अर्जुन पर विशेष अनुग्रह।"],
+["न वेदयज्ञाध्ययनैर्न दानैर्\nन च क्रियाभिर्न तपोभिरुग्रैः ।\nएवंरूपः शक्य अहं नृलोके\nद्रष्टुं त्वदन्येन कुरुप्रवीर ॥ ४८ ॥","हे कुरुप्रवीर! न वेदों के अध्ययन से, न यज्ञ से, न दान से, न क्रियाओं से और न उग्र तप से ही मैं मनुष्यलोक में तुझसे अन्य के द्वारा इस रूप में देखा जा सकता हूँ।","साधनों की सीमा और कृपा की महिमा।"],
+["मा ते व्यथा मा च विमूढभावो\nदृष्ट्वा रूपं घोरमीदृङ्ममेदम् ।\nव्यपेतभीः प्रीतमनाः पुनस्त्वं\nतदेव मे रूपमिदं प्रपश्य ॥ ४९ ॥","मेरा यह ऐसा घोर रूप देखकर तुझे व्यथा या मूढ़भाव न हो; भय रहित और प्रसन्न मन होकर तू फिर से मेरा वही पूर्व रूप देख।","आश्वासन और शांति।"],
+["सञ्जय उवाच । इत्यर्जुनं वासुदेवस्तथोक्त्वा\nस्वकं रूपं दर्शयामास भूयः ।\nआश्वासयामास च भीतमेनं\nभूत्वा पुनः सौम्यवपुर्महात्मा ॥ ५० ॥","संजय बोले—अर्जुन से ऐसा कहकर वासुदेव ने फिर अपना स्वरूप दिखाया, और महात्मा ने पुनः सौम्य शरीर वाले होकर इस भयभीत अर्जुन को आश्वस्त किया।","सौम्य रूप में वापसी।"],
+["अर्जुन उवाच । दृष्ट्वेदं मानुषं रूपं\nतव सौम्यं जनार्दन ।\nइदानीमस्मि संवृत्तः\nसचेताः प्रकृतिं गतः ॥ ५१ ॥","अर्जुन बोले—हे जनार्दन! आपके इस सौम्य मनुष्य रूप को देखकर अब मैं स्थिर-चित्त हो गया हूँ और अपनी स्वाभाविक स्थिति में आ गया हूँ।","शांति और स्थिरता की प्राप्ति।"],
+["श्रीभगवानुवाच । सुदुर्दर्शमिदं रूपं\nदृष्टवानसि यन्मम ।\nदेवा अप्यस्य रूपस्य\nनित्यं दर्शनकाङ्क्षिणः ॥ ५२ ॥","श्रीभगवान बोले—मेरा यह जो रूप तूने देखा है, वह अत्यंत दुर्लभ है; देवता भी सदा इस रूप के दर्शन की आकांक्षा करते हैं।","विश्वरूप-दर्शन की दुर्लभता।"],
+["नाहं वेदैर्न तपसा\nन दानेन न चेज्यया ।\nशक्य एवंविधो द्रष्टुं\nदृष्टवानसि मां यथा ॥ ५३ ॥","जैसे तूने मुझे देखा है, वैसे मैं वेदों से, तप से, दान से और यज्ञ से भी देखा नहीं जा सकता।","साधन से परे दिव्य कृपा।"],
+["भक्त्या त्वनन्यया शक्य\nअहमेवंविधोऽर्जुन ।\nज्ञातुं द्रष्टुं च तत्त्वेन\nप्रवेष्टुं च परन्तप ॥ ५४ ॥","परन्तु हे परन्तप अर्जुन! अनन्य भक्ति के द्वारा ही मैं इस प्रकार तत्त्व से जाना जा सकता हूँ, देखा जा सकता हूँ और मुझमें प्रवेश किया जा सकता है।","अनन्य भक्ति का सर्वोच्च महत्व।"],
+["मत्कर्मकृन्मत्परमो\nमद्भक्तः सङ्गवर्जितः ।\nनिर्वैरः सर्वभूतेषु\nयः स मामेति पाण्डव ॥ ५५ ॥","हे पांडव! जो मेरे लिए कर्म करने वाला, मेरे परायण, मेरा भक्त, आसक्तिरहित और सब प्राणियों में वैरभाव से रहित है, वह मुझे प्राप्त होता है।","अध्याय का सार: निष्काम कर्म, अनन्य भक्ति और सर्वभूत-मैत्री।"]
+];
+
+const container=document.getElementById("verses");
+data.forEach((v,i)=>{
+ const card=document.createElement("section");
+ card.className="verse";
+ card.dataset.search=(i+1)+" "+v.join(" ");
+ card.innerHTML=`
+ <h2><span>॥ श्लोक 11.${i+1} ॥</span><button class="copy-btn" onclick="copyVerse(${i})">कॉपी</button></h2>
+ <div class="sanskrit">${v[0]}</div>
+ <div class="meaning">
+ <p><span class="label">सरल हिन्दी अर्थ:</span><br>${v[1]}</p>
+ <p class="bhav"><span class="label">भावार्थ:</span> ${v[2]}</p>
+ </div>`;
+ container.appendChild(card);
+});
+
+function filterVerses(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ document.querySelectorAll(".verse").forEach(card=>{
+ card.style.display=card.dataset.search.toLowerCase().includes(q)?"block":"none";
+ });
+}
+let meaningsVisible=true;
+function toggleMeanings(){
+ meaningsVisible=!meaningsVisible;
+ document.querySelectorAll(".meaning").forEach(el=>{
+ el.classList.toggle("hidden",!meaningsVisible);
+ });
+}
+function copyVerse(i){
+ const v=data[i];
+ const txt=`श्रीमद्भगवद्गीता 11.${i+1}\n${v[0]}\nअर्थ: ${v[1]}\nभावार्थ: ${v[2]}`;
+ navigator.clipboard?.writeText(txt).catch(()=>{});
+ const toast=document.getElementById("toast");
+ toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),1800);
+}
+</script>
+</body>
+</html>
