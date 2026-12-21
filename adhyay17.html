@@ -4,540 +4,165 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>श्रीमद्भगवद्गीता — अध्याय 17: श्रद्धात्रयविभागयोग | Bhaktirangam</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #050d1d;
-      --bg-navy: #0a1730;
-      --bg-card: #102246;
-      --bg-card-hover: #142a56;
+      --bg: #071124;
+      --bg2: #0f2042;
+      --card: #132852;
       --gold: #e6be6a;
-      --gold-light: #f6e2b3;
-      --gold-dim: rgba(230, 190, 106, 0.28);
-      --gold-glow: rgba(230, 190, 106, 0.14);
-      --text-main: #f5f0e6;
-      --text-muted: #b9c5d9;
-      --accent-teal: #5eead4;
-      --radius: 16px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
-      --sanskrit-size: 1.28rem;
-      --body-size: 1rem;
+      --gold2: #f6e2b3;
+      --text: #f5f0e6;
+      --muted: #b9c5d9;
+      --border: rgba(230, 190, 106, 0.32);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      background:
-        radial-gradient(ellipse at top center, rgba(230, 190, 106, 0.12), transparent 52%),
-        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-navy) 100%);
-      color: var(--text-main);
+      font-family: "Noto Sans Devanagari", "Mangal", "Nirmala UI", system-ui, sans-serif;
+      background: linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+      line-height: 1.78;
       min-height: 100vh;
-      line-height: 1.8;
     }
-
-    /* Progress Bar */
-    .progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, #b88a2a, var(--gold), var(--gold-light));
-      z-index: 100;
-      transition: width 0.1s linear;
-    }
-
-    /* Sticky Topbar */
-    .topbar {
+    header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(5, 13, 29, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--gold-dim);
+      z-index: 20;
+      background: rgba(7, 17, 36, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
     }
-
-    .topbar-inner {
-      max-width: 1120px;
+    .nav-wrap {
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      text-decoration: none;
-      color: var(--gold);
-      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.4px;
     }
-
-    .brand-om {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-dim);
-      background: var(--gold-glow);
-      font-family: 'Tiro Devanagari Sanskrit', serif;
-      font-size: 1.05rem;
-      color: var(--gold-light);
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .brand { color: var(--gold); font-weight: 700; text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
     .nav-links a {
-      color: var(--text-main);
+      color: var(--text);
       text-decoration: none;
-      font-size: 0.88rem;
-      padding: 6px 12px;
+      font-size: 0.9rem;
+      padding: 6px 11px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(255, 255, 255, 0.03);
-      transition: 0.2s ease;
     }
-
-    .nav-links a:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-      background: var(--gold-glow);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 28px 18px 72px;
-    }
-
-    /* Hero Section */
+    main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 64px; }
     .hero {
-      text-align: center;
-      background: linear-gradient(160deg, rgba(230, 190, 106, 0.12), rgba(16, 34, 70, 0.96));
-      border: 1px solid var(--gold-dim);
-      border-radius: 20px;
-      padding: 36px 24px 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-      position: relative;
-      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
     }
-
-    .hero-om {
-      font-family: 'Tiro Devanagari Sanskrit', serif;
-      font-size: 2.2rem;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 10px;
-      text-shadow: 0 0 18px rgba(230, 190, 106, 0.35);
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      font-size: 0.92rem;
-      font-weight: 600;
-      letter-spacing: 0.6px;
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
-      color: var(--gold-light);
-      margin-bottom: 8px;
-      font-weight: 700;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 720px;
-      margin: 0 auto 20px;
-    }
-
-    .summary-box {
-      text-align: left;
-      background: rgba(5, 13, 29, 0.65);
+    .hero h1 { color: var(--gold2); font-size: 1.85rem; margin-bottom: 6px; }
+    .hero p { color: var(--muted); margin-bottom: 12px; }
+    .summary {
+      background: rgba(7, 17, 36, 0.55);
       border-left: 4px solid var(--gold);
-      border-radius: 10px;
-      padding: 16px 20px;
+      padding: 12px 16px;
+      border-radius: 8px;
       font-size: 0.96rem;
-      color: var(--text-main);
     }
-
-    .summary-box strong { color: var(--gold-light); }
-
-    /* Quick Stats / Overview Grid */
-    .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .overview-card {
-      background: rgba(16, 34, 70, 0.72);
-      border: 1px solid var(--gold-dim);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-
-    .overview-card h3 {
-      color: var(--gold);
-      font-size: 0.95rem;
-      margin-bottom: 4px;
-    }
-
-    .overview-card p {
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      line-height: 1.55;
-    }
-
-    /* Controls Panel */
-    .toolbar {
-      background: rgba(10, 23, 48, 0.88);
-      border: 1px solid var(--gold-dim);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 22px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .topic-bar {
+    .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
-
-    .chip {
-      color: var(--text-main);
-      font-size: 0.86rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(255, 255, 255, 0.04);
-      cursor: pointer;
-      transition: 0.2s ease;
-      font-family: inherit;
-    }
-
-    .chip:hover {
-      border-color: var(--gold);
-      background: var(--gold-glow);
-    }
-
-    .chip.active {
-      background: var(--gold);
-      color: #050d1d;
-      border-color: var(--gold);
-      font-weight: 700;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .search-input {
+    .controls input {
       flex: 1 1 240px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-dim);
-      background: var(--bg-deep);
-      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #071124;
+      color: var(--text);
       font-size: 0.95rem;
       font-family: inherit;
     }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .btn {
-      color: var(--text-main);
-      font-size: 0.86rem;
+    button {
       padding: 9px 13px;
-      border-radius: 9px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(230, 190, 106, 0.14);
+      color: var(--gold2);
       cursor: pointer;
-      transition: 0.2s ease;
+      font-size: 0.9rem;
       font-family: inherit;
     }
-
-    .btn:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-      background: var(--gold-glow);
+    button.active {
+      background: var(--gold);
+      color: #071124;
+      font-weight: 700;
     }
-
-    .result-count {
-      font-size: 0.86rem;
-      color: var(--text-muted);
+    .count { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+    .verse {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
       margin-bottom: 14px;
     }
-
-    /* Verse Cards */
-    .verses {
+    .verse-top {
       display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .verse-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-dim);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      box-shadow: var(--shadow);
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .verse-card:hover {
-      border-color: var(--gold);
-      background: var(--bg-card-hover);
-    }
-
-    .verse-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px solid rgba(230, 190, 106, 0.18);
     }
-
-    .verse-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .verse-badge {
-      background: var(--gold-glow);
-      border: 1px solid var(--gold-dim);
-      color: var(--gold-light);
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 3px 12px;
-      border-radius: 999px;
-    }
-
-    .verse-topic {
+    .num { color: var(--gold); font-weight: 700; }
+    .tag {
       font-size: 0.8rem;
-      color: var(--accent-teal);
-      border: 1px solid rgba(94, 234, 212, 0.3);
-      background: rgba(94, 234, 212, 0.08);
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--gold2);
+      margin-left: 8px;
     }
-
-    .speaker {
-      font-family: 'Tiro Devanagari Sanskrit', serif;
-      color: var(--gold);
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
     .sanskrit {
-      font-family: 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif;
-      font-size: var(--sanskrit-size);
-      line-height: 1.85;
-      color: #fff8e7;
-      background: rgba(5, 13, 29, 0.45);
-      border-left: 3px solid var(--gold);
-      border-radius: 8px;
-      padding: 14px 18px;
+      font-size: 1.22rem;
+      color: #fff7e0;
       white-space: pre-line;
-      margin-bottom: 16px;
-    }
-
-    .meaning-section.hidden {
-      display: none;
-    }
-
-    .block {
+      background: rgba(7, 17, 36, 0.45);
+      border-left: 3px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 8px;
       margin-bottom: 12px;
     }
-
-    .block:last-child { margin-bottom: 0; }
-
-    .block-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 3px;
-    }
-
-    .hindi-meaning {
-      font-size: var(--body-size);
-      color: var(--text-main);
-    }
-
-    .bhavarth {
-      font-size: calc(var(--body-size) - 0.04rem);
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.03);
-      padding: 10px 14px;
-      border-radius: 8px;
-    }
-
-    .copy-btn {
-      font-size: 0.82rem;
-      padding: 5px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--gold-dim);
-      background: var(--gold-glow);
-      color: var(--gold-light);
-      cursor: pointer;
-      font-family: inherit;
-      transition: 0.2s ease;
-    }
-
-    .copy-btn:hover {
-      background: var(--gold);
-      color: #050d1d;
-    }
-
-    /* Footer Navigation */
-    .chapter-footer {
-      margin-top: 34px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 20px;
-      border-top: 1px solid var(--gold-dim);
-    }
-
-    .footer-link {
-      text-decoration: none;
-      color: var(--gold-light);
-      border: 1px solid var(--gold-dim);
-      background: rgba(16, 34, 70, 0.8);
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 600;
-      transition: 0.2s ease;
-    }
-
-    .footer-link:hover {
-      border-color: var(--gold);
-      background: var(--gold-glow);
-    }
-
-    .brand-footer {
-      text-align: center;
-      margin-top: 26px;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    /* Toast */
+    .hidden { display: none; }
+    .label { color: var(--gold); font-weight: 700; font-size: 0.9rem; margin-top: 8px; }
+    .bhavarth { color: var(--muted); }
     .toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      right: 18px;
+      bottom: 18px;
       background: var(--gold);
-      color: #050d1d;
+      color: #071124;
       font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      opacity: 0;
-      transform: translateY(12px);
-      transition: 0.25s ease;
-      pointer-events: none;
-      z-index: 100;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Back to Top */
-    .top-btn {
-      position: fixed;
-      bottom: 24px;
-      left: 24px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-dim);
-      background: rgba(10, 23, 48, 0.92);
-      color: var(--gold-light);
-      font-size: 1.1rem;
-      cursor: pointer;
+      padding: 10px 16px;
+      border-radius: 8px;
       display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 90;
+      z-index: 50;
     }
-
-    .top-btn.show { display: flex; }
-
-    /* Print Styling */
+    .toast.show { display: block; }
     @media print {
-      .progress-bar, .topbar, .toolbar, .copy-btn, .toast, .top-btn, .chapter-footer { display: none !important; }
-      body { background: #fff !important; color: #111 !important; }
-      .hero, .verse-card, .overview-card {
-        background: #fff !important;
-        color: #111 !important;
-        border: 1px solid #bbb !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-      }
-      .sanskrit {
-        background: #f8f6f0 !important;
-        color: #000 !important;
-        border-left-color: #7c5800 !important;
-      }
-      .block-label, .verse-badge, h1, .eyebrow, .speaker, .overview-card h3 { color: #5c3f00 !important; }
-      .bhavarth, .subtitle, .overview-card p { color: #333 !important; background: transparent !important; }
-    }
-
-    @media (max-width: 600px) {
-      .verse-card { padding: 16px; }
-      .sanskrit { font-size: 1.12rem; padding: 12px 14px; }
+      header, .controls, .copy-btn, .toast { display: none !important; }
+      body { background: #fff; color: #000; }
+      .hero, .verse { background: #fff; color: #000; border: 1px solid #999; }
+      .sanskrit { background: #f5f5f5; color: #000; }
     }
   </style>
 </head>
 <body>
-  <div id="progressBar" class="progress-bar"></div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-om">ॐ</span>
-        <span>Bhaktirangam · गीता पुस्तकालय</span>
-      </a>
-      <nav class="nav-links" aria-label="अध्याय नेविगेशन">
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">Bhaktirangam · गीता पुस्तकालय</a>
+      <nav class="nav-links">
         <a href="index.html">मुखपृष्ठ</a>
         <a href="geeta.html">गीता सूची</a>
         <a href="adhyay16.html">← अध्याय 16</a>
@@ -546,124 +171,162 @@
     </div>
   </header>
 
-  <main class="container">
+  <main>
     <section class="hero">
-      <div class="hero-om">ॐ</div>
-      <div class="eyebrow">श्रीमद्भगवद्गीता · सप्तदशोऽध्यायः · कुल 28 श्लोक</div>
       <h1>अध्याय 17: श्रद्धात्रयविभागयोग</h1>
-      <p class="subtitle">Shraddhatraya Vibhaga Yoga — सात्त्विक, राजसिक एवं तामसिक श्रद्धा, आहार, यज्ञ, तप, दान तथा ‘ॐ तत् सत्’ की व्याख्या</p>
-      <div class="summary-box">
-        <strong>अध्याय सार:</strong> अर्जुन के प्रश्न पर भगवान् श्रीकृष्ण स्पष्ट करते हैं कि प्रत्येक मनुष्य की श्रद्धा उसके अन्तःकरण के गुणों के अनुसार <strong>सात्त्विकी, राजसी और तामसी</strong> — तीन प्रकार की होती है। इसी त्रिगुण आधार पर भोजन (आहार), यज्ञ, शारीरिक-वाचिक-मानसिक तप और दान के भेद बताए गए हैं। अध्याय के अन्त में <strong>‘ॐ तत् सत्’</strong> के त्रिवेद निर्देश द्वारा हर शुभ कर्म को परमात्मा से जोड़ने तथा श्रद्धा के बिना किए गए कर्म की निष्फलता का उपदेश दिया गया है।
+      <p>श्रीमद्भगवद्गीता · सप्तदशोऽध्यायः (28 श्लोक)</p>
+      <div class="summary">
+        <strong>सार:</strong> सात्त्विकी, राजसी और तामसी श्रद्धा के अनुसार आहार, यज्ञ, तप, दान और ‘ॐ तत् सत्’ का विवेचन।
       </div>
     </section>
 
-    <section class="overview-grid" aria-label="मुख्य विषय">
-      <div class="overview-card">
-        <h3>श्रद्धा का स्वरूप (1–6)</h3>
-        <p>सात्त्विकी, राजसी और तामसी श्रद्धा तथा शास्त्र-विरुद्ध घोर तप का विवेक।</p>
-      </div>
-      <div class="overview-card">
-        <h3>आहार एवं यज्ञ (7–13)</h3>
-        <p>तीनों गुणों के अनुसार भोजन की प्रवृत्ति और निष्काम, सकाम व श्रद्धाहीन यज्ञ।</p>
-      </div>
-      <div class="overview-card">
-        <h3>तप एवं दान (14–22)</h3>
-        <p>शारीरिक, वाचिक, मानसिक तप तथा देश-काल-पात्र अनुसार दान के तीन भेद।</p>
-      </div>
-      <div class="overview-card">
-        <h3>ॐ तत् सत् (23–28)</h3>
-        <p>परब्रह्म के त्रिविध नाम-स्मरण से कर्मों की शुद्धि और श्रद्धा का महत्व।</p>
-      </div>
-    </section>
-
-    <section class="toolbar" aria-label="खोज और नियंत्रण">
-      <div id="topicBar" class="topic-bar">
-        <button class="chip active" type="button" data-topic="all">सभी (1–28)</button>
-        <button class="chip" type="button" data-topic="श्रद्धा">श्रद्धा (1–6)</button>
-        <button class="chip" type="button" data-topic="आहार">आहार (7–10)</button>
-        <button class="chip" type="button" data-topic="यज्ञ">यज्ञ (11–13)</button>
-        <button class="chip" type="button" data-topic="तप">तप (14–19)</button>
-        <button class="chip" type="button" data-topic="दान">दान (20–22)</button>
-        <button class="chip" type="button" data-topic="ॐ तत् सत्">ॐ तत् सत् (23–28)</button>
-      </div>
-      <div class="controls-row">
-        <input id="searchInput" class="search-input" type="search" placeholder="श्लोक संख्या, संस्कृत शब्द, हिन्दी अर्थ या भावार्थ खोजें..." />
-        <button id="toggleMeaningBtn" class="btn" type="button">अर्थ छुपाएँ</button>
-        <button id="fontMinusBtn" class="btn" type="button" title="फ़ॉन्ट छोटा करें">A-</button>
-        <button id="fontPlusBtn" class="btn" type="button" title="फ़ॉन्ट बड़ा करें">A+</button>
-        <button id="printBtn" class="btn" type="button">प्रिंट / PDF</button>
-      </div>
-    </section>
-
-    <div id="resultCount" class="result-count">कुल 28 श्लोक प्रदर्शित</div>
-
-    <section id="versesContainer" class="verses"></section>
-
-    <div class="chapter-footer">
-      <a class="footer-link" href="adhyay16.html">← अध्याय 16: दैवासुरसम्पद्विभागयोग</a>
-      <a class="footer-link" href="adhyay18.html">अध्याय 18: मोक्षसंन्यासयोग →</a>
+    <div class="controls" id="filterBar">
+      <button type="button" class="active" data-topic="all">सभी (1–28)</button>
+      <button type="button" data-topic="श्रद्धा">श्रद्धा (1–6)</button>
+      <button type="button" data-topic="आहार">आहार (7–10)</button>
+      <button type="button" data-topic="यज्ञ">यज्ञ (11–13)</button>
+      <button type="button" data-topic="तप">तप (14–19)</button>
+      <button type="button" data-topic="दान">दान (20–22)</button>
+      <button type="button" data-topic="ॐ तत् सत्">ॐ तत् सत् (23–28)</button>
     </div>
 
-    <footer class="brand-footer">
-      Bhaktirangam · Global Sanatan Digital Library — श्रीमद्भगवद्गीता, अध्याय 17
-    </footer>
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="श्लोक संख्या, संस्कृत, अर्थ या भावार्थ खोजें..." />
+      <button id="toggleBtn" type="button">अर्थ छुपाएँ</button>
+      <button id="printBtn" type="button">प्रिंट / PDF</button>
+    </div>
+
+    <div id="count" class="count"></div>
+    <div id="list"></div>
   </main>
 
-  <button id="topBtn" class="top-btn" type="button" title="ऊपर जाएँ">↑</button>
-  <div id="toast" class="toast">श्लोक कॉपी हो गया</div>
+  <div id="toast" class="toast">कॉपी हो गया</div>
 
   <script>
-    const verses = [
-      {
-        num: 1,
-        speaker: "अर्जुन उवाच।",
-        topic: "श्रद्धा",
-        sanskrit: "ये शास्त्रविधिमुत्सृज्य यजन्ते श्रद्धयान्विताः।\nतेषां निष्ठा तु का कृष्ण सत्त्वमाहो रजस्तमः ॥ १ ॥",
-        hindi: "अर्जुन बोले — हे कृष्ण! जो लोग शास्त्र की विधि को छोड़कर केवल श्रद्धा से युक्त होकर पूजन करते हैं, उनकी स्थिति क्या होती है — सात्त्विकी, राजसी या तामसी?",
-        bhavarth: "जहाँ विधि का पूर्ण ज्ञान न हो किन्तु हृदय में श्रद्धा हो, ऐसे साधक की मानसिक अवस्था किस गुण में मानी जाए — अर्जुन का यही व्यावहारिक प्रश्न इस अध्याय का आरम्भ है।"
-      },
-      {
-        num: 2,
-        speaker: "श्रीभगवानुवाच।",
-        topic: "श्रद्धा",
-        sanskrit: "त्रिविधा भवति श्रद्धा देहिनां सा स्वभावजा।\nसात्त्विकी राजसी चैव तामसी चेति तां शृणु ॥ २ ॥",
-        hindi: "श्रीभगवान् बोले — देहधारियों की वह स्वभाव से उत्पन्न श्रद्धा तीन प्रकार की होती है: सात्त्विकी, राजसी और तामसी। अब उसके विषय में सुनो।",
-        bhavarth: "प्रत्येक मनुष्य में किसी न किसी प्रकार की श्रद्धा होती है, और वह उसके पूर्व संस्कारों तथा वर्तमान अन्तःकरण के गुणों के अनुसार रूप लेती है।"
-      },
-      {
-        num: 3,
-        speaker: "",
-        topic: "श्रद्धा",
-        sanskrit: "सत्त्वानुरूपा सर्वस्य श्रद्धा भवति भारत।\nश्रद्धामयोऽयं पुरुषो यो यच्छ्रद्धः स एव सः ॥ ३ ॥",
-        hindi: "हे भारत! सबकी श्रद्धा उनके अन्तःकरण के अनुरूप होती है। यह पुरुष श्रद्धामय है; जिसकी जैसी श्रद्धा होती है, वह स्वयं वैसा ही होता है।",
-        bhavarth: "हम जिनके प्रति विश्वास और आदर रखते हैं, हमारे विचार और आचरण धीरे-धीरे उसी के अनुरूप ढल जाते हैं। यही इस श्लोक का केन्द्रीय संदेश है।"
-      },
-      {
-        num: 4,
-        speaker: "",
-        topic: "श्रद्धा",
-        sanskrit: "यजन्ते सात्त्विका देवान्यक्षरक्षांसि राजसाः।\nप्रेतान्भूतगणांश्चान्ये यजन्ते तामसा जनाः ॥ ४ ॥",
-        hindi: "सात्त्विक स्वभाव वाले लोग देवताओं को पूजते हैं, राजसिक लोग यक्ष और राक्षसों को, तथा अन्य तामसिक लोग प्रेतों और भूतगणों को पूजते हैं।",
-        bhavarth: "उपासना के इष्ट और लक्ष्य का चुनाव व्यक्ति के भीतरी गुण-स्तर और उद्देश्य को स्पष्ट कर देता है।"
-      },
-      {
-        num: 5,
-        speaker: "",
-        topic: "श्रद्धा",
-        sanskrit: "अशास्त्रविहितं घोरं तप्यन्ते ये तपो जनाः।\nदम्भाहङ्कारसंयुक्ताः कामरागबलान्विताः ॥ ५ ॥",
-        hindi: "जो लोग शास्त्र-विधि के विरुद्ध घोर तप करते हैं तथा दम्भ, अहंकार, कामना, आसक्ति और बल के अभिमान से युक्त होते हैं—",
-        bhavarth: "स्वयं को कष्ट देकर दिखावा करना या कामना की पूर्ति के लिए हठपूर्वक कठोर नियम अपनाना सच्ची साधना नहीं है।"
-      },
-      {
-        num: 6,
-        speaker: "",
-        topic: "श्रद्धा",
-        sanskrit: "कर्षयन्तः शरीरस्थं भूतग्राममचेतसः।\nमां चैवान्तःशरीरस्थं तान्विद्ध्यासुरनिश्चयान् ॥ ६ ॥",
-        hindi: "शरीर में स्थित पाँचों भूतों और शरीर के भीतर स्थित मुझ परमात्मा को कृश (पीड़ित) करने वाले उन अज्ञानियों को तू आसुर निश्चय वाला जान।",
-        bhavarth: "शरीर परमात्मा का दिया हुआ साधन है; अनावश्यक पीड़ा देकर उसे दुर्बल करना आत्मिक उन्नति के विपरीत है।"
-      },
-      {
-        num: 7,
-        speaker: "",
-        topic: "आहार",
-        sanskrit: "आहारस्त्वपि सर्वस्य त्रिविधो भवति प्रियः।\nयज्ञस्तपस्तथा दानं
+    (function () {
+      const verses = [
+        [1, "श्रद्धा", "अर्जुन उवाच।\nये शास्त्रविधिमुत्सृज्य यजन्ते श्रद्धयान्विताः।\nतेषां निष्ठा तु का कृष्ण सत्त्वमाहो रजस्तमः ॥", "जो शास्त्र-विधि छोड़कर श्रद्धा से पूजन करते हैं, उनकी स्थिति क्या है — सात्त्विकी, राजसी या तामसी?", "विधि के बिना भी सच्ची श्रद्धा का स्वरूप जानने की जिज्ञासा।"],
+        [2, "श्रद्धा", "श्रीभगवानुवाच।\nत्रिविधा भवति श्रद्धा देहिनां सा स्वभावजा।\nसात्त्विकी राजसी चैव तामसी चेति तां शृणु ॥", "देहधारियों की स्वभावजन्य श्रद्धा तीन प्रकार की होती है: सात्त्विकी, राजसी और तामसी।", "श्रद्धा अन्तःकरण के गुणों से आकार लेती है।"],
+        [3, "श्रद्धा", "सत्त्वानुरूपा सर्वस्य श्रद्धा भवति भारत।\nश्रद्धामयोऽयं पुरुषो यो यच्छ्रद्धः स एव सः ॥", "सबकी श्रद्धा उनके अन्तःकरण के अनुरूप होती है; जिसकी जैसी श्रद्धा है, वह वैसा ही है।", "आन्तरिक विश्वास ही व्यक्तित्व की पहचान है।"],
+        [4, "श्रद्धा", "यजन्ते सात्त्विका देवान्यक्षरक्षांसि राजसाः।\nप्रेतान्भूतगणांश्चान्ये यजन्ते तामसा जनाः ॥", "सात्त्विक देवताओं को, राजस यक्ष-राक्षसों को और तामस भूत-प्रेतादि को पूजते हैं।", "उपासना का लक्ष्य चेतना का स्तर दिखाता है।"],
+        [5, "श्रद्धा", "अशास्त्रविहितं घोरं तप्यन्ते ये तपो जनाः।\nदम्भाहङ्कारसंयुक्ताः कामरागबलान्विताः ॥", "जो दम्भ, अहंकार और कामना के साथ शास्त्र-विरुद्ध घोर तप करते हैं—", "दिखावे का कठोर तप शुद्धि नहीं देता।"],
+        [6, "श्रद्धा", "कर्षयन्तः शरीरस्थं भूतग्राममचेतसः।\nमां चैवान्तःशरीरस्थं तान्विद्ध्यासुरनिश्चयान् ॥", "शरीर और भीतर स्थित परमात्मा को कृश करने वाले अज्ञानियों को आसुरी निश्चय वाला जानो।", "शरीर की अनावश्यक पीड़ा मोह है।"],
+        [7, "आहार", "आहारस्त्वपि सर्वस्य त्रिविधो भवति प्रियः।\nयज्ञस्तपस्तथा दानं तेषां भेदमिमं शृणु ॥", "आहार, यज्ञ, तप और दान — सबके तीन-तीन भेद हैं।", "दैनिक जीवन भी त्रिगुण से प्रभावित है।"],
+        [8, "आहार", "आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः।\nरस्याः स्निग्धाः स्थिरा हृद्या आहाराः सात्त्विकप्रियाः ॥", "आयु, बल, आरोग्य और सुख बढ़ाने वाला रसयुक्त, स्थिर व प्रिय भोजन सात्त्विक है।", "सन्तुलित आहार मन को शान्त रखता है।"],
+        [9, "आहार", "कट्वम्ललवणात्युष्णतीक्ष्णरूक्षविदाहिनः।\nआहारा राजसस्येष्टा दुःखशोकामयप्रदाः ॥", "अत्यधिक खट्टा, तीखा, नमकीन, गरम या रूखा भोजन राजस है; यह दुःख व रोग देता है।", "उत्तेजक भोजन चंचलता बढ़ाता है।"],
+        [10, "आहार", "यातयामं गतरसं पूति पर्युषितं च यत्।\nउच्छिष्टमपि चामेध्यं भोजनं तामसप्रियम् ॥", "बासी, रसहीन, दुर्गन्धयुक्त, जूठा और अपवित्र भोजन तामस है।", "अशुद्ध भोजन आलस्य लाता है।"],
+        [11, "यज्ञ", "अफलाकाङ्क्षिभिर्यज्ञो विधिदृष्टो य इज्यते।\nयष्टव्यमेवेति मनः समाधाय स सात्त्विकः ॥", "फल-कामना के बिना, कर्तव्य-भाव से विधिपूर्वक किया गया यज्ञ सात्त्विक है।", "निष्काम कर्तव्य ही सच्चा यज्ञ है।"],
+        [12, "यज्ञ", "अभिसन्धाय तु फलं दम्भार्थमपि चैव यत्।\nइज्यते भरतश्रेष्ठ तं यज्ञं विद्धि राजसम् ॥", "फल की इच्छा या दिखावे के लिए किया गया यज्ञ राजस है।", "प्रचार की अपेक्षा पवित्रता घटाती है।"],
+        [13, "यज्ञ", "विधिहीनमसृष्टान्नं मन्त्रहीनमदक्षिणम्।\nश्रद्धाविरहितं यज्ञं तामसं परिचक्षते ॥", "विधि, अन्नदान, मन्त्र, दक्षिणा और श्रद्धा के बिना किया गया यज्ञ तामस है।", "श्रद्धाहीन कर्म औपचारिकता है।"],
+        [14, "तप", "देवद्विजगुरुप्राज्ञपूजनं शौचमार्जवम्।\nब्रह्मचर्यमहिंसा च शारीरं तप उच्यते ॥", "पूजन, शुचिता, सरलता, ब्रह्मचर्य और अहिंसा — यह शारीरिक तप है।", "सदाचार शरीर का तप है।"],
+        [15, "तप", "अनुद्वेगकरं वाक्यं सत्यं प्रियहितं च यत्।\nस्वाध्यायाभ्यसनं चैव वाङ्मयं तप उच्यते ॥", "सत्य, प्रिय, हितकारी, उद्वेग-रहित वाणी और स्वाध्याय — यह वाचिक तप है।", "संयमित वाणी ही तपस्या है।"],
+        [16, "तप", "मनःप्रसादः सौम्यत्वं मौनमात्मविनिग्रहः।\nभावसंशुद्धिरित्येतत्तपो मानसमुच्यते ॥", "मन की प्रसन्नता, सौम्यता, मौन, आत्मसंयम और भाव-शुद्धि — यह मानसिक तप है।", "भीतर की शान्ति मन का तप है।"],
+        [17, "तप", "श्रद्धया परया तप्तं तपस्तत्त्रिविधं नरैः।\nअफलाकाङ्क्षिभिर्युक्तैः सात्त्विकं परिचक्षते ॥", "निष्काम भाव और परम श्रद्धा से किया गया तीनों तपों का समूह सात्त्विक है।", "तन-मन-वाणी का समन्वय ही साधना है।"],
+        [18, "तप", "सत्कारमानपूजार्थं तपो दम्भेन चैव यत्।\nक्रियते तदिह प्रोक्तं राजसं चलमध्रुवम् ॥", "मान, सत्कार और दम्भ के लिए किया गया तप राजस व अस्थिर फल वाला है।", "प्रसिद्धि के लिए किया तप क्षणिक है।"],
+        [19, "तप", "मूढग्राहेणात्मनो यत्पीडया क्रियते तपः।\nपरस्योत्सादनार्थं वा तत्तामसमुदाहृतम् ॥", "हठ से स्वयं को कष्ट देने या दूसरों को हानि पहुँचाने वाला तप तामस है।", "करुणाहीन हठ साधना नहीं है।"],
+        [20, "दान", "दातव्यमिति यद्दानं दीयतेऽनुपकारिणे।\nदेशे काले च पात्रे च तद्दानं सात्त्विकं स्मृतम् ॥", "कर्तव्य-भाव से, बिना अपेक्षा के, उचित देश-काल व सुपात्र को दिया दान सात्त्विक है।", "सच्चा दान अहंकार से मुक्त है।"],
+        [21, "दान", "यत्तु प्रत्युपकारार्थं फलमुद्दिश्य वा पुनः।\nदीयते च परिक्लिष्टं तद्दानं राजसं स्मृतम् ॥", "प्रतिदान, फल-इच्छा या खिन्न मन से दिया गया दान राजस है।", "मलाल के साथ दिया दान आनन्द नहीं देता।"],
+        [22, "दान", "अदेशकाले यद्दानमपात्रेभ्यश्च दीयते।\nअसत्कृतमवज्ञातं तत्तामसमुदाहृतम् ॥", "असमय, अस्थान, अयोग्य पात्र को तिरस्कारपूर्वक दिया दान तामस है।", "दान में विवेक व सम्मान जरूरी हैं।"],
+        [23, "ॐ तत् सत्", "ॐ तत्सदिति निर्देशो ब्रह्मणस्त्रिविधः स्मृतः।\nब्राह्मणास्तेन वेदाश्च यज्ञाश्च विहिताः पुरा ॥", "‘ॐ तत् सत्’ — यह परब्रह्म का त्रिविध नाम-निर्देश प्राचीन यज्ञों का आधार है।", "ये तीन शब्द कर्म को पूर्णता देते हैं।"],
+        [24, "ॐ तत् सत्", "तस्मादोमित्युदाहृत्य यज्ञदानतपःक्रियाः।\nप्रवर्तन्ते विधानोक्ताः सततं ब्रह्मवादिनाम् ॥", "शास्त्र-विहित यज्ञ, दान और तप सदा ‘ॐ’ का उच्चारण करके आरम्भ होते हैं।", "‘ॐ’ से आरम्भ चित्त को एकाग्र करता है।"],
+        [25, "ॐ तत् सत्", "तदित्यनभिसन्धाय फलं यज्ञतपःक्रियाः।\nदानक्रियाश्च विविधाः क्रियन्ते मोक्षकाङ्क्षिभिः ॥", "फल-कामना के बिना मोक्षार्थी पुरुष ‘तत्’ कहकर कर्म करते हैं।", "सब कुछ परमात्मा को अर्पित करने का भाव।"],
+        [26, "ॐ तत् सत्", "सद्भावे साधुभावे च सदित्येतत्प्रयुज्यते।\nप्रशस्ते कर्मणि तथा सच्छब्दः पार्थ युज्यते ॥", "सत्य-भाव, श्रेष्ठता और प्रशंसनीय शुभ कर्म के लिए ‘सत्’ शब्द प्रयुक्त होता है।", "सत्त्व और लोक-कल्याण का बोध।"],
+        [27, "ॐ तत् सत्", "यज्ञे तपसि दाने च स्थितिः सदिति चोच्यते।\nकर्म चैव तदर्थीयं सदित्येवाभिधीयते ॥", "यज्ञ, तप, दान में स्थिरता और परमात्मा के निमित्त कर्म ‘सत्’ कहलाते हैं।", "निरन्तर निष्ठा कर्म को ऊँचा उठाती है।"],
+        [28, "ॐ तत् सत्", "अश्रद्धया हुतं दत्तं तपस्तप्तं कृतं च यत्।\nअसदित्युच्यते पार्थ न च तत्प्रेत्य नो इह ॥", "बिना श्रद्धा के किया गया हवन, दान, तप या कर्म ‘असत्’ है; उसका फल नहीं होता।", "श्रद्धा ही कर्म को सार्थक बनाती है।"]
+      ];
+
+      const listEl = document.getElementById("list");
+      const countEl = document.getElementById("count");
+      const searchEl = document.getElementById("searchInput");
+      const toggleBtn = document.getElementById("toggleBtn");
+      const printBtn = document.getElementById("printBtn");
+      const filterBar = document.getElementById("filterBar");
+      const toastEl = document.getElementById("toast");
+
+      let topic = "all";
+      let showMeaning = true;
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 1600);
+      }
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const items = verses.filter(([num, t, sa, hi, bh]) => {
+          const okTopic = topic === "all" || t === topic;
+          const okText = !q || String(num).includes(q) || t.toLowerCase().includes(q) || sa.toLowerCase().includes(q) || hi.toLowerCase().includes(q) || bh.toLowerCase().includes(q);
+          return okTopic && okText;
+        });
+
+        countEl.textContent = `कुल ${items.length} श्लोक`;
+        if (!items.length) {
+          listEl.innerHTML = `<div class="verse">कोई श्लोक नहीं मिला।</div>`;
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (const [num, t, sa, hi, bh] of items) {
+          const card = document.createElement("article");
+          card.className = "verse";
+
+          const top = document.createElement("div");
+          top.className = "verse-top";
+
+          const left = document.createElement("div");
+          left.innerHTML = `<span class="num">श्लोक ${num}</span><span class="tag">${t}</span>`;
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "copy-btn";
+          copyBtn.textContent = "कॉपी करें";
+          copyBtn.addEventListener("click", () => {
+            const txt = `गीता 17.${num}\n${sa}\nअर्थ: ${hi}\nभावार्थ: ${bh}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(txt).catch(() => {});
+            }
+            toast(`श्लोक ${num} कॉपी हो गया`);
+          });
+
+          top.appendChild(left);
+          top.appendChild(copyBtn);
+
+          const saEl = document.createElement("div");
+          saEl.className = "sanskrit";
+          saEl.textContent = sa;
+
+          const meaningEl = document.createElement("div");
+          if (!showMeaning) meaningEl.className = "hidden";
+          meaningEl.innerHTML = `<div class="label">हिन्दी अर्थ</div><div>${hi}</div><div class="label">भावार्थ</div><div class="bhavarth">${bh}</div>`;
+
+          card.appendChild(top);
+          card.appendChild(saEl);
+          card.appendChild(meaningEl);
+          frag.appendChild(card);
+        }
+        listEl.replaceChildren(frag);
+      }
+
+      filterBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-topic]");
+        if (!btn) return;
+        topic = btn.getAttribute("data-topic");
+        filterBar.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
+
+      searchEl.addEventListener("input", render);
+      toggleBtn.addEventListener("click", () => {
+        showMeaning = !showMeaning;
+        toggleBtn.textContent = showMeaning ? "अर्थ छुपाएँ" : "अर्थ दिखाएँ";
+        render();
+      });
+      printBtn.addEventListener("click", () => window.print());
+
+      render();
+    })();
+  </script>
+</body>
+</html>
+
