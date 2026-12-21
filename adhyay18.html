@@ -4,165 +4,538 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>श्रीमद्भगवद्गीता — अध्याय 18: मोक्षसंन्यासयोग | Bhaktirangam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #071124;
-      --bg2: #0f2042;
-      --card: #132852;
+      --bg-deep: #050d1d;
+      --bg-navy: #0a1730;
+      --bg-card: #102246;
+      --bg-card-hover: #142a56;
       --gold: #e6be6a;
-      --gold2: #f6e2b3;
-      --text: #f5f0e6;
-      --muted: #b9c5d9;
-      --border: rgba(230, 190, 106, 0.32);
+      --gold-light: #f6e2b3;
+      --gold-dim: rgba(230, 190, 106, 0.28);
+      --gold-glow: rgba(230, 190, 106, 0.14);
+      --text-main: #f5f0e6;
+      --text-muted: #b9c5d9;
+      --accent-teal: #5eead4;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --sanskrit-size: 1.28rem;
+      --body-size: 1rem;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: "Noto Sans Devanagari", "Mangal", "Nirmala UI", system-ui, sans-serif;
-      background: linear-gradient(180deg, var(--bg), var(--bg2));
-      color: var(--text);
-      line-height: 1.78;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background:
+        radial-gradient(ellipse at top center, rgba(230, 190, 106, 0.12), transparent 52%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-navy) 100%);
+      color: var(--text-main);
       min-height: 100vh;
+      line-height: 1.8;
     }
-    header {
+
+    /* Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #b88a2a, var(--gold), var(--gold-light));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(7, 17, 36, 0.94);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      z-index: 50;
+      background: rgba(5, 13, 29, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-dim);
     }
-    .nav-wrap {
-      max-width: 1000px;
+
+    .topbar-inner {
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 10px;
-    }
-    .brand { color: var(--gold); font-weight: 700; text-decoration: none; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .nav-links a {
-      color: var(--text);
       text-decoration: none;
-      font-size: 0.9rem;
-      padding: 6px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      color: var(--gold);
+      font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
     }
-    main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 64px; }
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 18px;
+
+    .brand-om {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      background: var(--gold-glow);
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.05rem;
+      color: var(--gold-light);
     }
-    .hero h1 { color: var(--gold2); font-size: 1.85rem; margin-bottom: 6px; }
-    .hero p { color: var(--muted); margin-bottom: 12px; }
-    .summary {
-      background: rgba(7, 17, 36, 0.55);
-      border-left: 4px solid var(--gold);
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-size: 0.96rem;
-    }
-    .controls {
+
+    .nav-links {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
     }
-    .controls input {
-      flex: 1 1 240px;
-      padding: 10px 12px;
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 6px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #071124;
-      color: var(--text);
+      border: 1px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.03);
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: var(--gold-glow);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 18px 72px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      background: linear-gradient(160deg, rgba(230, 190, 106, 0.12), rgba(16, 34, 70, 0.96));
+      border: 1px solid var(--gold-dim);
+      border-radius: 20px;
+      padding: 36px 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-om {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 10px;
+      text-shadow: 0 0 18px rgba(230, 190, 106, 0.35);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 760px;
+      margin: 0 auto 20px;
+    }
+
+    .summary-box {
+      text-align: left;
+      background: rgba(5, 13, 29, 0.65);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .summary-box strong { color: var(--gold-light); }
+
+    /* Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .overview-card {
+      background: rgba(16, 34, 70, 0.72);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .overview-card h3 {
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .overview-card p {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    /* Controls Panel */
+    .toolbar {
+      background: rgba(10, 23, 48, 0.88);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .topic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      color: var(--text-main);
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      border-color: var(--gold);
+      background: var(--gold-glow);
+    }
+
+    .chip.active {
+      background: var(--gold);
+      color: #050d1d;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-dim);
+      background: var(--bg-deep);
+      color: var(--text-main);
       font-size: 0.95rem;
       font-family: inherit;
     }
-    button {
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .btn {
+      color: var(--text-main);
+      font-size: 0.86rem;
       padding: 9px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(230, 190, 106, 0.14);
-      color: var(--gold2);
+      border-radius: 9px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.04);
       cursor: pointer;
-      font-size: 0.9rem;
+      transition: 0.2s ease;
       font-family: inherit;
     }
-    button.active {
-      background: var(--gold);
-      color: #071124;
-      font-weight: 700;
+
+    .btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: var(--gold-glow);
     }
-    .count { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
-    .verse {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
+
+    .result-count {
+      font-size: 0.86rem;
+      color: var(--text-muted);
       margin-bottom: 14px;
     }
-    .verse-top {
+
+    /* Verse Cards */
+    .verses {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .verse-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .verse-card:hover {
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+    }
+
+    .verse-header {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
       border-bottom: 1px solid rgba(230, 190, 106, 0.18);
     }
-    .num { color: var(--gold); font-weight: 700; }
-    .tag {
-      font-size: 0.8rem;
-      padding: 2px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--gold2);
-      margin-left: 8px;
+
+    .verse-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
+
+    .verse-badge {
+      background: var(--gold-glow);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .verse-topic {
+      font-size: 0.8rem;
+      color: var(--accent-teal);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      background: rgba(94, 234, 212, 0.08);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .speaker {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
     .sanskrit {
-      font-size: 1.22rem;
-      color: #fff7e0;
-      white-space: pre-line;
-      background: rgba(7, 17, 36, 0.45);
+      font-family: 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif;
+      font-size: var(--sanskrit-size);
+      line-height: 1.85;
+      color: #fff8e7;
+      background: rgba(5, 13, 29, 0.45);
       border-left: 3px solid var(--gold);
-      padding: 12px 14px;
       border-radius: 8px;
+      padding: 14px 18px;
+      white-space: pre-line;
+      margin-bottom: 16px;
+    }
+
+    .meaning-section.hidden {
+      display: none;
+    }
+
+    .block {
       margin-bottom: 12px;
     }
-    .hidden { display: none; }
-    .label { color: var(--gold); font-weight: 700; font-size: 0.9rem; margin-top: 8px; }
-    .bhavarth { color: var(--muted); }
+
+    .block:last-child { margin-bottom: 0; }
+
+    .block-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .hindi-meaning {
+      font-size: var(--body-size);
+      color: var(--text-main);
+    }
+
+    .bhavarth {
+      font-size: calc(var(--body-size) - 0.04rem);
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+
+    .copy-btn {
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-dim);
+      background: var(--gold-glow);
+      color: var(--gold-light);
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--gold);
+      color: #050d1d;
+    }
+
+    /* Footer Navigation */
+    .chapter-footer {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--gold-dim);
+    }
+
+    .footer-link {
+      text-decoration: none;
+      color: var(--gold-light);
+      border: 1px solid var(--gold-dim);
+      background: rgba(16, 34, 70, 0.8);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .footer-link:hover {
+      border-color: var(--gold);
+      background: var(--gold-glow);
+    }
+
+    .brand-footer {
+      text-align: center;
+      margin-top: 26px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      bottom: 24px;
+      right: 24px;
       background: var(--gold);
-      color: #071124;
+      color: #050d1d;
       font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 8px;
-      display: none;
-      z-index: 50;
+      padding: 10px 18px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.25s ease;
+      pointer-events: none;
+      z-index: 100;
     }
-    .toast.show { display: block; }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Back to Top */
+    .top-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      background: rgba(10, 23, 48, 0.92);
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+    }
+
+    .top-btn.show { display: flex; }
+
+    /* Print Styling */
     @media print {
-      header, .controls, .copy-btn, .toast { display: none !important; }
-      body { background: #fff; color: #000; }
-      .hero, .verse { background: #fff; color: #000; border: 1px solid #999; }
-      .sanskrit { background: #f5f5f5; color: #000; }
+      .progress-bar, .topbar, .toolbar, .copy-btn, .toast, .top-btn, .chapter-footer { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .hero, .verse-card, .overview-card {
+        background: #fff !important;
+        color: #111 !important;
+        border: 1px solid #bbb !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .sanskrit {
+        background: #f8f6f0 !important;
+        color: #000 !important;
+        border-left-color: #7c5800 !important;
+      }
+      .block-label, .verse-badge, h1, .eyebrow, .speaker, .overview-card h3 { color: #5c3f00 !important; }
+      .bhavarth, .subtitle, .overview-card p { color: #333 !important; background: transparent !important; }
+    }
+
+    @media (max-width: 600px) {
+      .verse-card { padding: 16px; }
+      .sanskrit { font-size: 1.12rem; padding: 12px 14px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="index.html">Bhaktirangam · गीता पुस्तकालय</a>
-      <nav class="nav-links">
+  <div id="progressBar" class="progress-bar"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-om">ॐ</span>
+        <span>Bhaktirangam · गीता पुस्तकालय</span>
+      </a>
+      <nav class="nav-links" aria-label="अध्याय नेविगेशन">
         <a href="index.html">मुखपृष्ठ</a>
         <a href="geeta.html">गीता सूची</a>
         <a href="adhyay17.html">← अध्याय 17</a>
@@ -171,96 +544,80 @@
     </div>
   </header>
 
-  <main>
+  <main class="container">
     <section class="hero">
+      <div class="hero-om">ॐ</div>
+      <div class="eyebrow">श्रीमद्भगवद्गीता · अष्टादशोऽध्यायः · कुल 78 श्लोक</div>
       <h1>अध्याय 18: मोक्षसंन्यासयोग</h1>
-      <p>श्रीमद्भगवद्गीता · अष्टादशोऽध्यायः (78 श्लोक)</p>
-      <div class="summary">
-        <strong>सार:</strong> संन्यास और त्याग का विवेक, कर्म के पाँच कारण, त्रिगुण अनुसार ज्ञान-कर्म-कर्ता-बुद्धि-धृति-सुख, स्वधर्म, परा भक्ति, शरणागति (‘सर्वधर्मान् परित्यज्य’) और गीता का उपसंहार।
+      <p class="subtitle">Moksha Sannyasa Yoga — संन्यास व त्याग का विवेक, त्रिगुण सिद्धान्त, स्वधर्म, परा भक्ति, शरणागति तथा गीता का उपसंहार</p>
+      <div class="summary-box">
+        <strong>अध्याय सार:</strong> श्रीमद्भगवद्गीता के इस अन्तिम अध्याय में सम्पूर्ण गीता-दर्शन का सार समाहित है। भगवान् श्रीकृष्ण <strong>संन्यास</strong> (काम्य कर्मों का त्याग) और <strong>त्याग</strong> (कर्मफल की आसक्ति का त्याग) का स्पष्ट भेद बताते हैं। इसके बाद कर्म के पाँच कारण, त्रिगुण के अनुसार ज्ञान-कर्म-कर्ता-बुद्धि-धृति-सुख, स्वभावजन्य स्वधर्म, परा भक्ति तथा प्रसिद्ध <strong>‘सर्वधर्मान् परित्यज्य’</strong> शरणागति के साथ अर्जुन के मोह-नाश और विजय के उद्घोष से यह दिव्य ग्रन्थ पूर्ण होता है।
       </div>
     </section>
 
-    <div class="controls" id="filterBar">
-      <button type="button" class="active" data-topic="all">सभी (1–78)</button>
-      <button type="button" data-topic="संन्यास-त्याग">संन्यास-त्याग (1–12)</button>
-      <button type="button" data-topic="कर्म कारण">कर्म कारण (13–18)</button>
-      <button type="button" data-topic="त्रिगुण">त्रिगुण विवेचन (19–40)</button>
-      <button type="button" data-topic="स्वधर्म">स्वधर्म (41–48)</button>
-      <button type="button" data-topic="ज्ञान-भक्ति">ज्ञान व भक्ति (49–55)</button>
-      <button type="button" data-topic="शरणागति">शरणागति व उपसंहार (56–78)</button>
+    <section class="overview-grid" aria-label="मुख्य विषय">
+      <div class="overview-card">
+        <h3>संन्यास और त्याग (1–12)</h3>
+        <p>काम्य कर्म-त्याग, फल-त्याग और सात्त्विक-राजसिक-तामसिक त्याग का विवेक।</p>
+      </div>
+      <div class="overview-card">
+        <h3>कर्म के पाँच कारण (13–18)</h3>
+        <p>अधिष्ठान, कर्ता, करण, चेष्टा और दैव — कर्तृत्व के अहंकार का निवारण।</p>
+      </div>
+      <div class="overview-card">
+        <h3>त्रिगुण विवेचन (19–40)</h3>
+        <p>गुणों के अनुसार ज्ञान, कर्म, कर्ता, बुद्धि, धृति और सुख के भेद।</p>
+      </div>
+      <div class="overview-card">
+        <h3>स्वधर्म, भक्ति व शरणागति (41–78)</h3>
+        <p>स्वधर्म-निष्ठा, परा भक्ति, ‘सर्वधर्मान् परित्यज्य’ और गीता का उपसंहार।</p>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="खोज और नियंत्रण">
+      <div id="topicBar" class="topic-bar">
+        <button class="chip active" type="button" data-topic="all">सभी (1–78)</button>
+        <button class="chip" type="button" data-topic="संन्यास-त्याग">संन्यास-त्याग (1–12)</button>
+        <button class="chip" type="button" data-topic="कर्म कारण">कर्म कारण (13–18)</button>
+        <button class="chip" type="button" data-topic="त्रिगुण">त्रिगुण (19–40)</button>
+        <button class="chip" type="button" data-topic="स्वधर्म">स्वधर्म (41–48)</button>
+        <button class="chip" type="button" data-topic="ज्ञान-भक्ति">ज्ञान-भक्ति (49–55)</button>
+        <button class="chip" type="button" data-topic="शरणागति">शरणागति व उपसंहार (56–78)</button>
+      </div>
+      <div class="controls-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="श्लोक संख्या, संस्कृत शब्द, हिन्दी अर्थ या भावार्थ खोजें..." />
+        <button id="toggleMeaningBtn" class="btn" type="button">अर्थ छुपाएँ</button>
+        <button id="fontMinusBtn" class="btn" type="button" title="फ़ॉन्ट छोटा करें">A-</button>
+        <button id="fontPlusBtn" class="btn" type="button" title="फ़ॉन्ट बड़ा करें">A+</button>
+        <button id="printBtn" class="btn" type="button">प्रिंट / PDF</button>
+      </div>
+    </section>
+
+    <div id="resultCount" class="result-count">कुल 78 श्लोक प्रदर्शित</div>
+
+    <section id="versesContainer" class="verses"></section>
+
+    <div class="chapter-footer">
+      <a class="footer-link" href="adhyay17.html">← अध्याय 17: श्रद्धात्रयविभागयोग</a>
+      <a class="footer-link" href="adhyay1.html">अध्याय 1: अर्जुनविषादयोग →</a>
     </div>
 
-    <div class="controls">
-      <input id="searchInput" type="search" placeholder="श्लोक संख्या, संस्कृत, अर्थ या भावार्थ खोजें..." />
-      <button id="toggleBtn" type="button">अर्थ छुपाएँ</button>
-      <button id="printBtn" type="button">प्रिंट / PDF</button>
-    </div>
-
-    <div id="count" class="count"></div>
-    <div id="list"></div>
+    <footer class="brand-footer">
+      Bhaktirangam · Global Sanatan Digital Library — श्रीमद्भगवद्गीता, अध्याय 18 (सम्पूर्ण)
+    </footer>
   </main>
 
-  <div id="toast" class="toast">कॉपी हो गया</div>
+  <button id="topBtn" class="top-btn" type="button" title="ऊपर जाएँ">↑</button>
+  <div id="toast" class="toast">श्लोक कॉपी हो गया</div>
 
   <script>
-    (function () {
-      const verses = [
-        [1, "संन्यास-त्याग", "अर्जुन उवाच।\nसंन्यासस्य महाबाहो तत्त्वमिच्छामि वेदितुम्।\nत्यागस्य च हृषीकेश पृथक्केशिनिषूदन ॥", "हे महाबाहो, हृषीकेश! मैं संन्यास और त्याग का तत्त्व अलग-अलग जानना चाहता हूँ।", "दोनों शब्दों के सूक्ष्म भेद की स्पष्ट जिज्ञासा।"],
-        [2, "संन्यास-त्याग", "श्रीभगवानुवाच।\nकाम्यानां कर्मणां न्यासं संन्यासं कवयो विदुः।\nसर्वकर्मफलत्यागं प्राहुस्त्यागं विचक्षणाः ॥", "काम्य कर्मों के त्याग को संन्यास और सभी कर्मों के फल-त्याग को त्याग कहते हैं।", "त्याग कर्म से भागना नहीं, फल-आसक्ति छोड़ना है।"],
-        [3, "संन्यास-त्याग", "त्याज्यं दोषवदित्येके कर्म प्राहुर्मनीषिणः।\nयज्ञदानतपःकर्म न त्याज्यमिति चापरे ॥", "कुछ विद्वान् कर्म को दोषयुक्त मानकर त्यागने योग्य कहते हैं, और अन्य यज्ञ-दान-तप को न त्यागने योग्य।", "कर्म के विषय में विभिन्न शास्त्रीय मतों का उल्लेख।"],
-        [4, "संन्यास-त्याग", "निश्चयं शृणु मे तत्र त्यागे भरतसत्तम।\nत्यागो हि पुरुषव्याघ्र त्रिविधः सम्प्रकीर्तितः ॥", "त्याग के विषय में मेरा निश्चय सुनो; त्याग तीन प्रकार का कहा गया है।", "अब सात्त्विक, राजसिक व तामसिक त्याग बताया जाता है।"],
-        [5, "संन्यास-त्याग", "यज्ञदानतपःकर्म न त्याज्यं कार्यमेव तत्।\nयज्ञो दानं तपश्चैव पावनानि मनीषिणाम् ॥", "यज्ञ, दान और तप त्यागने योग्य नहीं हैं; वे ज्ञानियों को पवित्र करने वाले हैं।", "शुद्धि देने वाले कर्तव्य-कर्म सदैव करणीय हैं।"],
-        [6, "संन्यास-त्याग", "एतान्यपि तु कर्माणि सङ्गं त्यक्त्वा फलानि च।\nकर्तव्यानीति मे पार्थ निश्चितं मतमुत्तमम् ॥", "आसक्ति और फल की इच्छा त्यागकर ये कर्म अवश्य करने चाहिए — यही मेरा उत्तम मत है।", "निष्काम कर्मयोग का मुख्य सूत्र।"],
-        [7, "संन्यास-त्याग", "नियतस्य तु संन्यासः कर्मणो नोपपद्यते।\nमोहात्तस्य परित्यागस्तामसः परिकीर्तितः ॥", "नियत कर्तव्य का त्याग उचित नहीं; मोहवश उसे छोड़ना तामसिक त्याग है।", "दायित्व से पलायन अज्ञान है।"],
-        [8, "संन्यास-त्याग", "दुःखमित्येव यत्कर्म कायक्लेशभयात्त्यजेत्।\nस कृत्वा राजसं त्यागं नैव त्यागफलं लभेत् ॥", "कष्ट या शारीरिक क्लेश के भय से कर्म छोड़ना राजसिक त्याग है; इसका फल नहीं मिलता।", "डर से छोड़ा कर्म शान्ति नहीं देता।"],
-        [9, "संन्यास-त्याग", "कार्यमित्येव यत्कर्म नियतं क्रियतेऽर्जुन।\nसङ्गं त्यक्त्वा फलं चैव स त्यागः सात्त्विको मतः ॥", "आसक्ति व फल छोड़कर ‘करना कर्तव्य है’ इस भाव से किया कर्म सात्त्विक त्याग है।", "कर्तव्य-निष्ठा और फल-निरपेक्षता का मिलन।"],
-        [10, "संन्यास-त्याग", "न द्वेष्ट्यकुशलं कर्म कुशले नानुषज्जते।\nत्यागी सत्त्वसमाविष्टो मेधावी छिन्नसंशयः ॥", "सत्त्वगुणयुक्त त्यागी अशुभ कर्म से द्वेष और शुभ कर्म में आसक्ति नहीं करता।", "समता में स्थिर साधक हर स्थिति में शान्त रहता है।"],
-        [11, "संन्यास-त्याग", "न हि देहभृता शक्यं त्यक्तुं कर्माण्यशेषतः।\nयस्तु कर्मफलत्यागी स त्यागीत्यभिधीयते ॥", "देहधारी के लिए सम्पूर्ण कर्मों का त्याग असम्भव है; जो कर्मफल त्यागे वही त्यागी है।", "मुक्ति कर्म से नहीं, फल-आसक्ति से है।"],
-        [12, "संन्यास-त्याग", "अनिष्टमिष्टं मिश्रं च त्रिविधं कर्मणः फलम्।\nभवत्यत्यागिनां प्रेत्य न तु संन्यासिनां क्वचित् ॥", "अत्यागियों को अनिष्ट, इष्ट और मिश्र — तीन फल मिलते हैं; फलत्यागियों को कभी नहीं।", "फलत्याग बन्धन को समाप्त करता है।"],
-        [13, "कर्म कारण", "पञ्चैतानि महाबाहो कारणानि निबोध मे।\nसाङ्ख्ये कृतान्ते प्रोक्तानि सिद्धये सर्वकर्मणाम् ॥", "सब कर्मों की सिद्धि के पाँच कारण साङ्ख्य सिद्धान्त में बताए गए हैं, उन्हें जानो।", "कर्म केवल एक व्यक्ति के अहंकार से नहीं होता।"],
-        [14, "कर्म कारण", "अधिष्ठानं तथा कर्ता करणं च पृथग्विधम्।\nविविधाश्च पृथक्चेष्टा दैवं चैवात्र पञ्चमम् ॥", "अधिष्ठान (शरीर), कर्ता, इन्द्रियाँ, विविध चेष्टाएँ और पाँचवाँ दैव।", "पाँचों घटकों का बोध कर्तापन का अभिमान घटाता है।"],
-        [15, "कर्म कारण", "शरीरवाङ्मनोभिर्यत्कर्म प्रारभते नरः।\nन्याय्यं वा विपरीतं वा पञ्चैते तस्य हेतवः ॥", "शरीर, वाणी या मन से किया न्याय्य या विपरीत कर्म इन्हीं पाँच कारणों से होता है।", "हर कार्य बहु-स्तरीय कारणों का परिणाम है।"],
-        [16, "कर्म कारण", "तत्रैवं सति कर्तारमात्मानं केवलं तु यः।\nपश्यत्यकृतबुद्धित्वान्न स पश्यति दुर्मतिः ॥", "ऐसा होने पर भी जो केवल स्वयं को ही कर्ता मानता है, वह अशुद्ध बुद्धि वाला ठीक से नहीं देखता।", "मिथ्या अहंकार ही अज्ञान है।"],
-        [17, "कर्म कारण", "यस्य नाहङ्कृतो भावो बुद्धिर्यस्य न लिप्यते।\nहत्वापि स इमाँल्लोकान्न हन्ति न निबध्यते ॥", "जिसमें अहंकार-भाव नहीं और बुद्धि लिप्त नहीं होती, वह लोकों को मारकर भी न बँधता है।", "निर्विकार व निर्लिप्त कर्तव्य की उच्च अवस्था।"],
-        [18, "कर्म कारण", "ज्ञानं ज्ञेयं परिज्ञाता त्रिविधा कर्मचोदना।\nकरणं कर्म कर्तेति त्रिविधः कर्मसङ्ग्रहः ॥", "ज्ञान, ज्ञेय, ज्ञाता कर्म-प्रेरणा हैं; तथा करण, कर्म, कर्ता कर्म-संग्रह हैं।", "कर्म-प्रक्रिया का स्पष्ट विवेचन।"],
-        [19, "त्रिगुण", "ज्ञानं च कर्म च कर्ता च त्रिधैव गुणभेदतः।\nप्रोच्यते गुणसङ्ख्याने यथावच्छृणु तान्यपि ॥", "गुणों के भेद से ज्ञान, कर्म और कर्ता भी तीन-तीन प्रकार के कहे गए हैं।", "त्रिगुण विवेचन का आरम्भ।"],
-        [20, "त्रिगुण", "सर्वभूतेषु येनेकं भावमव्ययमीक्षते।\nअविभक्तं विभक्तेषु तज्ज्ञानं विद्धि सात्त्विकम् ॥", "जिससे सब प्राणियों में अविभक्त एक अविनाशी भाव दिखे, वह सात्त्विक ज्ञान है।", "अनेकता में एकता का दर्शन।"],
-        [21, "त्रिगुण", "पृथक्त्वेन तु यज्ज्ञानं नानाभावान्पृथग्विधान्।\nवेत्ति सर्वेषु भूतेषु तज्ज्ञानं विद्धि राजसम् ॥", "जो ज्ञान प्राणियों में भिन्न-भिन्न भावों को अलग-अलग देखता है, वह राजसिक ज्ञान है।", "भेद-दृष्टि राजसिक है।"],
-        [22, "त्रिगुण", "यत्तु कृत्स्नवदेकस्मिन्कार्ये सक्तमहैतुकम्।\nअतत्त्वार्थवदल्पं च तत्तामसमुदाहृतम् ॥", "बिना युक्ति एक ही कार्य को सब कुछ मानकर आसक्त तुच्छ ज्ञान तामसिक है।", "संकीर्ण व अन्धविश्वासी धारणा।"],
-        [23, "त्रिगुण", "नियतं सङ्गरहितमरागद्वेषतः कृतम्।\nअफलप्रेप्सुना कर्म यत्तत्सात्त्विकमुच्यते ॥", "आसक्ति व राग-द्वेष के बिना, फल-निरपेक्ष नियत कर्म सात्त्विक है।", "निष्काम व शान्त कर्तव्य।"],
-        [24, "त्रिगुण", "यत्तु कामेप्सुना कर्म साहङ्कारेण वा पुनः।\nक्रियते बहुलायासं तद्राजसमुदाहृतम् ॥", "कामना, अहंकार और अत्यधिक परिश्रम से किया कर्म राजसिक है।", "तनाव व स्वार्थ से भरा कर्म।"],
-        [25, "त्रिगुण", "अनुबन्धं क्षयं हिंसामनपेक्ष्य च पौरुषम्।\nमोहादारभ्यते कर्म यत्तत्तामसमुच्यते ॥", "परिणाम, हानि, हिंसा व सामर्थ्य देखे बिना मोहवश आरम्भ कर्म तामसिक है।", "अविवेकपूर्ण कर्म।"],
-        [26, "त्रिगुण", "मुक्तसङ्गोऽनहंवादी धृत्युत्साहसमन्वितः।\nसिद्ध्यसिद्ध्योर्निर्विकारः कर्ता सात्त्विक उच्यते ॥", "आसक्तिरहित, अहंकाररहित, धैर्य-उत्साहयुक्त व सिद्धि-असिद्धि में निर्विकार कर्ता सात्त्विक है।", "स्थिरता व उत्साह का संतुलन।"],
-        [27, "त्रिगुण", "रागी कर्मफलप्रेप्सुर्लुब्धो हिंसाल्पकोऽशुचिः।\nहर्षशोकान्वितः कर्ता राजसः परिकीर्तितः ॥", "आसक्त, फल-इच्छुक, लोभी, हिंसक व हर्ष-शोक से युक्त कर्ता राजसिक है।", "उतार-चढ़ाव से विचलित कर्ता।"],
-        [28, "त्रिगुण", "अयुक्तः प्राकृतः स्तब्धः शठो नैष्कृतिकोऽलसः।\nविषादी दीर्घसूत्री च कर्ता तामस उच्यते ॥", "असंयमी, हठी, कपटी, आलसी, विषादी व टालमटोल करने वाला कर्ता तामसिक है।", "प्रमाद कर्म को रोकता है।"],
-        [29, "त्रिगुण", "बुद्धेर्भेदं धृतेश्चैव गुणतस्त्रिविधं शृणु।\nप्रोच्यमानमशेषेण पृथक्त्वेन धनञ्जय ॥", "हे धनञ्जय! बुद्धि और धृति के तीन-तीन भेद अलग-अलग सुनो।", "निर्णय व सहनशक्ति का त्रिगुण विवेक।"],
-        [30, "त्रिगुण", "प्रवृत्तिं च निवृत्तिं च कार्याकार्ये भयाभये।\nबन्धं मोक्षं च या वेत्ति बुद्धिः सा पार्थ सात्त्विकी ॥", "जो प्रवृत्ति-निवृत्ति, कर्तव्य-अकर्तव्य, भय-अभय व बन्ध-मोक्ष को जाने, वह सात्त्विकी बुद्धि है।", "सही निर्णय लेने वाली विवेक-बुद्धि।"],
-        [31, "त्रिगुण", "यया धर्ममधर्मं च कार्यं चाकार्यमेव च।\nअयथावत्प्रजानाति बुद्धिः सा पार्थ राजसी ॥", "जो धर्म-अधर्म और कार्य-अकार्य को ठीक न जाने, वह राजसी बुद्धि है।", "भ्रमित निर्णय-क्षमता।"],
-        [32, "त्रिगुण", "अधर्मं धर्ममिति या मन्यते तमसावृता।\nसर्वार्थान्विपरीतांश्च बुद्धिः सा पार्थ तामसी ॥", "जो अज्ञान से अधर्म को धर्म मानती है और सब उल्टा समझती है, वह तामसी बुद्धि है।", "विपरीत धारणाओं में जकड़ी बुद्धि।"],
-        [33, "त्रिगुण", "धृत्या यया धारयते मनःप्राणेन्द्रियक्रियाः।\nयोगेनाव्यभिचारिण्या धृतिः सा पार्थ सात्त्विकी ॥", "योग द्वारा मन, प्राण व इन्द्रियों को स्थिर रखने वाली अव्यभिचारी धृति सात्त्विकी है।", "साधना में दृढ़ निरन्तरता।"],
-        [34, "त्रिगुण", "यया तु धर्मकामार्थान्धृत्या धारयतेऽर्जुन।\nप्रसङ्गेन फलाकाङ्क्षी धृतिः सा पार्थ राजसी ॥", "फल की इच्छा से आसक्तिपूर्वक धर्म, काम, अर्थ को धारण करने वाली धृति राजसी है।", "लाभ-केन्द्रित दृढ़ता।"],
-        [35, "त्रिगुण", "यया स्वप्नं भयं शोकं विषादं मदमेव च।\nन विमुञ्चति दुर्मेधा धृतिः सा पार्थ तामसी ॥", "जो निद्रा, भय, शोक, विषाद और मद को नहीं छोड़ती, वह तामसी धृति है।", "जड़ता व मोह से चिपके रहना।"],
-        [36, "त्रिगुण", "सुखं त्विदानीं त्रिविधं शृणु मे भरतर्षभ।\nअभ्यासाद्रमते यत्र दुःखान्तं च निगच्छति ॥", "अब तीन प्रकार का सुख सुनो, जहाँ अभ्यास से रमण और दुःख का अन्त होता है।", "सुख की पहचान उसके परिणाम से होती है।"],
-        [37, "त्रिगुण", "यत्तदग्रे विषमिव परिणामेऽमृतोपमम्।\nतत्सुखं सात्त्विकं प्रोक्तमात्मबुद्धिप्रसादजम् ॥", "जो आरम्भ में विष जैसा और परिणाम में अमृत जैसा हो, वह सात्त्विक सुख है।", "संयम आरम्भ में कठिन, अन्त में शान्तिदायक।"],
-        [38, "त्रिगुण", "विषयेन्द्रियसंयोगाद्यत्तदग्रेऽमृतोपमम्।\nपरिणामे विषमिव तत्सुखं राजसं स्मृतम् ॥", "जो विषय-भोग से आरम्भ में अमृत और परिणाम में विष जैसा हो, वह राजसिक सुख है।", "क्षणिक भोग का परिणाम अशान्ति।"],
-        [39, "त्रिगुण", "यदग्रे चानुबन्धे च मोहनमात्मनः स्मृतम्।\nनिद्रालस्यप्रमादोत्थं तत्तामसमुदाहृतम् ॥", "जो आरम्भ व अन्त दोनों में आत्मा को मोहित करे, वह आलस्य-प्रमादज सुख तामसिक है।", "चेतना को सुलाने वाला सुख।"],
-        [40, "त्रिगुण", "न तदस्ति पृथिव्यां वा दिवि देवेषु वा पुनः।\nसत्त्वं प्रकृतिजं मुक्तं यदेभिः स्यात्त्रिभिर्गुणैः ॥", "पृथ्वी या स्वर्ग में कोई प्राणी प्रकृति के इन तीनों गुणों से मुक्त नहीं है।", "सृष्टि का हर तत्व त्रिगुण के अधीन है।"],
-        [41, "स्वधर्म", "ब्राह्मणक्षत्रियविशां शूद्राणां च परन्तप।\nकर्माणि प्रविभक्तानि स्वभावप्रभवैर्गुणैः ॥", "ब्राह्मण, क्षत्रिय, वैश्य और शूद्र के कर्म स्वभावजन्य गुणों से विभक्त हैं।", "विभाजन का आधार गुण व स्वभाव है।"],
-        [42, "स्वधर्म", "शमो दमस्तपः शौचं क्षान्तिरार्जवमेव च।\nज्ञानं विज्ञानमास्तिक्यं ब्रह्मकर्म स्वभावजम् ॥", "शम, दम, तप, शौच, क्षान्ति, सरलता, ज्ञान, विज्ञान और आस्तिकता — ब्राह्मण-कर्म।", "आत्मसंयम और ज्ञान-साधना।"],
-        [43, "स्वधर्म", "शौर्यं तेजो धृतिर्दाक्ष्यं युद्धे चाप्यपलायनम्।\nदानमीश्वरभावश्च क्षात्रं कर्म स्वभावजम् ॥", "शूरता, तेज, धैर्य, दक्षता, युद्ध से न भागना, दान व नेतृत्व — क्षत्रिय-कर्म।", "रक्षा, न्याय और साहस।"],
-        [44, "स्वधर्म", "कृषिगोरक्ष्यवाणिज्यं वैश्यकर्म स्वभावजम्।\nपरिचर्यात्मकं कर्म शूद्रस्यापि स्वभावजम् ॥", "कृषि, गोरक्षा, व्यापार वैश्य-कर्म तथा सेवा-भाव युक्त कर्म शूद्र-कर्म है।", "समाज परस्पर पूरक कर्मों से चलता है।"],
-        [45, "स्वधर्म", "स्वे स्वे कर्मण्यभिरतः संसिद्धिं लभते नरः।\nस्वकर्मनिरतः सिद्धिं यथा विन्दति तच्छृणु ॥", "अपने-अपने कर्म में तत्पर रहकर मनुष्य परम सिद्धि प्राप्त करता है।", "स्वधर्म-निष्ठा ही उन्नति का मार्ग है।"],
-        [46, "स्वधर्म", "यतः प्रवृत्तिर्भूतानां येन सर्वमिदं ततम्।\nस्वकर्मणा तमभ्यर्च्य सिद्धिं विन्दति मानवः ॥", "जिससे सब प्राणी उत्पन्न और व्याप्त हैं, अपने कर्म से उसकी पूजा कर सिद्धि मिलती है।", "कर्तव्य को ईश्वर-सेवा बनाना।"],
-        [47, "स्वधर्म", "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात्।\nस्वभावनियतं कर्म कुर्वन्नाप्नोति किल्बिषम् ॥", "अच्छी तरह किए परधर्म से गुणरहित स्वधर्म भी श्रेष्ठ है।", "अपनी प्रामाणिक भूमिका निभाना श्रेष्ठ है।"],
-        [48, "स्वधर्म", "सहजं कर्म कौन्तेय सदोषमपि न त्यजेत्।\nसर्वारम्भा हि दोषेण धूमेनाग्निरिवावृताः ॥", "दोषयुक्त होने पर भी सहज कर्म न त्यागे; जैसे धुएँ से अग्नि ढकी रहती है।", "पूर्णता की प्रतीक्षा में कर्तव्य न छोड़ें।"],
-        [49, "ज्ञान-भक्ति", "असक्तबुद्धिः सर्वत्र जितात्मा विगतस्पृहः।\nनैष्कर्म्यसिद्धिं परमां संन्यासेनाधिगच्छति ॥", "आसक्तिरहित, जीतेन्द्रिय और निष्काम पुरुष परम नैष्कर्म्य सिद्धि पाता है।", "आन्तरिक निर्लिप्तता कर्म में शान्ति देती है।"],
-        [50, "ज्ञान-भक्ति", "सिद्धिं प्राप्तो यथा ब्रह्म तथाप्नोति निबोध मे।\nसमासेनैव कौन्तेय निष्ठा ज्ञानस्य या परा ॥", "सिद्धि पाकर मनुष्य कैसे ब्रह्म को प्राप्त करता है, वह संक्षेप में जानो।", "ज्ञान-निष्ठा का संक्षिप्त मार्ग।"],
-        [51, "ज्ञान-भक्ति", "बुद्ध्या विशुद्धया युक्तो धृत्यात्मानं नियम्य च।\nशब्दादीन्विषयांस्त्यक्त्वा रागद्वेषौ व्युदस्य च ॥", "विशुद्ध बुद्धि, धैर्य, विषय-त्याग और राग-द्वेष के निवारण से युक्त होकर—", "चित्त-शुद्धि साधना की तैयारी है।"],
-        [52, "ज्ञान-भक्ति", "विविक्तसेवी लघ्वाशी यतवाक्कायमानसः।\nध्यानयोगपरो नित्यं वैराग्यं समुपाश्रितः ॥", "एकान्तसेवी, मिताहारी, वाणी-शरीर-मन संयमित, ध्यानपरायण और वैराग्ययुक्त—", "संयत जीवनशैली ध्यान को गहरा करती है।"],
-        [53, "ज्ञान-भक्ति", "अहङ्कारं बलं दर्पं कामं क्रोधं परिग्रहम्।\nविमुच्य निर्ममः शान्तो ब्रह्मभूयाय कल्पते ॥", "अहंकार, दर्प, काम, क्रोध व परिग्रह छोड़कर निर्मम और शान्त पुरुष ब्रह्मभाव के योग्य होता है।", "स्वामित्व छूटते ही शान्ति आती है।"],
-        [54, "ज्ञान-भक्ति", "ब्रह्मभूतः प्रसन्नात्मा न शोचति न काङ्क्षति।\nसमः सर्वेषु भूतेषु मद्भक्तिं लभते पराम् ॥", "ब्रह्मभूत, प्रसन्नचित्त, शोक-इच्छारहित और समदर्शी पुरुष परा भक्ति पाता है।", "ज्ञान की परिणति परा भक्ति में होती है।"],
-        [55, "ज्ञान-भक्ति", "भक्त्या मामभिजानाति यावान्यश्चास्मि तत्त्वतः।\nततो मां तत्त्वतो ज्ञात्वा विशते तदनन्तरम् ॥", "भक्ति से वह मुझे तत्त्व से जानता है और तत्काल मुझमें प्रवेश करता है।", "भक्ति ईश्वर-बोध का सीधा मार्ग है।"],
-        [56, "शरणागति", "सर्वकर्माण्यपि सदा कुर्वाणो मद्व्यपाश्रयः।\nमत्प्रसादादवाप्नोति शाश्वतं पदमव्ययम् ॥", "सब कर्म करते हुए भी मेरे आश्रित पुरुष मेरी कृपा से शाश्वत पद पाता है।", "ईश्वर-आश्रय से कर्म बन्धन नहीं बनता।"],
-        [57, "शरणागति", "चेतसा सर्वकर्माणि मयि संन्यस्य मत्परः।\nबुद्धियोगमुपाश्रित्य मच्चित्तः सततं भव ॥", "मन से सब कर्म मुझमें अर्पण करके, बुद्धियोग के सहारे सदा मुझमें चित्त लगाओ।", "समर्पण और जागरूकता का समन्वय।"],
-        [58, "शरणागति", "मच्चित्तः सर्वदुर्गाणि मत्प्रसादात्तरिष्यसि।\nअथ चेत्त्वमहङ्कारान्न श्रोष्यसि विनङ्क्ष्यसि ॥", "मुझमें चित्त लगाकर सब संकट पार कर जाओगे; अहंकारवश न सुनने पर नष्ट हो जाओगे।", "शरणागति रक्षा और अहंकार पतन देता है।"],
-        [59, "शरणागति", "यदहङ्कारमाश्रित्य न योत्स्य इति मन्यसे।\nमिथ्यैष व्यवसायस्ते प्रकृतिस्त्वां नियोक्ष्यति ॥", "यदि अहंकारवश सोचते हो कि युद्ध नहीं करूँगा, तो तुम्हारी प्रकृति तुम्हें बाध्य करेगी।", "कृत्रिम पला
+    const verses = [
+      { num: 1, speaker: "अर्जुन उवाच।", topic: "संन्यास-त्याग", sanskrit: "संन्यासस्य महाबाहो तत्त्वमिच्छामि वेदितुम्।\nत्यागस्य च हृषीकेश पृथक्केशिनिषूदन ॥ १ ॥", hindi: "अर्जुन बोले — हे महाबाहो, हृषीकेश, केशिनिषूदन! मैं संन्यास और त्याग का तत्त्व अलग-अलग जानना चाहता हूँ।", bhavarth: "अध्याय के आरम्भ में अर्जुन संन्यास और त्याग के सूक्ष्म अन्तर को स्पष्ट रूप से समझना चाहते हैं।" },
+      { num: 2, speaker: "श्रीभगवानुवाच।", topic: "संन्यास-त्याग", sanskrit: "काम्यानां कर्मणां न्यासं संन्यासं कवयो विदुः।\nसर्वकर्मफलत्यागं प्राहुस्त्यागं विचक्षणाः ॥ २ ॥", hindi: "श्रीभगवान् बोले — कामना वाले कर्मों के त्याग को ज्ञानीजन संन्यास समझते हैं, और सब कर्मों के फल के त्याग को विवेकीजन त्याग कहते हैं।", bhavarth: "सच्चा त्याग कर्म से भागना नहीं, बल्कि उसके फल की आसक्ति छोड़ना है।" },
+      { num: 3, speaker: "", topic: "संन्यास-त्याग", sanskrit: "त्याज्यं दोषवदित्येके कर्म प्राहुर्मनीषिणः।\nयज्ञदानतपःकर्म न त्याज्यमिति चापरे ॥ ३ ॥", hindi: "कुछ विद्वान् कहते हैं कि कर्म दोषयुक्त है इसलिए त्यागने योग्य है; और दूसरे कहते हैं कि यज्ञ, दान और तप रूप कर्म त्यागने योग्य नहीं हैं।", bhavarth: "शास्त्र-परम्परा में कर्म के स्वरूप को लेकर विभिन्न मतों का उल्लेख किया गया है।" },
+      { num: 4, speaker: "", topic: "संन्यास-त्याग", sanskrit: "निश्चयं शृणु मे तत्र त्यागे भरतसत्तम।\nत्यागो हि पुरुषव्याघ्र त्रिविधः सम्प्रकीर्तितः ॥ ४ ॥", hindi: "हे भरतश्रेष्ठ, पुरुषव्याघ्र! त्याग के विषय में मेरा निश्चय सुनो; क्योंकि त्याग तीन प्रकार का कहा गया है।", bhavarth: "भगवान् अब त्याग को सात्त्विक, राजसिक और तामसिक भेदों में स्पष्ट करते हैं।" },
+      { num: 5, speaker: "", topic: "संन्यास-त्याग", sanskrit: "यज्ञदानतपःकर्म न त्याज्यं कार्यमेव तत्।\nयज्ञो दानं तपश्चैव पावनानि मनीषिणाम् ॥ ५ ॥", hindi: "यज्ञ, दान और तप रूप कर्म त्यागने योग्य नहीं हैं, वे करने ही चाहिए; क्योंकि यज्ञ, दान और तप ज्ञानियों को पवित्र करने वाले हैं।", bhavarth: "चित्त को शुद्ध करने वाले कर्तव्य-कर्म कभी त्याज्य नहीं होते।" },
+      { num: 6, speaker: "", topic: "संन्यास-त्याग", sanskrit: "एतान्यपि तु कर्माणि सङ्गं त्यक्त्वा फलानि च।\nकर्तव्यानीति मे पार्थ निश्चितं मतमुत्तमम् ॥ ६ ॥", hindi: "परन्तु हे पार्थ! आसक्ति और फलों को त्यागकर ये कर्म भी अवश्य करने चाहिए — यह मेरा निश्चित और उत्तम मत है।", bhavarth: "निष्काम भाव से कर्तव्य-पालन ही गीता का केन्द्रीय सिद्धान्त है।" },
+      { num: 7, speaker: "", topic: "संन्यास-त्याग", sanskrit: "नियतस्य तु संन्यासः कर्मणो नोपपद्यते।\nमोहात्तस्य परित्यागस्तामसः परिकीर्तितः ॥ ७ ॥", hindi: "नियत कर्तव्य कर्म का त्याग उचित नहीं है; मोहवश उसका परित्याग तामसिक कहा गया है।", bhavarth: "अपने दायित्व से पलायन करना आध्यात्मिकता नहीं, अज्ञान है।" },
+      { num: 8, speaker: "", topic: "संन्यास-त्याग", sanskrit: "दुःखमित्येव यत्कर्म कायक्लेशभयात्त्यजेत्।\nस कृत्वा राजसं त्यागं नैव त्यागफलं लभेत् ॥ ८ ॥", hindi: "जो कर्म को केवल दुःख या शारीरिक क्लेश के भय से त्याग दे, वह राजसिक त्याग करके त्याग का फल नहीं पाता।", bhavarth: "कष्ट से बचने के लिए छोड़ा गया कार्य वास्तविक शान्ति नहीं देता।" },
+      { num: 9, speaker: "", topic: "संन्यास-त्याग", sanskrit: "कार्यमित्येव यत्कर्म नियतं क्रियतेऽर्जुन।\nसङ्गं त्यक्त्वा फलं चैव स त्यागः सात्त
