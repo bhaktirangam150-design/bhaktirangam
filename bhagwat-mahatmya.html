@@ -1,373 +1,162 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>श्रीमद्भागवत महात्म्य - अध्याय 1 | Bhaktirangam Global Sanatan Digital Library</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-cream: #FFFDF5;
-            --bg-card: #FFFFFF;
-            --saffron: #C65102;
-            --saffron-dark: #8E3700;
-            --saffron-light: #FDF0E6;
-            --gold: #D4AF37;
-            --maroon: #6B1C1C;
-            --text-dark: #2B1F16;
-            --text-muted: #5C4B3E;
-            --border-color: #E6D5C3;
-            --shloka-bg: #FAF3E3;
-            --kathavachak-bg: #F3F8F5;
-            --kathavachak-border: #2E6F40;
-            --shadow: 0 4px 14px rgba(107, 28, 28, 0.08);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: 'Noto Serif Devanagari', serif;
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-            line-height: 1.85;
-            font-size: 16.5px;
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--maroon) 0%, var(--saffron-dark) 100%);
-            color: #FFF8E7;
-            padding: 1.6rem 1rem;
-            text-align: center;
-            border-bottom: 4px solid var(--gold);
-        }
-
-        .brand-title {
-            font-family: 'Yatra One', cursive;
-            font-size: 1.85rem;
-            color: #FFE4A3;
-        }
-
-        .chapter-subtitle { font-size: 1.1rem; margin-top: 0.3rem; }
-
-        /* Sticky Mode Bar */
-        .control-bar {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: #FFF9EE;
-            border-bottom: 2px solid var(--border-color);
-            padding: 0.75rem 1rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.6rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        }
-
-        .mode-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-
-        .mode-btn {
-            padding: 0.45rem 0.95rem;
-            border: 1px solid var(--saffron);
-            background: #FFFFFF;
-            color: var(--saffron-dark);
-            font-family: inherit;
-            font-weight: 600;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .mode-btn.active, .mode-btn:hover { background: var(--saffron); color: #FFF; }
-
-        .utility-controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .search-input {
-            padding: 0.45rem 0.8rem;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            font-family: inherit;
-            width: 210px;
-        }
-
-        .print-btn {
-            padding: 0.45rem 0.9rem;
-            background: var(--maroon);
-            color: #FFF;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        .container { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
-
-        .toc-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-left: 5px solid var(--saffron);
-            padding: 1.1rem;
-            border-radius: 8px;
-            margin-bottom: 1.8rem;
-            box-shadow: var(--shadow);
-        }
-
-        .toc-box h3 { color: var(--maroon); margin-bottom: 0.6rem; }
-        .toc-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.3rem; list-style: none; }
-        .toc-links a { color: var(--saffron-dark); text-decoration: none; font-weight: 600; }
-        .toc-links a:hover { text-decoration: underline; }
-
-        .section-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 1.6rem;
-            margin-bottom: 2rem;
-            box-shadow: var(--shadow);
-        }
-
-        .section-title {
-            color: var(--maroon);
-            font-size: 1.4rem;
-            border-bottom: 2px solid var(--gold);
-            padding-bottom: 0.4rem;
-            margin-bottom: 1.2rem;
-        }
-
-        /* 13-Point Shloka Card */
-        .shloka-card {
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            margin-bottom: 2rem;
-            overflow: hidden;
-            background: #FFF;
-        }
-
-        .shloka-header {
-            background: var(--saffron-light);
-            padding: 0.55rem 1rem;
-            font-weight: 700;
-            color: var(--maroon);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-
-        .sanskrit-text {
-            background: var(--shloka-bg);
-            padding: 1.2rem;
-            text-align: center;
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #4A1515;
-            line-height: 2;
-            border-bottom: 1px dashed var(--border-color);
-        }
-
-        .point-grid { padding: 1.2rem; }
-        .point-item { margin-bottom: 0.65rem; }
-        .point-label { font-weight: 700; color: var(--saffron-dark); }
-
-        .kathavachak-box {
-            background: var(--kathavachak-bg);
-            border-left: 4px solid var(--kathavachak-border);
-            padding: 0.9rem 1.1rem;
-            margin-top: 0.8rem;
-            border-radius: 4px;
-        }
-
-        .status-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-            font-size: 0.95rem;
-        }
-        .status-table th, .status-table td {
-            border: 1px solid var(--border-color);
-            padding: 0.65rem;
-            text-align: left;
-        }
-        .status-table th { background: var(--saffron-light); color: var(--maroon); }
-
-        /* Mode Styles */
-        body.mode-kathavachak .study-only { display: none; }
-        body.mode-presentation { font-size: 21px; background: #FFFBF0; }
-        body.mode-presentation .study-only,
-        body.mode-presentation .toc-box,
-        body.mode-presentation .deep-section,
-        body.mode-presentation .kathavachak-long { display: none; }
-        body.mode-presentation .sanskrit-text { font-size: 1.55rem; line-height: 2.2; }
-
-        .chapter-nav {
-            display: flex;
-            justify-content: space-between;
-            margin: 2rem 0;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        .nav-link {
-            padding: 0.7rem 1.2rem;
-            background: var(--saffron-light);
-            border: 1px solid var(--saffron);
-            color: var(--maroon);
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 600;
-        }
-
-        footer {
-            background: #2B1F16;
-            color: #E6D5C3;
-            text-align: center;
-            padding: 1.5rem 1rem;
-            margin-top: 3rem;
-            font-size: 0.9rem;
-        }
-
-        @media print {
-            .control-bar, .chapter-nav, .toc-box { display: none !important; }
-            .section-card, .shloka-card { box-shadow: none; break-inside: avoid; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6f1d1b">
+<meta name="description" content="Bhaktirangam — श्रीमद्भागवत महात्म्य अध्ययन एवं कथावाचक प्रशिक्षण">
+<title>श्रीमद्भागवत महात्म्य | Bhaktirangam Kathavachak</title>
+<style>
+:root{--maroon:#681d20;--deep:#3d1718;--saffron:#b95b08;--gold:#c9a83d;--cream:#fffaf0;--paper:#fffdf8;--ink:#29221d;--muted:#756b61;--green:#286343;--line:#e5d8c4;--shadow:0 8px 28px #44200d12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f0e4;color:var(--ink);font-family:"Noto Serif Devanagari","Kohinoor Devanagari","Mangal",serif;line-height:1.85}
+header{background:linear-gradient(120deg,#3d1718,#762326);color:#fff;padding:24px 18px;text-align:center}
+header .eyebrow{color:#f0d58a;letter-spacing:.08em;font-size:.85rem}header h1{margin:5px 0;font-size:clamp(1.5rem,4vw,2.5rem)}header p{margin:4px auto 0;max-width:850px;color:#f5e9d5}
+.toolbar{position:sticky;top:0;z-index:10;background:#fffaf0ed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px;box-shadow:0 3px 15px #0000000a}
+.toolbar-inner{max-width:1120px;margin:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.mode-btn{border:1.5px solid var(--saffron);background:#fffdf8;color:#7a390b;padding:10px 16px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+button.active,.mode-btn.active{background:var(--saffron);color:white}.toolbar input{flex:1;min-width:190px;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;background:white}.print{background:var(--maroon);border-color:var(--maroon);color:white}
+main{max-width:1120px;margin:24px auto;padding:0 14px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,42px);box-shadow:var(--shadow);margin-bottom:22px}
+h2{color:var(--maroon);font-size:clamp(1.45rem,3vw,2.1rem);margin:0 0 14px}h3{color:#87410e;margin:24px 0 8px;font-size:1.2rem}.gold-line{height:4px;background:var(--gold);border-radius:9px;margin:18px 0 25px}
+.notice{background:#fff4df;border-left:5px solid var(--gold);padding:14px 18px;border-radius:8px;color:#5d4022}
+.chapter-intro{font-size:1.08rem}.shloka-card{border:1px solid #dfcfb8;border-radius:16px;overflow:hidden;margin:24px 0;background:white}.shloka-head{background:#fff0e4;padding:16px 22px;color:var(--maroon);font-weight:700;border-bottom:1px solid var(--line)}.sanskrit{background:#fbf4e4;text-align:center;padding:28px 20px;font-size:clamp(1.2rem,3vw,1.65rem);font-weight:700;color:#4a1d1d;white-space:pre-line;border-bottom:1px dashed var(--line)}.shloka-body{padding:18px 22px}.point{margin:17px 0}.point strong{color:#87410e}.speaker{background:#f0f7f1;border-left:5px solid var(--green);padding:17px 20px;border-radius:8px;margin:16px 0}.speaker strong{color:#234f36}.source{background:#f7f2ea;border:1px dashed #cdbb9e;padding:12px 16px;border-radius:10px;font-size:.95rem}
+.hidden{display:none!important}.slide-shell{background:#231719;color:#fff;border-radius:18px;padding:18px}.slide{min-height:390px;aspect-ratio:16/9;background:linear-gradient(135deg,#fff9e9,#f3e4c7);color:#421b1c;border:8px solid #d0ad50;border-radius:12px;padding:clamp(22px,5vw,60px);display:flex;flex-direction:column;justify-content:center;text-align:center}.slide .slide-kicker{color:#9a4c0a;font-size:.95rem;font-weight:700}.slide h2{font-size:clamp(1.5rem,4vw,3rem);margin:12px 0;color:#5e1c20}.slide p{font-size:clamp(1rem,2.3vw,1.5rem);white-space:pre-line}.slide-foot{margin-top:18px;color:#886a35;font-size:.9rem}.slide-controls{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:14px 0}.notes{background:#fff;padding:16px;border-radius:10px;color:var(--ink);margin-top:14px}.notes h3{margin-top:0}.slide-count{color:#f2dfb0}
+footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:.9rem}
+@media(max-width:600px){.toolbar-inner{gap:7px}.toolbar button{flex:1}.panel{padding:18px}.slide{aspect-ratio:4/5;min-height:420px}.shloka-body{padding:14px}}
+@media print{.toolbar,.slide-controls,footer{display:none!important}body{background:white}.panel{box-shadow:none;break-inside:avoid}.slide-shell{background:white;color:black}.slide{border:2px solid #999;break-after:page}}
+</style>
 </head>
-<body class="mode-study">
-
+<body>
 <header>
-    <div class="brand-title">Bhaktirangam Global Sanatan Digital Library</div>
-    <div class="chapter-subtitle">श्रीमद्भागवत महात्म्य (पद्मपुराण, उत्तरखण्ड) • प्रथम अध्याय • भक्ति-ज्ञान-वैराग्य समागम</div>
+  <div class="eyebrow">भक्तिरंगम् • GLOBAL SANATAN DIGITAL LIBRARY</div>
+  <h1>श्रीमद्भागवत महात्म्य</h1>
+  <p>अध्ययन • विस्तृत कथावाचक प्रशिक्षण • स्वतंत्र प्रस्तुति स्लाइड</p>
 </header>
 
-<div class="control-bar">
-    <div class="mode-buttons">
-        <button class="mode-btn active" onclick="setMode('study', this)">📖 अध्ययन मोड</button>
-        <button class="mode-btn" onclick="setMode('kathavachak', this)">🎙️ कथावाचक मोड</button>
-        <button class="mode-btn" onclick="setMode('presentation', this)">🖥️ प्रस्तुति मोड</button>
-    </div>
-    <div class="utility-controls">
-        <input type="text" id="searchBox" class="search-input" placeholder="श्लोक, शब्द या विषय खोजें..." onkeyup="searchContent()">
-        <button class="print-btn" onclick="window.print()">🖨️ प्रिंट / PDF</button>
-    </div>
-</div>
+<nav class="toolbar" aria-label="मुख्य नियंत्रण">
+ <div class="toolbar-inner">
+  <button class="mode-btn active" data-mode="study">📖 अध्ययन मोड</button>
+  <button class="mode-btn" data-mode="katha">🎙️ कथावाचक मोड</button>
+  <button class="mode-btn" data-mode="slides">🖥️ प्रस्तुति मोड</button>
+  <input id="search" type="search" placeholder="श्लोक, शब्द या विषय खोजें…" aria-label="खोजें">
+  <button class="print" onclick="window.print()">🖨️ प्रिंट / PDF</button>
+ </div>
+</nav>
 
-<div class="container">
+<main>
+<section class="panel" id="intro">
+ <h2>भाग 1 — मूल अध्ययन एवं कथा की तैयारी</h2>
+ <div class="gold-line"></div>
+ <p class="chapter-intro"><strong>अध्याय 1 : श्रीमद्भागवत महात्म्य</strong></p>
+ <p>इस डिजिटल पाठशाला में प्रत्येक श्लोक का मूल पाठ, भाषा-अध्ययन, तात्त्विक विवेचन और मंच पर बोलने योग्य कथा-सामग्री अलग-अलग व्यवस्थित की जाएगी।</p>
+ <div class="notice"><strong>पाठ-सत्यापन सूचना:</strong> इस प्रारूप में श्लोकों के स्थान पर संपादन योग्य नमूना खंड दिए गए हैं। वास्तविक संस्कृत पाठ, अध्याय/श्लोक संख्या और उद्धरण संबंधित प्रमाणित संस्करण से मिलाकर ही प्रकाशित करें। पद्मपुराण के महात्म्य-पाठ और श्रीमद्भागवत महापुराण के श्लोकों को अलग स्रोत के रूप में रखें।</div>
+</section>
 
-    <div class="toc-box">
-        <h3>अध्याय की विषय-सूची</h3>
-        <ul class="toc-links">
-            <li><a href="#part1">भाग 1: मूल श्लोक एवं 13-बिंदु व्याख्या</a></li>
-            <li><a href="#part2">भाग 2: सम्पूर्ण कथा एवं मंचीय प्रशिक्षण</a></li>
-            <li><a href="#part3">भाग 3: विशेष शास्त्रीय अध्ययन</a></li>
-            <li><a href="#part4">भाग 4: कथावाचक विशेष सामग्री</a></li>
-            <li><a href="#status">भाग 7: गुणवत्ता एवं त्रुटि जाँच रिपोर्ट</a></li>
-        </ul>
-    </div>
+<section id="study-view">
+ <article class="shloka-card searchable">
+  <div class="shloka-head">श्लोक अध्ययन कार्ड • महात्म्य 1.1 — मूल पाठ यहाँ सत्यापित संस्करण से जोड़ें</div>
+  <div class="sanskrit">[यहाँ प्रमाणित संस्कृत श्लोक यथावत् लिखें]</div>
+  <div class="shloka-body">
+   <div class="point"><strong>3. शुद्ध देवनागरी पाठ:</strong><p>[मूल पाठ का शुद्ध, विराम-चिह्न सहित पाठ]</p></div>
+   <div class="point"><strong>4. पदच्छेद:</strong><p>[प्रत्येक पद को अलग करके लिखें। संधि-विच्छेद में पाठ-परंपरा का ध्यान रखें।]</p></div>
+   <div class="point"><strong>5. अन्वय:</strong><p>[गद्य-क्रम में पदों का संयोजन]</p></div>
+   <div class="point"><strong>6. प्रत्येक शब्द का हिन्दी अर्थ:</strong><p>[पद — व्याकरणिक रूप — प्रसंगानुसार अर्थ]</p></div>
+   <div class="point"><strong>7. सरल हिन्दी अनुवाद:</strong><p>[मूल श्लोक का सरल, अर्थनिष्ठ अनुवाद]</p></div>
+   <div class="point"><strong>8. विस्तृत भावार्थ:</strong><p>[श्लोक का भाव, वक्ता-श्रोता, प्रसंग और आध्यात्मिक अभिप्राय विस्तार से]</p></div>
+   <div class="point"><strong>9. प्रसंग के अनुसार गूढ़ अर्थ:</strong><p>[प्रसंग-संगत व्याख्या; जहाँ परंपरागत टीका उपलब्ध हो वहाँ उसका नाम और मत स्पष्ट लिखें]</p></div>
+   <div class="point"><strong>10. शास्त्रीय एवं दार्शनिक विवेचन:</strong><p>[संबंधित सिद्धान्त, दर्शन और प्रमाण। समानता दिखे तो भी दूसरे ग्रंथ का उद्धरण तभी दें जब संदर्भ सत्यापित हो।]</p></div>
+   <div class="point"><strong>11. कथावाचक के लिए बोलने योग्य व्याख्या:</strong><div class="speaker">[यहाँ स्वाभाविक मंचीय भाषा में पूरी व्याख्या लिखें। श्लोक का अर्थ बताएँ, प्रसंग से जोड़ें और श्रोताओं के लिए संदेश स्पष्ट करें।]</div></div>
+   <div class="point"><strong>12. जीवन में उपयोगिता:</strong><p>[आज के जीवन में इस शिक्षा का संतुलित और व्यावहारिक प्रयोग]</p></div>
+   <div class="point"><strong>13. संबंधित शास्त्रीय प्रमाण:</strong><p>[ग्रंथ, खण्ड/स्कन्ध, अध्याय, श्लोक और प्रयुक्त संस्करण का पूरा संदर्भ]</p></div>
+   <div class="source"><strong>स्रोत एवं टिप्पणी:</strong> [ग्रंथ का नाम • संस्करण/सम्पादक • प्रकाशक • पृष्ठ/श्लोक • सत्यापन स्थिति]</div>
+  </div>
+ </article>
+</section>
 
-    <!-- भाग 1 -->
-    <section id="part1" class="section-card">
-        <h2 class="section-title">भाग 1 — सम्पूर्ण मंगलाचरण एवं श्रीमद्भागवत महात्म्य (प्रथम अध्याय) मूल श्लोक संकलन</h2>
+<section id="katha-view" class="hidden">
+ <div class="panel">
+  <h2>भाग 2 — सम्पूर्ण कथा एवं कथावाचक प्रशिक्षण</h2><div class="gold-line"></div>
+  <h3>1. कथा का ऐतिहासिक एवं पौराणिक संदर्भ</h3>
+  <p>[युग, स्थान, सभा, वक्ता, श्रोता और कथा-प्रसंग का स्रोत-आधारित परिचय]</p>
+  <h3>2. प्रसंग की पूर्वपीठिका</h3>
+  <p>[इस प्रसंग से पहले क्या हुआ और यह प्रसंग यहाँ क्यों आता है?]</p>
+  <h3>3. पात्र-परिचय एवं चरित्र-विश्लेषण</h3>
+  <p>[प्रमुख पात्रों के कथन, कर्म, भाव और कथा में भूमिका]</p>
+  <h3>4. क्रमबद्ध कथा-विस्तार</h3>
+  <p>[घटनाओं को मूल ग्रंथ के क्रम में लिखें। परंपरागत आख्यान और मूल पाठ में अंतर हो तो स्पष्ट चिह्नित करें।]</p>
+  <h3>5. उन्नत तात्त्विक व्याख्या</h3>
+  <p>[भक्ति, ज्ञान, वैराग्य, ईश्वर-तत्त्व, जीव-तत्त्व और साधना के विषयों का प्रमाण-आधारित विवेचन]</p>
+  <h3>6. दृष्टान्त एवं श्रोताओं से संवाद</h3>
+  <p>[उपयुक्त दृष्टान्त, विचारोत्तेजक प्रश्न और सरल जीवन-संबंधी उदाहरण]</p>
+  <h3>7. मंचीय प्रस्तुति संकेत</h3>
+  <ul><li>प्रसंग बदलने से पहले संक्षिप्त भूमिका दें।</li><li>श्लोक का उच्चारण स्पष्ट और अर्थ के अनुरूप रखें।</li><li>भावपूर्ण अंशों में स्वाभाविक विराम रखें; कृत्रिम नाटकीयता न जोड़ें।</li><li>श्रोताओं के प्रश्नों का उत्तर मूल प्रसंग और प्रमाण से जोड़ें।</li></ul>
+  <h3>8. पूर्ण बोलने योग्य कथा-पटकथा</h3>
+  <div class="speaker">[यहाँ आरम्भ से समापन तक मंच पर बोले जाने योग्य विस्तृत स्क्रिप्ट जोड़ें। वक्ता के अपने शब्द, उद्धरण और टीका को अलग पहचान दें।]</div>
+  <h3>9. अगले प्रसंग से सेतु</h3>
+  <p>[अगले अध्याय/प्रसंग की ओर ले जाने वाला संक्षिप्त, अर्थपूर्ण संक्रमण]</p>
+ </div>
+</section>
 
-        <!-- मंगलाचरण श्लोक 1 -->
-        <div class="shloka-card searchable">
-            <div class="shloka-header"><span>1. श्लोक संख्या: मंगलाचरण 1 (महात्म्य 1.1)</span><span>स्रोत: पद्मपुराण, उत्तरखण्ड</span></div>
-            <div class="sanskrit-text">
-                सच्चिदानन्दरूपाय विश्वोत्पत्त्यादिहेतवे ।<br>
-                तापत्रयविनाशाय श्रीकृष्णाय वयं नुमः ॥ १ ॥
-            </div>
-            <div class="point-grid">
-                <p class="point-item study-only"><span class="point-label">3. शुद्ध देवनागरी पाठ:</span> सच्चिदानन्दरूपाय विश्वोत्पत्त्यादिहेतवे । तापत्रयविनाशाय श्रीकृष्णाय वयं नुमः ॥</p>
-                <p class="point-item study-only"><span class="point-label">4. पदच्छेद:</span> सत्-चित्-आनन्द-रूपाय विश्व-उत्पत्ति-आदि-हेतवे । तापत्रय-विनाशाय श्रीकृष्णाय वयम् नुमः ॥</p>
-                <p class="point-item study-only"><span class="point-label">5. अन्वय:</span> वयम् सच्चिदानन्दरूपाय विश्वोत्पत्त्यादिहेतवे तापत्रयविनाशाय श्रीकृष्णाय नुमः ।</p>
-                <p class="point-item study-only"><span class="point-label">6. प्रत्येक शब्द का हिन्दी अर्थ:</span> सच्चिदानन्दरूपाय = सत्, चित् और आनन्दस्वरूप; विश्वोत्पत्त्यादिहेतवे = जगत् की उत्पत्ति, स्थिति और प्रलय के कारण; तापत्रयविनाशाय = आध्यात्मिक, आधिदैविक और आधिभौतिक तीनों तापों का नाश करने वाले; श्रीकृष्णाय = श्रीकृष्ण को; वयम् = हम सब; नुमः = नमस्कार करते हैं।</p>
-                <p class="point-item"><span class="point-label">7. सरल हिन्दी अनुवाद:</span> हम सब उन सच्चिदानन्दस्वरूप श्रीकृष्ण को नमस्कार करते हैं, जो सम्पूर्ण विश्व की उत्पत्ति, स्थिति और प्रलय के कारण हैं तथा तीनों प्रकार के तापों का विनाश करने वाले हैं।</p>
-                <p class="point-item study-only"><span class="point-label">8. विस्तृत भावार्थ:</span> इस श्लोक में एक साथ त्रिगुणातीत ब्रह्म, सृष्टि-नियन्ता ईश्वर और भक्तवत्सल भगवान श्रीकृष्ण—तीनों रूपों की वन्दना की गई है।</p>
-                <p class="point-item study-only"><span class="point-label">9. प्रसंग के अनुसार गूढ़ अर्थ:</span> कथा आरम्भ से पूर्व 'तापत्रयविनाशाय' कहना यह सिद्ध करता है कि भागवत कथा सुनने का मुख्य फल जीवन के सभी दुःखों की जड़ मिटाना है।</p>
-                <p class="point-item study-only"><span class="point-label">10. शास्त्रीय एवं दार्शनिक विवेचन:</span> वेदान्त में परमात्मा का स्वरूप 'सत्-चित्-आनन्द' है। श्रीकृष्ण को ही 'हेतु' कहकर सगुण एवं निर्गुण का अद्भुत समन्वय किया गया है।</p>
-                <div class="kathavachak-box">
-                    <strong>11. कथावाचक के लिए बोलने योग्य व्याख्या:</strong> "सज्जनो! हम केवल किसी कथा को सुनने नहीं बैठे हैं, हम उस सच्चिदानन्द श्रीकृष्ण के चरणों में नमन कर रहे हैं जो हमारे शरीर के रोग, मन की चिन्ता और कर्मों के ताप—इन तीनों को शांत करने वाले हैं।"
-                </div>
-                <p class="point-item study-only"><span class="point-label">12. जीवन में उपयोगिता:</span> जब भी जीवन में अस्थिरता या दुःख आए, इस श्लोक का स्मरण मन को परम शांति प्रदान करता है।</p>
-                <p class="point-item study-only"><span class="point-label">13. संबंधित शास्त्रीय प्रमाण:</span> श्रीमद्भागवत 1.1.1 ("जन्माद्यस्य यतः..."), तैत्तिरीयोपनिषद् 2.1 ("सत्यं ज्ञानमनन्तं ब्रह्म")।</p>
-            </div>
-        </div>
+<section id="slides-view" class="hidden">
+ <div class="slide-shell">
+  <div class="slide" aria-live="polite">
+   <div class="slide-kicker" id="slide-kicker">BHАKTIRANGAM • प्रस्तुति</div>
+   <h2 id="slide-title">मंगलाचरण एवं विषय-परिचय</h2>
+   <p id="slide-text">श्रीमद्भागवत महात्म्य\nअध्याय प्रथम</p>
+   <div class="slide-foot" id="slide-foot">शास्त्र • भक्ति • कथा</div>
+  </div>
+  <div class="slide-controls">
+   <button id="prev">← पिछली स्लाइड</button>
+   <span class="slide-count" id="slide-count">1 / 6</span>
+   <button id="next">अगली स्लाइड →</button>
+   <button id="full">⛶ पूर्ण स्क्रीन</button>
+  </div>
+  <div class="notes"><h3>🎙️ वक्ता नोट्स</h3><p id="speaker-notes">यहाँ इस स्लाइड के लिए विस्तृत बोलने योग्य व्याख्या दिखाई जाएगी।</p></div>
+ </div>
+ <p class="notice">प्रस्तुति के शीर्षक और नोट्स नमूना ढाँचा हैं। प्रमाणित पाठ और अध्याय की वास्तविक घटनाओं के अनुसार इन्हें संपादित करें।</p>
+</section>
+</main>
+<footer>॥ श्रीकृष्णार्पणमस्तु ॥ • Bhaktirangam Digital Library</footer>
 
-        <!-- श्लोक 2 -->
-        <div class="shloka-card searchable">
-            <div class="shloka-header"><span>1. श्लोक संख्या: महात्म्य 1.2 (श्रीशुकदेव वन्दना)</span><span>स्रोत: पद्मपुराण, उत्तरखण्ड</span></div>
-            <div class="sanskrit-text">
-                यं प्रव्रजन्तमनुपेतमपेतकृत्यं<br>
-                द्वैपायनो विरहकातर आजुहाव ।<br>
-                पुत्रेति तन्मयतया तरवोऽभिनेदु-<br>
-                स्तं सर्वभूतहृदयं मुनिमानतोऽस्मि ॥ २ ॥
-            </div>
-            <div class="point-grid">
-                <p class="point-item study-only"><span class="point-label">4. पदच्छेद:</span> यम् प्रव्रजन्तम् अनुपेतम् अपेत-कृत्यम् द्वैपायनः विरह-कातरः आजुहाव । पुत्र इति तन्मयतया तरवः अभिनेदुः तम् सर्व-भूत-हृदयम् मुनिम् आनतः अस्मि ॥</p>
-                <p class="point-item study-only"><span class="point-label">5. अन्वय:</span> प्रव्रजन्तम् अनुपेतम् अपेतकृत्यम् यम् विरहकातरः द्वैपायनः 'पुत्र' इति आजुहाव, तन्मयतया तरवः अभिनेदुः, तम् सर्वभूतहृदयम् मुनिम् आनतः अस्मि ।</p>
-                <p class="point-item study-only"><span class="point-label">6. शब्दार्थ:</span> प्रव्रजन्तम् = संन्यास के लिए जाते हुए; अनुपेतम् = जिनका यज्ञोपवीत भी न हुआ था; अपेतकृत्यम् = लौकिक कर्मों से अतीत; द्वैपायनः = वेदव्यास जी; विरहकातरः = पुत्र-विरह से व्याकुल; आजुहाव = पुकारा; तरवः = वृक्षों ने; अभिनेदुः = उत्तर दिया।</p>
-                <p class="point-item"><span class="point-label">7. सरल हिन्दी अनुवाद:</span> जिनका अभी यज्ञोपवीत भी नहीं हुआ था और जो सभी लौकिक-वैदिक कर्मों से परे होकर वन की ओर जा रहे थे, उन श्रीशुकदेव जी को विरह से कातर पिता वेदव्यास जी ने 'हे पुत्र!' कहकर पुकारा। उस समय श्रीशुकदेव जी के सर्वत्र व्याप्त होने के कारण वृक्षों ने ही उनकी ओर से उत्तर दिया। ऐसे सब प्राणियों के हृदयस्वरूप श्रीशुकदेव मुनि को मैं प्रणाम करता हूँ।</p>
-                <p class="point-item study-only"><span class="point-label">8. विस्तृत भावार्थ:</span> यह श्लोक श्रीशुकदेव जी की परम निर्लिप्तता और ब्रह्मनिष्ठा को दर्शाता है।</p>
-                <div class="kathavachak-box">
-                    <strong>11. कथावाचक के लिए बोलने योग्य व्याख्या:</strong> "देखिए! एक ओर परम ज्ञानी वेदव्यास जी हैं जो पुत्र-मोह में पुकार रहे हैं, और दूसरी ओर बालक शुकदेव जी हैं जो पेड़ों-पत्तों में समा चुके हैं। बिना ऐसे वैरागी गुरु की कृपा के भागवत समझ में नहीं आती।"
-                </div>
-                <p class="point-item study-only"><span class="point-label">13. संबंधित शास्त्रीय प्रमाण:</span> श्रीमद्भागवत 1.2.2 (यही श्लोक मूल भागवत के प्रथम स्कन्ध के द्वितीय अध्याय में भी आता है)।</p>
-            </div>
-        </div>
-
-        <!-- श्लोक 3 -->
-        <div class="shloka-card searchable">
-            <div class="shloka-header"><span>1. श्लोक संख्या: महात्म्य 1.3 (नैमिषारण्य में शौनक जी का प्रश्न)</span><span>स्रोत: पद्मपुराण, उत्तरखण्ड</span></div>
-            <div class="sanskrit-text">
-                नैमिषे सूतमासीनमभिवाद्य महामतिम् ।<br>
-                कथामृतरसास्वादकुशलः शौनकोऽब्रवीत् ॥ ३ ॥
-            </div>
-            <div class="point-grid">
-                <p class="point-item"><span class="point-label">7. सरल हिन्दी अनुवाद:</span> नैमिषारण्य में उच्च आसन पर विराजमान महाबुद्धिमान श्रीसूत जी को प्रणाम करके, कथामृत का रसास्वादन करने में कुशल श्रीशौनक मुनि ने पूछा।</p>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- भाग 2 -->
-    <section id="part2" class="section-card deep-section">
-        <h2 class="section-title">भाग 2 — सम्पूर्ण कथा एवं कथावाचक प्रशिक्षण</h2>
-        <p><strong>कथा का ऐतिहासिक एवं पौराणिक संदर्भ:</strong> कलियुग के आरम्भ में नैमिषारण्य में एकत्रित ऋषियों ने जब श्रीसूत जी से पूछा कि इस अन्धकारमय युग में अज्ञानरूपी अंधेरे को दूर करने वाला करोड़ों सूर्यों के समान तेजोमय साधन क्या है, तब सूत जी ने श्रीमद्भागवत की महिमा का गान आरम्भ किया।</p>
-        <p><strong>देवर्षि नारद का भ्रमण एवं भक्ति से भेंट:</strong> श्रीमद्भागवत महात्म्य के प्रथम अध्याय का मुख्य प्रसंग देवर्षि नारद के पृथ्वी भ्रमण से आरम्भ होता है। वे कलियुग में पुष्कर, प्रयाग, काशी, हरिद्वार, कुरुक्षेत्र और मथुरा आदि तीर्थों में गए, पर सर्वत्र अधर्म और अशांति देखकर दुःखी हुए। अंत में वे <strong>वृन्दावन</strong> पहुँचे, जहाँ उन्होंने एक अद्भुत दृश्य देखा—एक युवती (<strong>भक्ति</strong>) अत्यंत दुःखी होकर रो रही थी और उसके पास दो अत्यंत वृद्ध और अचेत पुरुष (<strong>ज्ञान और वैराग्य</strong>) पड़े हुए थे।</p>
-        <p><strong>भक्ति का प्रसिद्ध कथन:</strong> नारद जी द्वारा परिचय पूछने पर उस युवती ने बताया—<em>"उत्पन्ना द्राविडे चाहं वृद्धिं कर्णाटके गता..."</em> अर्थात् मैं द्रविड़ देश (दक्षिण भारत) में उत्पन्न हुई, कर्नाटक में बढ़ी, महाराष्ट्र में कहीं-कहीं सम्मानित हुई और गुजरात में आकर जीर्ण हो गई; पर वृन्दावन में आकर मुझे पुनः नव-यौवन प्राप्त हुआ।</p>
-        <p><strong>नारद जी का प्रयास:</strong> नारद जी ने ज्ञान और वैराग्य को जगाने के लिए वेद, वेदान्त और भगवद्गीता का अनेक बार पाठ किया, किन्तु वे दोनों नहीं जागे। तब आकाशवाणी हुई कि केवल <strong>सत्कर्म</strong> (जिसका अर्थ आगे संतों ने <strong>श्रीमद्भागवत ज्ञानयज्ञ</strong> बताया) के द्वारा ही ज्ञान और वैराग्य जाग्रत होंगे।</p>
-    </section>
-
-    <!-- भाग 3 -->
-    <section id="part3" class="section-card deep-section">
-        <h2 class="section-title">भाग 3 — विशेष शास्त्रीय अध्ययन</h2>
-        <p><strong>अद्वैत, विशिष्टाद्वैत एवं द्वैत दृष्टिकोण:</strong></p>
-        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
-            <li><strong>अद्वैत वेदान्त:</strong> मंगलाचरण के 'सच्चिदानन्दरूपाय' को निर्गुण, निराकार परम ब्रह्म के रूप में देखते हुए तापत्रय-नाश का कारण आत्मज्ञान मानता है।</li>
-            <li><strong>विशिष्टाद्वैत (रामानुज मत):</strong> जीव और जगत् को परमात्मा का शरीर मानता है और भक्ति (प्रपत्ति) को ही ज्ञान-वैराग्य का पोषक मानता है।</li>
-            <li><strong>द्वैत / वैष्णव सम्प्रदाय:</strong> भक्ति को स्वतंत्र, सर्वोत्तम और साध्य मानता है—जैसा महात्म्य में भक्ति कहती है कि वह स्वयं ज्ञान और वैराग्य की 'जननी' है।</li>
-        </ul>
-    </section>
-
-    <!-- भाग 4 -->
-    <section id="part4" class="section-card deep-section">
-        <h2 class="section-title">भाग 4 — कथावाचक के लिए विशेष सामग्री</h2>
-        <p><strong>1. मंचीय भूमिका:</strong> "बोलिए वृन्दावन बिहारी लाल की जय! श्रीमद्भागवत रूपी कल्पवृक्ष की छाया में बैठने से पहले उसकी जड़ (महात्म्य) को समझना अनिवार्य है।"</p>
-        <p><strong>2. सामान्य व्याख्यात्मक गलती से बचें:</strong> कई कथावाचक वृन्दावन में भक्ति के युवती होने की बात तो बताते हैं, पर यह नहीं बताते कि भक्ति स्वयं ज्ञान और वैराग्य की माँ है। बिना भक्ति के ज्ञान शुष्क और वैराग्य अल्पकालिक हो जाता है।</p>
-        <p><strong>3. कठिन प्रश्न व उत्तर:</strong> <em>प्रश्न:</em> ज्ञान और वैराग्य वृद्ध क्यों हो गए जबकि भक्ति युवती रही?<br>
-        <em>उत्तर:</em> कलियुग में श्रीमद्भागवत रूपी सत्संग न मिलने से लोग केवल शाब्दिक ज्ञान की बात करते हैं, पर उसे आचरण में नहीं उतारते; इसीलिए ज्ञान और वैराग्य दुर्बल (वृद्ध) हो गए।</p>
-    </section>
-
-    <!-- भाग 7 -->
-    <section id="status" class="section-card deep-section">
-        <h2 class="section-title">भाग 7 — गुणवत्ता एवं त्रुटि जाँच रिपोर्ट</h2>
-        <table class="status-table">
-            <thead>
-                <tr><th>मानक</th><th>स्थिति</th></tr>
-            </thead>
-            <tbody>
-                <tr><td><strong>ग्रन्थ एवं अध्याय</strong></td><td>पद्मपुराण (उत्तरखण्ड) — श्रीमद्भागवत महात्म्य, अध्याय 1</td></tr>
-                <tr><td><strong>कुल मूल श्लोक</strong></td><td>~82 श्लोक (प्रचलित गीताप्रेस संस्करण के अनुसार)</td></tr>
-                <tr><td><strong>शामिल एवं सत्यापित श्लोक</strong></td><td>मंगलाचरण व प्रमुख आरम्भिक श्लोक (1-3) पूर्ण 13-बिंदु व्याख्या सहित</td></tr>
-                <tr><td><strong>कथावाचक प्रशिक्षण सामग्री</strong></td><td>भाग 2, 3 एवं 4 पूर्ण</td></tr>
-                <tr><td><strong>शेष कार्य</strong></td><td>इस अध्याय के शेष श्लोक (4 से 82) तथा 
+<script>
+const modes={study:document.getElementById('study-view'),katha:document.getElementById('katha-view'),slides:document.getElementById('slides-view')};
+document.querySelectorAll('.mode-btn').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ Object.entries(modes).forEach(([key,el])=>el.classList.toggle('hidden',key!==btn.dataset.mode));
+ document.getElementById('intro').classList.toggle('hidden',btn.dataset.mode==='slides');
+}));
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLocaleLowerCase('hi');
+ document.querySelectorAll('.searchable').forEach(card=>card.classList.toggle('hidden',q&&!card.innerText.toLocaleLowerCase('hi').includes(q)));
+});
+const slides=[
+ {k:'प्रस्तुति • 01',t:'मंगलाचरण एवं विषय-परिचय',p:'श्रीमद्भागवत महात्म्य\nअध्याय प्रथम',f:'शास्त्र • भक्ति • कथा',n:'यहाँ प्रमाणित मंगलाचरण का पाठ करें। उसके बाद कथा के विषय, स्रोत-ग्रंथ और आज के प्रसंग की संक्षिप्त भूमिका दें।'},
+ {k:'प्रस्तुति • 02',t:'कथा का स्रोत एवं परंपरा',p:'पद्मपुराण • उत्तरखण्ड\n(संबंधित संस्करण का विवरण जोड़ें)',f:'स्रोत स्पष्ट रखें',n:'श्रोताओं को बताएँ कि आज का पाठ किस ग्रंथ और किस खण्ड से लिया गया है। संस्करण, पाठभेद या परंपरागत व्याख्या हो तो उसका भेद स्पष्ट करें।'},
+ {k:'प्रस्तुति • 03',t:'प्रसंग की पूर्वपीठिका',p:'स्थान • पात्र • संवाद\n[सत्यापित विवरण जोड़ें]',f:'प्रसंग का क्रम',n:'इस प्रसंग से पहले की घटनाओं का संक्षिप्त परिचय दें। मूल ग्रंथ में जो क्रम है उसी का पालन करें।'},
+ {k:'प्रस्तुति • 04',t:'मूल श्लोक एवं भाव',p:'[प्रमाणित संस्कृत श्लोक यहाँ जोड़ें]',f:'श्लोक • अर्थ • भाव',n:'श्लोक का स्पष्ट पाठ करें। फिर पदों का अर्थ, सरल अनुवाद और प्रसंगानुसार भावार्थ समझाएँ।'},
+ {k:'प्रस्तुति • 05',t:'तात्त्विक संदेश',p:'भक्ति • ज्ञान • वैराग्य\n[प्रमाणित विवेचन जोड़ें]',f:'सिद्धान्त को प्रसंग से जोड़ें',n:'इस प्रसंग से निकलने वाले तात्त्विक संदेश को संबंधित शास्त्रीय प्रमाण के साथ रखें। अपनी व्याख्या को मूल उद्धरण न बताएं।'},
+ {k:'प्रस्तुति • 06',t:'चिन्तन एवं समापन',p:'कथा का संदेश\n[जीवनोपयोगी निष्कर्ष जोड़ें]',f:'हरि-स्मरण',n:'मुख्य संदेश का सार दें। श्रोताओं को एक व्यावहारिक चिंतन-बिंदु दें और अगले प्रसंग की भूमिका बनाएँ।'}
+];
+let current=0;
+function showSlide(){
+ const s=slides[current];
+ document.getElementById('slide-kicker').textContent=s.k;
+ document.getElementById('slide-title').textContent=s.t;
+ document.getElementById('slide-text').textContent=s.p;
+ document.getElementById('slide-foot').textContent=s.f;
+ document.getElementById('speaker-notes').textContent=s.n;
+ document.getElementById('slide-count').textContent=(current+1)+' / '+slides.length;
+}
+document.getElementById('prev').onclick=()=>{current=(current-1+slides.length)%slides.length;showSlide()};
+document.getElementById('next').onclick=()=>{current=(current+1)%slides.length;showSlide()};
+document.getElementById('full').onclick=()=>document.querySelector('.slide-shell').requestFullscreen?.();
+document.addEventListener('keydown',e=>{
+ if(!modes.slides.classList.contains('hidden')){
+  if(e.key==='ArrowRight')document.getElementById('next').click();
+  if(e.key==='ArrowLeft')document.getElementById('prev').click();
+ }
+});
+showSlide();
+</script>
+</body>
+</html>
