@@ -1,162 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#6f1d1b">
-<meta name="description" content="Bhaktirangam — श्रीमद्भागवत महात्म्य अध्ययन एवं कथावाचक प्रशिक्षण">
-<title>श्रीमद्भागवत महात्म्य | Bhaktirangam Kathavachak</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4a171d">
+<meta name="description" content="पद्मपुराणोक्त श्रीमद्भागवत माहात्म्य के छह अध्याय — श्लोक, अर्थ, तत्त्व और कथावाचक अध्ययन।">
+<title>श्रीमद्भागवत माहात्म्य — Bhaktirangam</title>
 <style>
-:root{--maroon:#681d20;--deep:#3d1718;--saffron:#b95b08;--gold:#c9a83d;--cream:#fffaf0;--paper:#fffdf8;--ink:#29221d;--muted:#756b61;--green:#286343;--line:#e5d8c4;--shadow:0 8px 28px #44200d12}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f0e4;color:var(--ink);font-family:"Noto Serif Devanagari","Kohinoor Devanagari","Mangal",serif;line-height:1.85}
-header{background:linear-gradient(120deg,#3d1718,#762326);color:#fff;padding:24px 18px;text-align:center}
-header .eyebrow{color:#f0d58a;letter-spacing:.08em;font-size:.85rem}header h1{margin:5px 0;font-size:clamp(1.5rem,4vw,2.5rem)}header p{margin:4px auto 0;max-width:850px;color:#f5e9d5}
-.toolbar{position:sticky;top:0;z-index:10;background:#fffaf0ed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px;box-shadow:0 3px 15px #0000000a}
-.toolbar-inner{max-width:1120px;margin:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-button,.mode-btn{border:1.5px solid var(--saffron);background:#fffdf8;color:#7a390b;padding:10px 16px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
-button.active,.mode-btn.active{background:var(--saffron);color:white}.toolbar input{flex:1;min-width:190px;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;background:white}.print{background:var(--maroon);border-color:var(--maroon);color:white}
-main{max-width:1120px;margin:24px auto;padding:0 14px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,42px);box-shadow:var(--shadow);margin-bottom:22px}
-h2{color:var(--maroon);font-size:clamp(1.45rem,3vw,2.1rem);margin:0 0 14px}h3{color:#87410e;margin:24px 0 8px;font-size:1.2rem}.gold-line{height:4px;background:var(--gold);border-radius:9px;margin:18px 0 25px}
-.notice{background:#fff4df;border-left:5px solid var(--gold);padding:14px 18px;border-radius:8px;color:#5d4022}
-.chapter-intro{font-size:1.08rem}.shloka-card{border:1px solid #dfcfb8;border-radius:16px;overflow:hidden;margin:24px 0;background:white}.shloka-head{background:#fff0e4;padding:16px 22px;color:var(--maroon);font-weight:700;border-bottom:1px solid var(--line)}.sanskrit{background:#fbf4e4;text-align:center;padding:28px 20px;font-size:clamp(1.2rem,3vw,1.65rem);font-weight:700;color:#4a1d1d;white-space:pre-line;border-bottom:1px dashed var(--line)}.shloka-body{padding:18px 22px}.point{margin:17px 0}.point strong{color:#87410e}.speaker{background:#f0f7f1;border-left:5px solid var(--green);padding:17px 20px;border-radius:8px;margin:16px 0}.speaker strong{color:#234f36}.source{background:#f7f2ea;border:1px dashed #cdbb9e;padding:12px 16px;border-radius:10px;font-size:.95rem}
-.hidden{display:none!important}.slide-shell{background:#231719;color:#fff;border-radius:18px;padding:18px}.slide{min-height:390px;aspect-ratio:16/9;background:linear-gradient(135deg,#fff9e9,#f3e4c7);color:#421b1c;border:8px solid #d0ad50;border-radius:12px;padding:clamp(22px,5vw,60px);display:flex;flex-direction:column;justify-content:center;text-align:center}.slide .slide-kicker{color:#9a4c0a;font-size:.95rem;font-weight:700}.slide h2{font-size:clamp(1.5rem,4vw,3rem);margin:12px 0;color:#5e1c20}.slide p{font-size:clamp(1rem,2.3vw,1.5rem);white-space:pre-line}.slide-foot{margin-top:18px;color:#886a35;font-size:.9rem}.slide-controls{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:14px 0}.notes{background:#fff;padding:16px;border-radius:10px;color:var(--ink);margin-top:14px}.notes h3{margin-top:0}.slide-count{color:#f2dfb0}
-footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:.9rem}
-@media(max-width:600px){.toolbar-inner{gap:7px}.toolbar button{flex:1}.panel{padding:18px}.slide{aspect-ratio:4/5;min-height:420px}.shloka-body{padding:14px}}
-@media print{.toolbar,.slide-controls,footer{display:none!important}body{background:white}.panel{box-shadow:none;break-inside:avoid}.slide-shell{background:white;color:black}.slide{border:2px solid #999;break-after:page}}
-</style>
-</head>
+:root{--wine:#4a171d;--gold:#c5a45a;--cream:#fff9ed;--paper:#fffdf8;--ink:#29221e;--muted:#746a60;--line:#e8dcc8;--green:#245b42}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2eadc;color:var(--ink);font-family:"Noto Serif Devanagari","Kohinoor Devanagari",Mangal,serif;line-height:1.85}
+header{background:linear-gradient(120deg,#321116,#76252c);color:#fff;text-align:center;padding:30px 16px;border-bottom:5px solid var(--gold)}header h1{font-size:clamp(26px,5vw,42px);margin:8px;color:#fff4dc}header p{max-width:850px;margin:auto;color:#f1e5d4}.brand{font:700 12px system-ui;letter-spacing:.2em;color:#ead59b}.om{font-size:34px;color:#e4c779}
+nav{position:sticky;top:0;z-index:10;background:#fffaf0ed;border-bottom:1px solid var(--line);padding:9px;overflow:auto}.nav{max-width:1150px;margin:auto;display:flex;gap:7px}.nav a,button{font:inherit;font-weight:700;border:1px solid #d9c9ad;border-radius:10px;background:#fffdf8;color:var(--wine);padding:8px 12px;white-space:nowrap;text-decoration:none;cursor:pointer}
+main{max-width:1150px;margin:24px auto;padding:0 14px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3.5vw,34px);box-shadow:0 8px 24px #4c29100b;margin-bottom:20px}
+h2{color:var(--wine);font-size:clamp(22px,3.3vw,30px);margin:0 0 12px}h3{color:#85400f;margin:22px 0 8px}.line{height:4px;background:linear-gradient(90deg,var(--gold),transparent);margin:14px 0 22px;border-radius:8px}
+.notice{background:#fff2d8;border-left:5px solid var(--gold);padding:13px 16px;border-radius:8px;margin:15px 0}.source{background:#f6f1e8;border:1px dashed #cbbb9f;border-radius:10px;padding:12px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}.tile{background:white;border:1px solid var(--line);border-radius:12px;padding:13px}.tile a{color:var(--wine);font-weight:bold}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.toolbar input{flex:1;min-width:210px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.chapter{scroll-margin-top:65px}.chapter-title{display:flex;align-items:center;gap:13px}.num{background:var(--wine);color:#f8e7b6;width:45px;height:45px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:bold}
+.tag{display:inline-block;background:#f2e6d1;color:#754016;border-radius:30px;padding:2px 9px;font-size:12px;font-weight:bold}
+.verse{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:16px 0}.vhead{padding:9px 14px;background:#f8eee0;color:var(--wine);font-weight:bold}.sanskrit{padding:18px;text-align:center;white-space:pre-line;background:#fffaf0;color:#4b2020;font-size:clamp(18px,2.5vw,22px);font-weight:bold;line-height:2;border-top:1px solid var(--line);border-bottom:1px dashed var(--line)}.vbody{padding:14px 17px}.meaning{background:#f3f7f1;border-left:4px solid var(--green);padding:11px 14px;border-radius:7px}.speaker{background:#eef4f8;border-left:4px solid #44627d;padding:14px 16px;border-radius:8px;margin:14px 0}
+li{margin:6px 0}.hidden{display:none!important}footer{text-align:center;padding:25px;background:var(--wine);color:#f5e7cf}
+@media print{nav,.toolbar{display:none!important}body{background:white}.panel{box-shadow:none;break-inside:avoid}.chapter{break-before:page}}
+</style></head>
 <body>
-<header>
-  <div class="eyebrow">भक्तिरंगम् • GLOBAL SANATAN DIGITAL LIBRARY</div>
-  <h1>श्रीमद्भागवत महात्म्य</h1>
-  <p>अध्ययन • विस्तृत कथावाचक प्रशिक्षण • स्वतंत्र प्रस्तुति स्लाइड</p>
-</header>
-
-<nav class="toolbar" aria-label="मुख्य नियंत्रण">
- <div class="toolbar-inner">
-  <button class="mode-btn active" data-mode="study">📖 अध्ययन मोड</button>
-  <button class="mode-btn" data-mode="katha">🎙️ कथावाचक मोड</button>
-  <button class="mode-btn" data-mode="slides">🖥️ प्रस्तुति मोड</button>
-  <input id="search" type="search" placeholder="श्लोक, शब्द या विषय खोजें…" aria-label="खोजें">
-  <button class="print" onclick="window.print()">🖨️ प्रिंट / PDF</button>
- </div>
-</nav>
-
+<header><div class="om">ॐ</div><div class="brand">BHAKTIRANGAM • GLOBAL SANATAN DIGITAL LIBRARY</div>
+<h1>श्रीमद्भागवत माहात्म्य</h1><p>पद्मपुराणोक्त छह अध्यायों का क्रमबद्ध अध्ययन — कथा-सार, चयनित संस्कृत श्लोक, हिन्दी अर्थ, तात्त्विक विवेचन और कथावाचक प्रशिक्षण।</p></header>
+<nav><div class="nav"><a href="#intro">परिचय</a><a href="#ch1">अध्याय १</a><a href="#ch2">अध्याय २</a><a href="#ch3">अध्याय ३</a><a href="#ch4">अध्याय ४</a><a href="#ch5">अध्याय ५</a><a href="#ch6">अध्याय ६</a><a href="#sources">स्रोत</a></div></nav>
 <main>
-<section class="panel" id="intro">
- <h2>भाग 1 — मूल अध्ययन एवं कथा की तैयारी</h2>
- <div class="gold-line"></div>
- <p class="chapter-intro"><strong>अध्याय 1 : श्रीमद्भागवत महात्म्य</strong></p>
- <p>इस डिजिटल पाठशाला में प्रत्येक श्लोक का मूल पाठ, भाषा-अध्ययन, तात्त्विक विवेचन और मंच पर बोलने योग्य कथा-सामग्री अलग-अलग व्यवस्थित की जाएगी।</p>
- <div class="notice"><strong>पाठ-सत्यापन सूचना:</strong> इस प्रारूप में श्लोकों के स्थान पर संपादन योग्य नमूना खंड दिए गए हैं। वास्तविक संस्कृत पाठ, अध्याय/श्लोक संख्या और उद्धरण संबंधित प्रमाणित संस्करण से मिलाकर ही प्रकाशित करें। पद्मपुराण के महात्म्य-पाठ और श्रीमद्भागवत महापुराण के श्लोकों को अलग स्रोत के रूप में रखें।</div>
+<section class="panel" id="intro"><h2>ग्रन्थ-परिचय</h2><div class="line"></div>
+<p><b>भागवत माहात्म्य</b> श्रीमद्भागवत महापुराण का अतिरिक्त स्कन्ध नहीं है। यह पद्मपुराण के उत्तरखण्ड में प्राप्त पृथक् माहात्म्य-प्रकरण है। प्रचलित पाठ-परम्पराओं में इसके छह अध्याय हैं। इसमें नारदजी, भक्ति, ज्ञान-वैराग्य, सनकादि कुमार, आत्मदेव, गोकर्ण और धुन्धुकारी के आख्यानों से भागवत-श्रवण की महिमा कही गई है।</p>
+<div class="notice"><b>पाठ-भेद:</b> अलग मुद्रित संस्करणों में उत्तरखण्ड के अध्याय क्रमांक अलग मिलते हैं—कुछ परम्पराओं में 193–198, कुछ में 189–194; स्वतंत्र माहात्म्य-पाठ में 1–6। इस वेबसाइट में सुविधा के लिए अध्याय 1–6 कहा गया है। इसे श्रीमद्भागवत के बारह स्कन्धों से न मिलाएँ।</div>
+<div class="grid">
+<div class="tile"><b>मुख्य कथा-सूत्र</b><p>कलियुग में भक्ति के साथ ज्ञान-वैराग्य की शिथिलता; नारदजी का उपाय-खोज; भागवत-कथा रूपी ज्ञानयज्ञ; गोकर्ण द्वारा सप्ताह-श्रवण; सप्ताह की मर्यादा।</p></div>
+<div class="tile"><b>मुख्य तत्त्व</b><p>श्रवण, सत्संग, भगवद्भक्ति, विवेक, वैराग्य, शुद्ध आचरण और शास्त्र को जीवन में उतारना।</p></div>
+</div>
+<div class="toolbar"><input id="search" type="search" placeholder="श्लोक, पात्र या विषय खोजें…"><button onclick="window.print()">प्रिंट / PDF</button><button onclick="document.getElementById('search').value='';filterText()">खोज साफ करें</button></div>
+<div class="grid">
+<div class="tile"><a href="#ch1">१. नारद-भक्ति मिलन</a><p>भक्ति, ज्ञान और वैराग्य की दशा</p></div><div class="tile"><a href="#ch2">२. कुमार-नारद संवाद</a><p>भागवत-श्रवण का उपाय</p></div><div class="tile"><a href="#ch3">३. ज्ञानयज्ञ का आयोजन</a><p>गंगाद्वार और भागवत-महिमा</p></div><div class="tile"><a href="#ch4">४. आत्मदेव-गोकर्ण</a><p>संसारासक्ति और विवेक</p></div><div class="tile"><a href="#ch5">५. धुन्धुकारी उद्धार</a><p>सप्ताह-श्रवण का आख्यान</p></div><div class="tile"><a href="#ch6">६. सप्ताह-विधि</a><p>वक्ता, श्रोता और आयोजन</p></div>
+</div></section>
+
+<section class="panel chapter searchable" id="ch1"><div class="chapter-title"><div class="num">१</div><div><h2>प्रथम अध्याय — नारदजी और भक्ति का मिलन</h2><span class="tag">नारद-सनकादि समागम की भूमिका</span></div></div><div class="line"></div>
+<h3>क्रमबद्ध कथा-सार</h3><p>नैमिषारण्य में शौनकादि ऋषि सूतजी से कलियुग के जीवों के कल्याण का श्रेष्ठ उपाय पूछते हैं। सूतजी भागवत-श्रवण की महिमा बताते हुए परीक्षित और शुकदेवजी के प्रसंग का संकेत करते हैं। आगे नारदजी तीर्थों में भ्रमण करते हुए यमुना-तट पर एक युवती को देखते हैं। वह भक्ति है; उसके पास दो वृद्ध और अशक्त पुत्र हैं—ज्ञान और वैराग्य। भक्ति बताती है कि विभिन्न प्रदेशों में उसका तेज क्षीण हुआ, पर वृन्दावन पहुँचकर वह फिर युवा-सी हो गई। नारदजी कलियुग के प्रभाव और साधना के सार के क्षीण होने की चर्चा करते हैं।</p>
+<h3>पात्र एवं प्रतीक</h3><ul><li><b>नारदजी:</b> लोककल्याण के लिए उपाय खोजने वाले देवर्षि।</li><li><b>भक्ति:</b> भगवान् के प्रति प्रेमपूर्ण अनुराग का मानवीकरण।</li><li><b>ज्ञान:</b> तत्त्व-विवेक और भगवान् के स्वरूप का बोध।</li><li><b>वैराग्य:</b> अनित्य विषयों में आसक्ति का क्षय; कर्तव्य से पलायन नहीं।</li><li><b>वृन्दावन:</b> भगवद्-लीला-स्मरण और प्रेममय भक्ति का प्रतीकात्मक केन्द्र।</li></ul>
+<div class="verse"><div class="vhead">श्लोक-अध्ययन • माहात्म्य १.४५</div><div class="sanskrit">अहं भक्तिरिति ख्याता इमौ मे तनयौ मतौ ।
+ज्ञानवैराग्यनामानौ कालयोगेन जर्जरौ ॥</div><div class="vbody"><div class="meaning"><b>हिन्दी अर्थ:</b> भक्ति कहती है—मेरा नाम भक्ति है और ये दोनों मेरे पुत्र माने जाते हैं, जिनके नाम ज्ञान और वैराग्य हैं। समय के प्रभाव से ये दुर्बल और जर्जर हो गए हैं।</div><p><b>पद-विचार:</b> भक्ति—भगवान् में अनुरक्ति; ज्ञान—तत्त्वबोध; वैराग्य—अनासक्ति; कालयोगेन—समय के प्रभाव से; जर्जरौ—क्षीण।</p><p><b>तात्पर्य:</b> कथा भक्ति, ज्ञान और वैराग्य को परस्पर पूरक बताती है। केवल भावुकता, केवल शुष्क बौद्धिकता या केवल बाहरी त्याग—तीनों अधूरे हो सकते हैं।</p></div></div>
+<h3>उन्नत तात्त्विक विवेचन</h3><p>भक्ति को युवती और ज्ञान-वैराग्य को वृद्ध पुत्रों के रूप में दिखाना शिक्षाप्रद रूपक है। आशय यह नहीं कि ज्ञान या वैराग्य का अस्तित्व मिट जाता है; बल्कि साधक-समाज में उनका व्यावहारिक प्रभाव कम हो सकता है। भक्ति का परिपक्व रूप विवेक और संयम से पुष्ट होता है।</p>
+<div class="speaker"><b>कथावाचक के लिए बोलने योग्य विस्तार:</b><p>“भक्ति अकेली नहीं चलती—उसके साथ ज्ञान और वैराग्य भी चलते हैं। जहाँ प्रेम है पर विवेक नहीं, वहाँ साधना भटक सकती है; जहाँ ज्ञान है पर हृदय में प्रेम नहीं, वहाँ वाणी कठोर हो सकती है; और जहाँ वैराग्य है पर भगवान् के चरणों में अनुराग नहीं, वहाँ जीवन रूखा हो सकता है। भागवत इन तीनों का संतुलन जगाने का निमंत्रण देती है।”</p></div>
+<h3>जीवनोपयोगी मनन</h3><p>अपने अध्ययन से पूछें—क्या श्रद्धा बढ़ रही है? क्या शास्त्र को समझने का प्रयास है? क्या आसक्ति, क्रोध और अहंकार में कमी आ रही है? यही रूपक का व्यावहारिक प्रयोग है।</p>
+<div class="panel" style="background:#fffaf0;border:1px solid #d8c69f;margin-top:18px">
+<h3>अध्याय १ का विस्तृत अध्ययन-पत्र</h3>
+<h4>प्रसंग का क्रम और कथा की आन्तरिक गति</h4>
+<ol>
+<li><b>मंगलाचरण:</b> सच्चिदानन्दस्वरूप श्रीकृष्ण को प्रणाम—कथा का लक्ष्य केवल सूचना नहीं, तापत्रय से मुक्ति और भगवत्स्मरण है।</li>
+<li><b>शौनक का प्रश्न:</b> कलियुग में क्लेशग्रस्त जीव के लिए ऐसा कौन-सा साधन है जो मन को शुद्ध करे और कृष्ण-प्राप्ति की दिशा दे?</li>
+<li><b>भागवत की प्रतिष्ठा:</b> सूतजी भागवत को श्रवण-मनन का श्रेष्ठ आश्रय बताते हैं। परीक्षित-शुक संवाद इसका आदर्श उदाहरण बनता है।</li>
+<li><b>नारदजी का अवलोकन:</b> तीर्थाटन के बाद भी नारदजी लोक में असंतोष, अधर्म और साधना की शिथिलता देखते हैं।</li>
+<li><b>भक्ति से भेंट:</b> यमुना-तट पर भक्ति युवती रूप में और ज्ञान-वैराग्य वृद्ध रूप में मिलते हैं।</li>
+<li><b>उपसंहार:</b> भक्ति की पुनः प्रतिष्ठा के लिए केवल भावुकता नहीं, शास्त्र-श्रवण, सत्संग और आचरण आवश्यक हैं।</li>
+</ol>
+<h4>मुख्य श्लोक का पदच्छेद और अन्वय</h4>
+<p><b>श्लोक:</b> अहं भक्तिरिति ख्याता इमौ मे तनयौ मतौ। ज्ञानवैराग्यनामानौ कालयोगेन जर्जरौ॥</p>
+<p><b>पदच्छेद:</b> अहम् / भक्तिः / इति / ख्याता / इमौ / मे / तनयौ / मतौ / ज्ञान-वैराग्य-नामानौ / काल-योगेन / जर्जरौ।</p>
+<p><b>अन्वय:</b> अहं भक्तिः इति ख्याता; ज्ञान-वैराग्य-नामानौ इमौ मे तनयौ मतौ; (तौ) कालयोगेन जर्जरौ (जातौ)।</p>
+<p><b>शब्दार्थ:</b> ख्याता—प्रसिद्ध; तनयौ—दो पुत्र; मतौ—माने गए; कालयोगेन—समय के प्रभाव से; जर्जरौ—क्षीण/दुर्बल।</p>
+<h4>भाव-विस्तार: भक्ति, ज्ञान और वैराग्य का सम्बन्ध</h4>
+<p>भक्ति का अर्थ केवल भावुकता या किसी धार्मिक आयोजन में उपस्थिति नहीं है। जब हृदय में भगवान् के प्रति अनुराग जागता है, तब साधक उनके स्वरूप, गुण और उपदेश को जानना चाहता है—यह ज्ञान की दिशा है। फिर अनित्य विषयों के प्रति अन्धी आसक्ति कम होने लगती है—यह वैराग्य की दिशा है। इस प्रकार स्वस्थ भक्ति ज्ञान को पुष्ट करती है और ज्ञान वैराग्य को जन्म देता है। वैराग्य पुनः भक्ति को स्थिर बनाता है।</p>
+<h4>कथावाचक की ५–७ मिनट की प्रस्तुति</h4>
+<div class="speaker"><p>“श्रोतागण! इस प्रथम प्रसंग में व्यासपीठ से पहले हमारे हृदय की परीक्षा होती है। भक्ति माता हैं, ज्ञान और वैराग्य उनके पुत्र हैं। माता उपस्थित हैं, पर पुत्र दुर्बल हैं—यह दृश्य हमें अपने भीतर झाँकने के लिए बुलाता है। हम भजन तो करते हैं, पर क्या भगवान् के तत्त्व को समझने का प्रयत्न करते हैं? हम वैराग्य की बात तो करते हैं, पर क्या मन की अनावश्यक आसक्ति घटती है? भागवत कहती है—प्रेम को विवेक से जोड़ो, विवेक को विनय से जोड़ो और जीवन को भगवान् की सेवा से जोड़ो। यही भक्ति का संतुलित स्वरूप है।”</p></div>
+<h4>अगले अध्याय से सेतु</h4><p>अब प्रश्न उठता है—भक्ति के दोनों पुत्रों को जाग्रत कैसे किया जाए? नारदजी स्वयं अनेक उपाय करते हैं, फिर सनकादि कुमारों से मार्गदर्शन प्राप्त करते हैं। यही द्वितीय अध्याय का प्रवेश-द्वार है।</p>
+</div>
+
 </section>
 
-<section id="study-view">
- <article class="shloka-card searchable">
-  <div class="shloka-head">श्लोक अध्ययन कार्ड • महात्म्य 1.1 — मूल पाठ यहाँ सत्यापित संस्करण से जोड़ें</div>
-  <div class="sanskrit">[यहाँ प्रमाणित संस्कृत श्लोक यथावत् लिखें]</div>
-  <div class="shloka-body">
-   <div class="point"><strong>3. शुद्ध देवनागरी पाठ:</strong><p>[मूल पाठ का शुद्ध, विराम-चिह्न सहित पाठ]</p></div>
-   <div class="point"><strong>4. पदच्छेद:</strong><p>[प्रत्येक पद को अलग करके लिखें। संधि-विच्छेद में पाठ-परंपरा का ध्यान रखें।]</p></div>
-   <div class="point"><strong>5. अन्वय:</strong><p>[गद्य-क्रम में पदों का संयोजन]</p></div>
-   <div class="point"><strong>6. प्रत्येक शब्द का हिन्दी अर्थ:</strong><p>[पद — व्याकरणिक रूप — प्रसंगानुसार अर्थ]</p></div>
-   <div class="point"><strong>7. सरल हिन्दी अनुवाद:</strong><p>[मूल श्लोक का सरल, अर्थनिष्ठ अनुवाद]</p></div>
-   <div class="point"><strong>8. विस्तृत भावार्थ:</strong><p>[श्लोक का भाव, वक्ता-श्रोता, प्रसंग और आध्यात्मिक अभिप्राय विस्तार से]</p></div>
-   <div class="point"><strong>9. प्रसंग के अनुसार गूढ़ अर्थ:</strong><p>[प्रसंग-संगत व्याख्या; जहाँ परंपरागत टीका उपलब्ध हो वहाँ उसका नाम और मत स्पष्ट लिखें]</p></div>
-   <div class="point"><strong>10. शास्त्रीय एवं दार्शनिक विवेचन:</strong><p>[संबंधित सिद्धान्त, दर्शन और प्रमाण। समानता दिखे तो भी दूसरे ग्रंथ का उद्धरण तभी दें जब संदर्भ सत्यापित हो।]</p></div>
-   <div class="point"><strong>11. कथावाचक के लिए बोलने योग्य व्याख्या:</strong><div class="speaker">[यहाँ स्वाभाविक मंचीय भाषा में पूरी व्याख्या लिखें। श्लोक का अर्थ बताएँ, प्रसंग से जोड़ें और श्रोताओं के लिए संदेश स्पष्ट करें।]</div></div>
-   <div class="point"><strong>12. जीवन में उपयोगिता:</strong><p>[आज के जीवन में इस शिक्षा का संतुलित और व्यावहारिक प्रयोग]</p></div>
-   <div class="point"><strong>13. संबंधित शास्त्रीय प्रमाण:</strong><p>[ग्रंथ, खण्ड/स्कन्ध, अध्याय, श्लोक और प्रयुक्त संस्करण का पूरा संदर्भ]</p></div>
-   <div class="source"><strong>स्रोत एवं टिप्पणी:</strong> [ग्रंथ का नाम • संस्करण/सम्पादक • प्रकाशक • पृष्ठ/श्लोक • सत्यापन स्थिति]</div>
-  </div>
- </article>
+<section class="panel chapter searchable" id="ch2"><div class="chapter-title"><div class="num">२</div><div><h2>द्वितीय अध्याय — नारदजी का प्रयास और सनकादि कुमारों का उपदेश</h2><span class="tag">कुमार-नारद संवाद</span></div></div><div class="line"></div>
+<h3>क्रमबद्ध कथा-सार</h3><p>नारदजी भक्ति को धैर्य देते हैं और ज्ञान-वैराग्य को जगाने का प्रयास करते हैं। वे वेद-वेदान्त और गीता-पाठ का सहारा लेते हैं, किन्तु दोनों पुत्रों की चेतना तत्काल जाग्रत नहीं होती। आकाशवाणी उपाय की खोज का संकेत देती है। नारदजी बदरिकाश्रम में सनक, सनन्दन, सनातन और सनत्कुमार से मिलते हैं। कुमार बताते हैं कि शुकदेवजी द्वारा प्रतिपादित भागवत-कथा ज्ञानयज्ञ है; इसके श्रवण से भक्ति, ज्ञान और वैराग्य पुष्ट होते हैं।</p>
+<div class="verse"><div class="vhead">श्लोक-अध्ययन • माहात्म्य २.६०–६३</div><div class="sanskrit">सत्कर्मसूचको नूनं ज्ञानयज्ञः स्मृतो बुधैः ।
+श्रीमद्भागवतालापः स तु गीतः शुकादिभिः ॥६०॥
+
+भक्तिज्ञानविरागाणां तद्घोषेण बलं महत् ।
+व्रजिष्यति द्वयोः कष्टं सुखं भक्तेर्भविष्यति ॥६१॥
+
+प्रलयं हि गमिष्यन्ति श्रीमद्भागवतध्वनेः ।
+कलेर्दोषा इमे सर्वे सिंहशब्दाद् वृका इव ॥६२॥
+
+ज्ञानवैराग्यसंयुक्ता भक्तिः प्रेमरसावहा ।
+प्रतिगेहं प्रतिजनं ततः क्रीडां करिष्यति ॥६३॥</div><div class="vbody"><div class="meaning"><b>हिन्दी अर्थ:</b> ज्ञानीजन भागवत-कथा के श्रवण और कीर्तन को ज्ञानयज्ञ कहते हैं। कथा की ध्वनि से भक्ति, ज्ञान और वैराग्य को बल मिलता है। जैसे सिंह की गर्जना से वन के भयभीत जीव भागते हैं, वैसे ही भागवत-ध्वनि से कलियुग के दोष दूर होते हैं। तब ज्ञान-वैराग्य से युक्त प्रेममयी भक्ति घर-घर और जन-जन के हृदय में स्थान पाएगी।</div><p><b>मुख्य शब्द:</b> ज्ञानयज्ञ—ज्ञान और भगवत्तत्त्व के प्रसार का यज्ञ; घोष—कथा-ध्वनि; प्रेमरसावहा—प्रेम-रस प्रवाहित करने वाली।</p></div></div>
+<h3>दूध, घी और गन्ने का दृष्टान्त</h3><p>कुमार भागवत-कथा की विशिष्टता समझाने के लिए दूध में स्थित घी और गन्ने में व्याप्त मिठास के दृष्टान्त देते हैं। सार पहले से विद्यमान हो सकता है, पर उचित प्रक्रिया से वह स्पष्ट और आस्वाद्य होता है। इसी प्रकार वेद-वेदान्त का तत्त्व भागवत-कथा में भक्तिरस के रूप में सुबोध होकर सामने आता है।</p>
+<div class="speaker"><b>कथावाचक के लिए विस्तार:</b><p>“कथा केवल समय बिताने का साधन नहीं, यह ज्ञानयज्ञ है। यज्ञ में आहुति दी जाती है; भागवत-श्रवण में हम अहंकार, संशय, विषयासक्ति और अविवेक को भगवान् के चरणों में समर्पित करने का अभ्यास करते हैं। जब श्रोता श्रद्धा से सुनता है, मनन करता है और जीवन में उतारता है, तभी कथा का फल आचरण में दिखाई देता है।”</p></div>
+<p><b>शास्त्रीय सम्बन्ध:</b> इस अध्याय का भाव श्रीमद्भागवत प्रथम स्कन्ध २.६–१२ में प्रतिपादित निष्काम भक्ति, उससे उत्पन्न ज्ञान-वैराग्य और तत्त्व के ब्रह्म-परमात्मा-भगवान् रूपों से संवाद करता है। दोनों ग्रंथों के उद्धरण अलग-अलग संदर्भ सहित प्रस्तुत करें।</p>
+<div class="panel" style="background:#fffaf0;border:1px solid #d8c69f;margin-top:18px">
+<h3>अध्याय २ का विस्तृत अध्ययन-पत्र</h3>
+<h4>प्रसंग-क्रम</h4>
+<ol>
+<li>नारदजी भक्ति को आश्वासन देते हैं कि वे ज्ञान और वैराग्य को पुनः पुष्ट करने का उपाय खोजेंगे।</li>
+<li>वेद-वेदान्त और गीता का स्मरण कराने पर भी ज्ञान-वैराग्य की जड़ता तत्काल दूर नहीं होती।</li>
+<li>आकाशवाणी नारदजी को सत्कर्म और भागवत-श्रवण से सम्बन्धित उपाय खोजने को प्रेरित करती है।</li>
+<li>नारदजी सनक, सनन्दन, सनातन और सनत्कुमार से मिलकर प्रश्न करते हैं।</li>
+<li>कुमार भागवत-कथा को ज्ञानयज्ञ बताते हैं—ऐसा श्रवण जो हृदय में भक्ति, विवेक और अनासक्ति जगाए।</li>
+</ol>
+<h4>श्लोक २.६०–६३: पदच्छेद और अन्वय (चयनित पद)</h4>
+<p><b>पदच्छेद:</b> सत्कर्म-सूचकः / नूनम् / ज्ञान-यज्ञः / स्मृतः / बुधैः। श्रीमद्-भागवत-आलापः / सः / तु / गीतः / शुक-आदिभिः।</p>
+<p><b>अन्वय:</b> शुकादिभिः गीतः श्रीमद्भागवत-आलापः नूनं बुधैः ज्ञानयज्ञः स्मृतः।</p>
+<p><b>शब्दार्थ:</b> आलापः—कथा/उच्चारण; ज्ञानयज्ञः—ज्ञानरूप यज्ञ; बुधैः—विवेकी जनों द्वारा; घोषः—ध्वनि/प्रचार; बलम्—पुष्टि/सामर्थ्य।</p>
+<h4>ज्ञानयज्ञ का अर्थ</h4>
+<p>यज्ञ में समर्पण, अनुशासन, पवित्र उद्देश्य और सामूहिक सहभागिता होती है। भागवत-श्रवण को ज्ञानयज्ञ कहने का भाव यह है कि श्रोता अपने भीतर के संशय, अहंकार, ईर्ष्या और आसक्ति को पहचानकर भगवान् के उपदेश के प्रकाश में उनका परिष्कार करे। केवल कथा सुन लेना पर्याप्त नहीं; सुनना, विचारना, प्रश्न करना और आचरण में उतारना—ये चारों चरण आवश्यक हैं।</p>
+<h4>दृष्टान्त का उपयोग</h4>
+<p>दूध में घी की सम्भावना रहती है, पर मन्थन और प्रक्रिया से वह प्रकट होता है। गन्ने में मिठास रहती है, पर उसे उचित रीति से ग्रहण करने पर रस मिलता है। इसी प्रकार शास्त्र का सार श्रद्धा, अध्ययन, मनन और सत्संग से साधक के अनुभव में उतरता है। दृष्टान्त को मूल श्लोक का शाब्दिक अर्थ न बताकर व्याख्यात्मक उदाहरण के रूप में प्रस्तुत करें।</p>
+<div class="speaker"><b>कथावाचक प्रस्तुति:</b><p>“कथा को ज्ञानयज्ञ क्यों कहा? क्योंकि यहाँ केवल दीपक नहीं जलता, विवेक भी जागता है। केवल पुष्प नहीं चढ़ते, अपने दोषों को पहचानने का संकल्प भी चढ़ता है। केवल कान कथा नहीं सुनते, मन को भी सुनना पड़ता है। जब भागवत की वाणी हमारे व्यवहार में उतरती है, तभी भक्ति पुष्ट होती है और ज्ञान-वैराग्य जागते हैं।”</p></div>
+<h4>श्रोता से मनन-प्रश्न</h4><ul><li>मैं कथा में केवल मनोरंजन खोजता हूँ या आत्मपरिवर्तन भी?</li><li>सुने हुए किसी एक उपदेश को अगले सात दिनों में व्यवहार में कैसे लाऊँ?</li><li>मेरे जीवन में कौन-सी आसक्ति विवेक को ढकती है?</li></ul>
+<p><b>अगले अध्याय से सेतु:</b> उपाय निश्चित हुआ—भागवत-श्रवण। अब नारदजी पूछते हैं कि ज्ञानयज्ञ कहाँ, किस विधि से और कितने समय में सम्पन्न हो।</p>
+</div>
+
 </section>
 
-<section id="katha-view" class="hidden">
- <div class="panel">
-  <h2>भाग 2 — सम्पूर्ण कथा एवं कथावाचक प्रशिक्षण</h2><div class="gold-line"></div>
-  <h3>1. कथा का ऐतिहासिक एवं पौराणिक संदर्भ</h3>
-  <p>[युग, स्थान, सभा, वक्ता, श्रोता और कथा-प्रसंग का स्रोत-आधारित परिचय]</p>
-  <h3>2. प्रसंग की पूर्वपीठिका</h3>
-  <p>[इस प्रसंग से पहले क्या हुआ और यह प्रसंग यहाँ क्यों आता है?]</p>
-  <h3>3. पात्र-परिचय एवं चरित्र-विश्लेषण</h3>
-  <p>[प्रमुख पात्रों के कथन, कर्म, भाव और कथा में भूमिका]</p>
-  <h3>4. क्रमबद्ध कथा-विस्तार</h3>
-  <p>[घटनाओं को मूल ग्रंथ के क्रम में लिखें। परंपरागत आख्यान और मूल पाठ में अंतर हो तो स्पष्ट चिह्नित करें।]</p>
-  <h3>5. उन्नत तात्त्विक व्याख्या</h3>
-  <p>[भक्ति, ज्ञान, वैराग्य, ईश्वर-तत्त्व, जीव-तत्त्व और साधना के विषयों का प्रमाण-आधारित विवेचन]</p>
-  <h3>6. दृष्टान्त एवं श्रोताओं से संवाद</h3>
-  <p>[उपयुक्त दृष्टान्त, विचारोत्तेजक प्रश्न और सरल जीवन-संबंधी उदाहरण]</p>
-  <h3>7. मंचीय प्रस्तुति संकेत</h3>
-  <ul><li>प्रसंग बदलने से पहले संक्षिप्त भूमिका दें।</li><li>श्लोक का उच्चारण स्पष्ट और अर्थ के अनुरूप रखें।</li><li>भावपूर्ण अंशों में स्वाभाविक विराम रखें; कृत्रिम नाटकीयता न जोड़ें।</li><li>श्रोताओं के प्रश्नों का उत्तर मूल प्रसंग और प्रमाण से जोड़ें।</li></ul>
-  <h3>8. पूर्ण बोलने योग्य कथा-पटकथा</h3>
-  <div class="speaker">[यहाँ आरम्भ से समापन तक मंच पर बोले जाने योग्य विस्तृत स्क्रिप्ट जोड़ें। वक्ता के अपने शब्द, उद्धरण और टीका को अलग पहचान दें।]</div>
-  <h3>9. अगले प्रसंग से सेतु</h3>
-  <p>[अगले अध्याय/प्रसंग की ओर ले जाने वाला संक्षिप्त, अर्थपूर्ण संक्रमण]</p>
- </div>
-</section>
+<section class="panel chapter searchable" id="ch3"><div class="chapter-title"><div class="num">३</div><div><h2>तृतीय अध्याय — ज्ञानयज्ञ का आयोजन और भागवत-महिमा</h2><span class="tag">गंगाद्वार का आनन्द-तट</span></div></div><div class="line"></div>
+<h3>क्रमबद्ध कथा-सार</h3><p>नारदजी कुमारों से पूछते हैं कि भागवत-कथा कहाँ, कितने दिनों में और किस विधि से की जाए। कुमार गंगाद्वार के समीप आनन्द नामक रमणीय स्थान का निर्देश करते हैं। नारदजी और कुमार वहाँ पहुँचते हैं। कथा-श्रवण के लिए ऋषि, देव, तीर्थ, वेद और उपनिषदों के आने का वर्णन है। सभा में कुमार भागवत की महिमा बताते हैं—कथा का श्रवण मनुष्य को संसार-चक्र से बाहर निकलने की दिशा देता है और घर को तीर्थवत् बना सकता है।</p>
+<div class="verse"><div class="vhead">श्लोक-अध्ययन • माहात्म्य ३.१–३</div><div class="sanskrit">ज्ञानयज्ञं करिष्यामि शुकशास्त्रकथोज्ज्वलम् ।
+भक्तिज्ञानविरागाणां स्थापनार्थं प्रयत्नतः ॥१॥
 
-<section id="slides-view" class="hidden">
- <div class="slide-shell">
-  <div class="slide" aria-live="polite">
-   <div class="slide-kicker" id="slide-kicker">BHАKTIRANGAM • प्रस्तुति</div>
-   <h2 id="slide-title">मंगलाचरण एवं विषय-परिचय</h2>
-   <p id="slide-text">श्रीमद्भागवत महात्म्य\nअध्याय प्रथम</p>
-   <div class="slide-foot" id="slide-foot">शास्त्र • भक्ति • कथा</div>
-  </div>
-  <div class="slide-controls">
-   <button id="prev">← पिछली स्लाइड</button>
-   <span class="slide-count" id="slide-count">1 / 6</span>
-   <button id="next">अगली स्लाइड →</button>
-   <button id="full">⛶ पूर्ण स्क्रीन</button>
-  </div>
-  <div class="notes"><h3>🎙️ वक्ता नोट्स</h3><p id="speaker-notes">यहाँ इस स्लाइड के लिए विस्तृत बोलने योग्य व्याख्या दिखाई जाएगी।</p></div>
- </div>
- <p class="notice">प्रस्तुति के शीर्षक और नोट्स नमूना ढाँचा हैं। प्रमाणित पाठ और अध्याय की वास्तविक घटनाओं के अनुसार इन्हें संपादित करें।</p>
-</section>
-</main>
-<footer>॥ श्रीकृष्णार्पणमस्तु ॥ • Bhaktirangam Digital Library</footer>
+कुत्र कार्यो मया यज्ञः स्थल तद्वाच्यतामिह ।
+महिमा शुकशास्त्रस्य वक्तव्यो वेदपारगैः ॥२॥
 
-<script>
-const modes={study:document.getElementById('study-view'),katha:document.getElementById('katha-view'),slides:document.getElementById('slides-view')};
-document.querySelectorAll('.mode-btn').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
- Object.entries(modes).forEach(([key,el])=>el.classList.toggle('hidden',key!==btn.dataset.mode));
- document.getElementById('intro').classList.toggle('hidden',btn.dataset.mode==='slides');
-}));
-document.getElementById('search').addEventListener('input',e=>{
- const q=e.target.value.trim().toLocaleLowerCase('hi');
- document.querySelectorAll('.searchable').forEach(card=>card.classList.toggle('hidden',q&&!card.innerText.toLocaleLowerCase('hi').includes(q)));
-});
-const slides=[
- {k:'प्रस्तुति • 01',t:'मंगलाचरण एवं विषय-परिचय',p:'श्रीमद्भागवत महात्म्य\nअध्याय प्रथम',f:'शास्त्र • भक्ति • कथा',n:'यहाँ प्रमाणित मंगलाचरण का पाठ करें। उसके बाद कथा के विषय, स्रोत-ग्रंथ और आज के प्रसंग की संक्षिप्त भूमिका दें।'},
- {k:'प्रस्तुति • 02',t:'कथा का स्रोत एवं परंपरा',p:'पद्मपुराण • उत्तरखण्ड\n(संबंधित संस्करण का विवरण जोड़ें)',f:'स्रोत स्पष्ट रखें',n:'श्रोताओं को बताएँ कि आज का पाठ किस ग्रंथ और किस खण्ड से लिया गया है। संस्करण, पाठभेद या परंपरागत व्याख्या हो तो उसका भेद स्पष्ट करें।'},
- {k:'प्रस्तुति • 03',t:'प्रसंग की पूर्वपीठिका',p:'स्थान • पात्र • संवाद\n[सत्यापित विवरण जोड़ें]',f:'प्रसंग का क्रम',n:'इस प्रसंग से पहले की घटनाओं का संक्षिप्त परिचय दें। मूल ग्रंथ में जो क्रम है उसी का पालन करें।'},
- {k:'प्रस्तुति • 04',t:'मूल श्लोक एवं भाव',p:'[प्रमाणित संस्कृत श्लोक यहाँ जोड़ें]',f:'श्लोक • अर्थ • भाव',n:'श्लोक का स्पष्ट पाठ करें। फिर पदों का अर्थ, सरल अनुवाद और प्रसंगानुसार भावार्थ समझाएँ।'},
- {k:'प्रस्तुति • 05',t:'तात्त्विक संदेश',p:'भक्ति • ज्ञान • वैराग्य\n[प्रमाणित विवेचन जोड़ें]',f:'सिद्धान्त को प्रसंग से जोड़ें',n:'इस प्रसंग से निकलने वाले तात्त्विक संदेश को संबंधित शास्त्रीय प्रमाण के साथ रखें। अपनी व्याख्या को मूल उद्धरण न बताएं।'},
- {k:'प्रस्तुति • 06',t:'चिन्तन एवं समापन',p:'कथा का संदेश\n[जीवनोपयोगी निष्कर्ष जोड़ें]',f:'हरि-स्मरण',n:'मुख्य संदेश का सार दें। श्रोताओं को एक व्यावहारिक चिंतन-बिंदु दें और अगले प्रसंग की भूमिका बनाएँ।'}
-];
-let current=0;
-function showSlide(){
- const s=slides[current];
- document.getElementById('slide-kicker').textContent=s.k;
- document.getElementById('slide-title').textContent=s.t;
- document.getElementById('slide-text').textContent=s.p;
- document.getElementById('slide-foot').textContent=s.f;
- document.getElementById('speaker-notes').textContent=s.n;
- document.getElementById('slide-count').textContent=(current+1)+' / '+slides.length;
-}
-document.getElementById('prev').onclick=()=>{current=(current-1+slides.length)%slides.length;showSlide()};
-document.getElementById('next').onclick=()=>{current=(current+1)%slides.length;showSlide()};
-document.getElementById('full').onclick=()=>document.querySelector('.slide-shell').requestFullscreen?.();
-document.addEventListener('keydown',e=>{
- if(!modes.slides.classList.contains('hidden')){
-  if(e.key==='ArrowRight')document.getElementById('next').click();
-  if(e.key==='ArrowLeft')document.getElementById('prev').click();
- }
-});
-showSlide();
-</script>
-</body>
-</html>
+कियद्भिर्दिवसैः श्राव्या श्रीमद्भागवती कथा ।
+को विधिस्तत्र कर्तव्यो ममेदं ब्रुवतामितः ॥३॥</div><div class="vbody"><div class="meaning"><b>हिन्दी अर्थ:</b> नारदजी कहते हैं—मैं शुकदेवजी के शास्त्र की उज्ज्वल कथा द्वारा भक्ति, ज्ञान और वैराग्य की स्थापना के लिए ज्ञानयज्ञ करना चाहता हूँ। बताइए कि यह यज्ञ कहाँ हो, भागवत की महिमा कैसे कही जाए, कथा कितने दिनों तक हो और उसकी विधि क्या हो।</div><p><b>भाव:</b> नारदजी केवल उपदेश सुनकर नहीं रुकते; वे उसे व्यवस्थित साधना और लोककल्याण के कार्य में बदलना चाहते हैं।</p></div></div>
+<div class="verse"><div class="vhead">श्लोक-अध्ययन • माहात्म्य ३.२४–२६</div><div class="sanskrit">अथ ते वर्ण्यतेऽस्माभिर्महिमा शुकशास्त्रजः ।
+यस्य श्रवणमात्रेण मुक्तिः करतले स्थिता ॥२४॥
+
+सदा सेव्या सदा सेव्या श्रीमद्भागवती कथा ।
+यस्याः श्रवणमात्रेण हरिश्चित्तं समाश्रयेत् ॥२५॥
+
+ग्रन्थोऽष्टादशसाहस्रो द्वादशस्कन्धसम्मितः ।
+परीक्षिच्छुकसंवादः शृणु भागवतं ततः ॥२६॥</div><div class="vbody"><div class="meaning"><b>हिन्दी अर्थ:</b> कुमार कहते हैं—अब हम शुकशास्त्र अर्थात् भागवत की महिमा बताते हैं। इस कथा का आदरपूर्वक श्रवण करना चाहिए। यह परीक्षित और शुकदेव के संवाद के रूप में बारह स्कन्धों में व्यवस्थित अठारह हजार श्लोकों वाला ग्रंथ कहा गया है।</div><p><b>पाठ-सावधानी:</b> श्लोक २६ में ग्रंथ-परम्परा का पारम्परिक वर्णन है। संस्करणानुसार पाठ और श्लोक-संख्या का मिलान करें।</p></div></div>
+<h3>तात्त्विक संदेश</h3><p>कथा-स्थल का चयन केवल भौतिक सुविधा नहीं; वह शान्ति, सत्संग, श्रवण-सुलभता और एकाग्रता का प्रतीक है। “घर तीर्थरूप हो” का भाव यह है कि जहाँ नियमित हरिकथा, सदाचार और सेवा का वातावरण बने, वहाँ जीवन पवित्र दिशा ग्रहण करता है।</p>
+<div class="speaker"><b>मंचीय विस्तार:</b><p>“कथा का आयोजन केवल मंडप खड़ा कर देने से पूर्ण नहीं होता। सबसे पहले मन में स्थान बनाना पड़ता है। जहाँ श्रोता का मन शांत हो, वक्ता का उद्देश्य सेवा हो और विषय का केन्द्र भगवान् हों—वहीं ज्ञानयज्ञ आरम्भ होता है। नारदजी का प्रश्न सिखाता है कि भक्ति के कार्य में भी योजना, मर्यादा और उत्तरदायित्व आवश्यक हैं।”</p></div>
+<div class="panel" style="background:#fffaf0;border:1px solid #d8c69f;margin-top:18px">
+<h3>अध्याय ३ का विस्तृत अध्ययन-पत्र</h3>
+<h4>कथा का विस्तार और मंचीय क्रम</h4>
+<p>नारदजी का प्रश्न अत्यन्त व्यावहारिक है—केवल महिमा जानना पर्याप्त नहीं; आयोजन की मर्यादा भी समझनी होगी। कुमार गंगाद्वार के निकट आनन्द नामक स्थान का निर्देश करते हैं। कथा-सभा में ऋषियों, देवों, तीर्थों, वेदों और उपनिषदों का आगमन वर्णित है। यह वर्णन भागवत-श्रवण को समस्त वैदिक साधना के सार से जोड़ने वाला का
