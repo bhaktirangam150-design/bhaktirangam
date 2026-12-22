@@ -3,518 +3,507 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>श्रीमद्भागवत महात्म्य (संपूर्ण ६ अध्याय) | भक्तिरंगम डिजिटल लाइब्रेरी</title>
+  <title>श्रीमद्भागवत महात्म्य (संपूर्ण ६ अध्याय) | Bhaktirangam Digital Library</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
+      --navy-deep: #091220;
       --navy: #0f1b2d;
-      --navy-light: #1a2d47;
+      --navy-card: #15253d;
       --gold: #d4af37;
-      --gold-soft: #f3e5ab;
-      --cream: #fcf8ef;
-      --text: #222831;
-      --muted: #5a6270;
-      --saffron: #b85d19;
-      --border: #e3d6b8;
-      --card-bg: #ffffff;
+      --gold-light: #f3e5ab;
+      --text-light: #eef2f6;
+      --text-muted: #c2ccd9;
+      --saffron: #e67e22;
+      --border-gold: rgba(212, 175, 55, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Noto Serif Devanagari', serif;
-      background-color: var(--cream);
-      color: var(--text);
-      line-height: 1.75;
+      background-color: var(--navy-deep);
+      color: var(--text-light);
+      line-height: 1.8;
     }
 
-    /* Header */
     header {
-      background: linear-gradient(135deg, var(--navy), var(--navy-light));
-      color: var(--cream);
-      padding: 2rem 1rem 1.5rem;
+      background: linear-gradient(180deg, #060d17 0%, var(--navy) 100%);
       text-align: center;
-      border-bottom: 4px solid var(--gold);
+      padding: 2.2rem 1.2rem 1.8rem;
+      border-bottom: 3px solid var(--gold);
     }
     .brand {
       font-family: 'Poppins', sans-serif;
-      font-size: 0.85rem;
-      letter-spacing: 2px;
-      color: var(--gold-soft);
+      font-size: 0.82rem;
+      letter-spacing: 2.5px;
+      color: var(--gold-light);
       text-transform: uppercase;
       margin-bottom: 0.5rem;
     }
-    header h1 {
-      font-size: 2rem;
-      color: var(--gold);
-      margin-bottom: 0.4rem;
-    }
-    header p {
-      font-size: 1rem;
-      color: #dbe2ec;
-      max-width: 750px;
-      margin: 0 auto;
-    }
+    header h1 { font-size: 2rem; color: var(--gold); margin-bottom: 0.4rem; }
+    header p { max-width: 820px; margin: 0 auto; color: var(--text-muted); font-size: 0.98rem; }
 
-    /* Nav & Controls */
-    .top-bar {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
+    .control-bar {
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      background: rgba(9, 18, 32, 0.96);
+      border-bottom: 1px solid var(--border-gold);
+      backdrop-filter: blur(6px);
+      padding: 0.7rem 1rem;
     }
-    .controls {
-      max-width: 1100px;
+    .controls-inner {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0.75rem 1rem;
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
       align-items: center;
       justify-content: space-between;
     }
-    .search-box {
+    .search-input {
       flex: 1;
-      min-width: 220px;
+      min-width: 240px;
       padding: 0.5rem 0.9rem;
-      border: 1px solid var(--border);
+      background: var(--navy-card);
+      color: var(--text-light);
+      border: 1px solid var(--border-gold);
       border-radius: 6px;
       font-family: inherit;
       font-size: 0.95rem;
     }
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
     .btn {
-      background: var(--navy);
-      color: var(--gold-soft);
+      background: var(--navy-card);
+      color: var(--gold-light);
       border: 1px solid var(--gold);
       padding: 0.45rem 0.85rem;
       border-radius: 6px;
       cursor: pointer;
-      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
-      font-size: 0.85rem;
+      font-family: inherit;
+      font-size: 0.88rem;
       transition: 0.2s;
     }
-    .btn:hover { background: var(--navy-light); }
-    .btn-outline {
-      background: transparent;
-      color: var(--navy);
-      border: 1px solid var(--navy);
-    }
-    .btn-outline:hover { background: #eef1f5; }
+    .btn:hover { background: var(--gold); color: var(--navy-deep); font-weight: 600; }
 
-    /* Chapter Tabs */
-    .tabs {
-      max-width: 1100px;
-      margin: 1rem auto 0;
+    .nav-tabs {
+      max-width: 1180px;
+      margin: 1.2rem auto 0;
       padding: 0 1rem;
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
+      justify-content: center;
     }
     .tab-btn {
-      padding: 0.55rem 1rem;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
+      background: var(--navy-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-gold);
+      padding: 0.5rem 1rem;
       border-radius: 6px;
       cursor: pointer;
       font-family: inherit;
       font-weight: 600;
       font-size: 0.92rem;
-      transition: 0.2s;
     }
     .tab-btn.active {
-      background: var(--navy);
-      color: var(--gold);
-      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold-light);
     }
 
-    /* Main Content */
-    main {
-      max-width: 1100px;
-      margin: 1.5rem auto 3rem;
-      padding: 0 1rem;
-    }
-    .chapter-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    main { max-width: 1180px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+    .section-card {
+      background: var(--navy);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
       padding: 1.8rem;
       margin-bottom: 2rem;
-      box-shadow: 0 4px 14px rgba(15, 27, 45, 0.05);
       display: none;
     }
-    .chapter-card.active { display: block; }
-    .chapter-header {
+    .section-card.active { display: block; }
+
+    .section-header {
       border-bottom: 2px solid var(--gold);
       padding-bottom: 0.8rem;
       margin-bottom: 1.4rem;
     }
-    .chapter-badge {
+    .badge {
       display: inline-block;
-      background: var(--gold-soft);
-      color: var(--navy);
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
       padding: 0.15rem 0.65rem;
       border-radius: 4px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 0.3rem;
+      font-size: 0.8rem;
+      margin-bottom: 0.35rem;
     }
-    .chapter-header h2 {
-      color: var(--navy);
-      font-size: 1.55rem;
-    }
+    .section-header h2 { font-size: 1.65rem; color: var(--gold); }
 
-    /* Prasang Box */
-    .prasang-box {
-      background: #fdf6e7;
+    .story-block {
+      background: rgba(255, 255, 255, 0.03);
       border-left: 4px solid var(--saffron);
-      padding: 1rem 1.25rem;
-      border-radius: 6px;
-      margin-bottom: 1.5rem;
-    }
-    .prasang-box h3 {
-      color: var(--saffron);
-      font-size: 1.1rem;
-      margin-bottom: 0.4rem;
-    }
-
-    /* Shloka Card */
-    .shloka-box {
-      border: 1px solid var(--border);
+      padding: 1.2rem 1.4rem;
       border-radius: 8px;
-      padding: 1.2rem;
-      margin-bottom: 1.25rem;
-      background: #fffefb;
-      position: relative;
+      margin-bottom: 1.6rem;
     }
-    .shloka-meta {
+    .story-block h3 { color: #f39c12; font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .story-block p { margin-bottom: 0.7rem; }
+
+    .shloka-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 1.3rem;
+      margin-bottom: 1.4rem;
+    }
+    .shloka-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 0.6rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
-    .shloka-tag {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--saffron);
-      background: #fbeee2;
-      padding: 0.15rem 0.55rem;
-      border-radius: 4px;
-    }
+    .shloka-ref { color: var(--gold-light); font-weight: 700; font-size: 0.88rem; }
     .copy-btn {
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 0.25rem 0.6rem;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.2rem 0.6rem;
       border-radius: 4px;
       cursor: pointer;
       font-size: 0.8rem;
-      color: var(--navy);
     }
-    .copy-btn:hover { background: var(--gold-soft); }
-    .shloka-text {
-      font-size: 1.22rem;
-      font-weight: 600;
-      color: var(--navy);
-      text-align: center;
-      margin: 0.6rem 0 0.9rem;
-      white-space: pre-line;
-    }
-    .meaning-section {
-      border-top: 1px dashed var(--border);
-      padding-top: 0.8rem;
-      font-size: 0.96rem;
-    }
-    .meaning-section p { margin-bottom: 0.45rem; }
-    .label {
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .grammar-note {
-      background: #f2f5f9;
-      padding: 0.55rem 0.8rem;
-      border-radius: 5px;
-      margin-top: 0.5rem;
-      font-size: 0.9rem;
-      color: #2c3e50;
-    }
-
-    /* Kathavachak Box */
-    .kathavachak-box {
-      background: #0f1b2d;
-      color: #f8f5ec;
-      padding: 1.1rem 1.3rem;
-      border-radius: 8px;
-      border-left: 4px solid var(--gold);
-      margin-top: 1.5rem;
-    }
-    .kathavachak-box h3 {
+    .copy-btn:hover { background: var(--gold); color: var(--navy-deep); }
+    .shloka-sanskrit {
+      font-size: 1.25rem;
       color: var(--gold);
-      font-size: 1.08rem;
-      margin-bottom: 0.4rem;
+      text-align: center;
+      padding: 0.8rem;
+      background: rgba(9, 18, 32, 0.65);
+      border-radius: 6px;
+      border: 1px dashed var(--border-gold);
+      margin-bottom: 0.9rem;
+      white-space: pre-line;
+      font-weight: 600;
     }
-    .kathavachak-box ul {
-      padding-left: 1.3rem;
-      font-size: 0.95rem;
+    .analysis-grid { display: grid; grid-template-columns: 1fr; gap: 0.55rem; font-size: 0.95rem; }
+    .analysis-item {
+      background: rgba(9, 18, 32, 0.45);
+      padding: 0.6rem 0.85rem;
+      border-radius: 5px;
+      border-left: 3px solid rgba(212, 175, 55, 0.55);
     }
-    .kathavachak-box li { margin-bottom: 0.3rem; }
+    .analysis-item strong { color: var(--gold-light); }
 
-    /* Toast */
+    .katha-note {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--border-gold);
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin-top: 1.2rem;
+    }
+    .katha-note h4 { color: var(--gold); margin-bottom: 0.4rem; }
+
     #toast {
       visibility: hidden;
-      min-width: 200px;
-      background-color: var(--navy);
-      color: var(--gold);
-      text-align: center;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-weight: 700;
+      padding: 10px 20px;
       border-radius: 6px;
-      padding: 10px 16px;
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 999;
-      border: 1px solid var(--gold);
-      font-size: 0.9rem;
     }
-    #toast.show { visibility: visible; animation: fadein 0.3s, fadeout 0.3s 2s; }
-    @keyframes fadein { from { opacity: 0; bottom: 10px; } to { opacity: 1; bottom: 24px; } }
-    @keyframes fadeout { from { opacity: 1; bottom: 24px; } to { opacity: 0; bottom: 10px; } }
+    #toast.show { visibility: visible; }
 
     footer {
       text-align: center;
-      padding: 1.5rem;
-      background: var(--navy);
-      color: #cbd5e1;
-      font-size: 0.88rem;
+      padding: 1.4rem;
+      background: #060d17;
       border-top: 2px solid var(--gold);
+      color: var(--text-muted);
+      font-size: 0.88rem;
     }
 
     @media print {
-      .top-bar, .tabs, .copy-btn, footer { display: none !important; }
-      .chapter-card { display: block !important; box-shadow: none; border: 1px solid #ccc; page-break-after: always; }
-      body { background: #fff; }
+      body { background: #fff; color: #000; }
+      .control-bar, .nav-tabs, .copy-btn, footer { display: none !important; }
+      .section-card { display: block !important; background: #fff; color: #000; border: 1px solid #999; page-break-after: always; }
+      .shloka-sanskrit, .analysis-item strong, .section-header h2, .katha-note h4 { color: #000 !important; }
+      .shloka-card, .story-block, .analysis-item, .katha-note { background: #fff !important; border: 1px solid #ccc; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">भक्तिरंगम • ग्लोबल सनातन डिजिटल लाइब्रेरी</div>
-  <h1>श्रीमद्भागवत महात्म्य (पद्मपुराण, उत्तरखण्ड)</h1>
-  <p>नये विद्यार्थियों एवं कथावाचकों के लिए संपूर्ण ६ अध्यायों का सरल, व्याकरणसम्मत अध्ययन एवं कथा-प्रसंग मार्गदर्शक</p>
+  <div class="brand">BHAKTIRANGAM • GLOBAL SANATAN DIGITAL LIBRARY</div>
+  <h1>श्रीमद्भागवत महात्म्य (संपूर्ण ६ अध्याय)</h1>
+  <p>पद्मपुराण (उत्तरखण्ड) • कथावाचक प्रशिक्षण एवं विद्यार्थी अध्ययन ग्रन्थ</p>
 </header>
 
-<div class="top-bar">
-  <div class="controls">
-    <input type="text" id="searchInput" class="search-box" placeholder="श्लोक, प्रसंग, या शब्द खोजें..." oninput="filterContent()" />
-    <div class="btn-group">
-      <button class="btn" onclick="toggleAllMeanings()" id="toggleMeaningBtn">अर्थ छिपाएँ</button>
-      <button class="btn btn-outline" onclick="showAllChapters()">सभी ६ अध्याय देखें</button>
+<div class="control-bar">
+  <div class="controls-inner">
+    <input type="text" id="searchInput" class="search-input" placeholder="श्लोक, प्रसंग, या शब्द खोजें..." oninput="filterContent()" />
+    <div>
+      <button class="btn" onclick="toggleAnalysis()" id="toggleBtn">अर्थ छिपाएँ</button>
+      <button class="btn" onclick="showAll()">सभी ६ अध्याय देखें</button>
       <button class="btn" onclick="window.print()">प्रिंट / PDF</button>
     </div>
   </div>
 </div>
 
-<div class="tabs" id="chapterTabs">
-  <button class="tab-btn active" onclick="openChapter(1, this)">अध्याय १</button>
-  <button class="tab-btn" onclick="openChapter(2, this)">अध्याय २</button>
-  <button class="tab-btn" onclick="openChapter(3, this)">अध्याय ३</button>
-  <button class="tab-btn" onclick="openChapter(4, this)">अध्याय ४</button>
-  <button class="tab-btn" onclick="openChapter(5, this)">अध्याय ५</button>
-  <button class="tab-btn" onclick="openChapter(6, this)">अध्याय ६</button>
-</div>
+<nav class="nav-tabs" id="navTabs">
+  <button class="tab-btn active" onclick="openTab('ch1', this)">अध्याय १</button>
+  <button class="tab-btn" onclick="openTab('ch2', this)">अध्याय २</button>
+  <button class="tab-btn" onclick="openTab('ch3', this)">अध्याय ३</button>
+  <button class="tab-btn" onclick="openTab('ch4', this)">अध्याय ४</button>
+  <button class="tab-btn" onclick="openTab('ch5', this)">अध्याय ५</button>
+  <button class="tab-btn" onclick="openTab('ch6', this)">अध्याय ६</button>
+</nav>
 
-<main id="chaptersContainer">
+<main>
 
   <!-- अध्याय १ -->
-  <section class="chapter-card active" data-chapter="1">
-    <div class="chapter-header">
-      <span class="chapter-badge">अध्याय १ • नारद-भक्ति संवाद</span>
+  <section id="ch1" class="section-card active">
+    <div class="section-header">
+      <span class="badge">पद्मपुराण, उत्तरखण्ड • अध्याय १</span>
       <h2>मङ्गलाचरण एवं भक्ति-नारद समागम</h2>
     </div>
-
-    <div class="prasang-box">
-      <h3>कथा-प्रसंग (संक्षिप्त परिचय)</h3>
-      <p>नैमिषारण्य में शौनकादि ८८ हजार ऋषियों के प्रश्न पर सूत जी कलियुग के जीवों के कल्याण के लिए श्रीमद्भागवत महात्म्य सुनाते हैं। देवर्षि नारद पृथ्वी पर भ्रमण करते हुए वृन्दावन पहुँचे। वहाँ उन्होंने एक युवती (भक्ति) को रोते हुए देखा, जिसकी गोद में दो वृद्ध पुरुष (ज्ञान और वैराग्य) अचेत पड़े थे। नारद जी को देखकर भक्ति ने अपनी व्यथा सुनाई कि द्रविड़ देश में उत्पन्न होकर, कर्नाटक में बढ़कर, महाराष्ट्र में कुछ काल रहकर, गुजरात में जीर्ण हुई, किंतु वृन्दावन आकर फिर युवती हो गई—पर मेरे दोनों पुत्र ज्ञान और वैराग्य अभी भी वृद्ध और निस्तेज हैं।</p>
+    <div class="story-block">
+      <h3>सम्पूर्ण कथा-प्रसंग</h3>
+      <p>नैमिषारण्य में शौनकादि ८८ हजार ऋषियों ने सूत जी से कलियुग में जीवों के कल्याण का सरल उपाय पूछा। सूत जी ने बताया कि श्रीमद्भागवत की कथा ही कलियुग में भवसागर से पार उतारने वाली है।</p>
+      <p>एक बार देवर्षि नारद पृथ्वी पर भ्रमण करते हुए जब वृन्दावन पहुँचे, तो यमुना तट पर एक युवती (भक्ति) को रोते हुए देखा, जिसकी गोद में दो वृद्ध पुरुष (ज्ञान और वैराग्य) अचेत पड़े थे। भक्ति ने बताया कि वह द्रविड़ देश में जन्मी, कर्नाटक में बढ़ी, महाराष्ट्र में कुछ काल रही और गुजरात में जीर्ण हुई, पर वृन्दावन आकर फिर युवती हो गई। फिर भी उसके दोनों पुत्र ज्ञान और वैराग्य अभी तक वृद्ध और निस्तेज हैं।</p>
     </div>
 
-    <div class="shloka-box">
-      <div class="shloka-meta">
-        <span class="shloka-tag">मङ्गलाचरण • श्लोक १.१</span>
-        <button class="copy-btn" onclick="copyShloka(this)">कॉपी करें</button>
+    <div class="shloka-card">
+      <div class="shloka-top">
+        <span class="shloka-ref">अध्याय १, श्लोक १ (मङ्गलाचरण)</span>
+        <button class="copy-btn" onclick="copyText(this)">कॉपी करें</button>
       </div>
-      <div class="shloka-text">सच्चिदानन्दरूपाय विश्वोत्पत्त्यादिहेतवे ।
+      <div class="shloka-sanskrit">सच्चिदानन्दरूपाय विश्वोत्पत्त्यादिहेतवे ।
 तापत्रयविनाशाय श्रीकृष्णाय वयं नमः ॥</div>
-      <div class="meaning-section">
-        <p><span class="label">अन्वयः</span> वयं सच्चिदानन्दरूपाय, विश्वोत्पत्त्यादिहेतवे, तापत्रयविनाशाय श्रीकृष्णाय नमः (कुर्मः)।</p>
-        <p><span class="label">शब्दार्थ एवं व्याकरण:</span> <b>सच्चिदानन्दरूपाय</b> (सत् + चित् + आनन्द + रूप, चतुर्थी एकवचन — 'नमः स्वस्ति...' सूत्र से चतुर्थी विभक्ति)। <b>तापत्रयविनाशाय</b> (आध्यात्मिक, आधिदैविक, आधिभौतिक — तीन तापों का नाश करने वाले)। <b>वयं</b> (अस्मद् सर्वनाम, प्रथमा बहुवचन — हम सब)।</p>
-        <p><span class="label">सरल अर्थ:</span> जो सत्, चित् और आनन्द के स्वरूप हैं, संसार की उत्पत्ति, स्थिति और प्रलय के कारण हैं तथा तीनों प्रकार के तापों का नाश करने वाले हैं, उन भगवान श्रीकृष्ण को हम प्रणाम करते हैं।</p>
-        <p><span class="label">भावार्थ:</span> किसी भी कथा या ग्रंथ के आरंभ में त्रिविध तापों (शारीरिक-मानसिक, दैवीय और सांसारिक दुखों) की शांति के लिए परमात्मा को नमस्कार किया जाता है।</p>
+      <div class="analysis-grid">
+        <div class="analysis-item"><strong>पदच्छेद:</strong> सत्-चित्-आनन्द-रूपाय | विश्व-उत्पत्ति-आदि-हेतवे | ताप-त्रय-विनाशाय | श्रीकृष्णाय | वयम् | नमः ।</div>
+        <div class="analysis-item"><strong>अन्वय:</strong> वयं सच्चिदानन्दरूपाय, विश्वोत्पत्त्यादिहेतवे, तापत्रयविनाशाय श्रीकृष्णाय नमः (कुर्मः)।</div>
+        <div class="analysis-item"><strong>व्याकरण:</strong> 'नमः' अव्यय के योग में चतुर्थी विभक्ति ('श्रीकृष्णाय' एवं विशेषण)। तापत्रय = आध्यात्मिक, आधिदैविक, आधिभौतिक।</div>
+        <div class="analysis-item"><strong>अर्थ:</strong> जो सत्, चित् और आनन्द स्वरूप हैं, संसार की उत्पत्ति, स्थिति और प्रलय के कारण हैं तथा तीनों तापों का नाश करने वाले हैं, उन भगवान श्रीकृष्ण को हम प्रणाम करते हैं।</div>
       </div>
     </div>
 
-    <div class="shloka-box">
-      <div class="shloka-meta">
-        <span class="shloka-tag">भक्ति की कथा • श्लोक १.४८</span>
-        <button class="copy-btn" onclick="copyShloka(this)">कॉपी करें</button>
+    <div class="shloka-card">
+      <div class="shloka-top">
+        <span class="shloka-ref">अध्याय १, श्लोक ४८ (भक्ति की यात्रा)</span>
+        <button class="copy-btn" onclick="copyText(this)">कॉपी करें</button>
       </div>
-      <div class="shloka-text">उत्पन्ना द्राविडे साहं वृद्धिं कर्णाटके गता ।
+      <div class="shloka-sanskrit">उत्पन्ना द्राविडे साहं वृद्धिं कर्णाटके गता ।
 क्वचित्क्वचिन्महाराष्ट्रे गुर्जरे जीर्णतां गता ॥</div>
-      <div class="meaning-section">
-        <p><span class="label">अन्वयः</span> सा अहं द्राविडे उत्पन्ना, कर्णाटके वृद्धिं गता, क्वचित्-क्वचित् महाराष्ट्रे (स्थिता), गुर्जरे जीर्णतां गता।</p>
-        <p><span class="label">सरल अर्थ:</span> भक्ति कहती है—मैं द्रविड़ देश (दक्षिण भारत) में उत्पन्न हुई, कर्नाटक में बड़ी हुई, महाराष्ट्र में कहीं-कहीं सम्मानित हुई और गुजरात में पहुँचकर वृद्ध (कमज़ोर) हो गई।</p>
-        <div class="grammar-note"><b>साहित्य/व्याकरण टिपणी:</b> 'उत्पन्ना', 'गता' आदि में स्त्रीलिंग क्त-प्रत्यय (टाप्) का प्रयोग है क्योंकि कर्ता 'भक्ति' स्त्रीलिंग है।</div>
+      <div class="analysis-grid">
+        <div class="analysis-item"><strong>अन्वय:</strong> सा अहं द्राविडे उत्पन्ना, कर्णाटके वृद्धिं गता, क्वचित्क्वचित् महाराष्ट्रे (स्थिता), गुर्जरे जीर्णतां गता।</div>
+        <div class="analysis-item"><strong>अर्थ:</strong> भक्ति कहती है—मैं द्रविड़ देश में उत्पन्न हुई, कर्नाटक में बड़ी हुई, महाराष्ट्र में कहीं-कहीं सम्मानित हुई और गुजरात में पहुँचकर वृद्ध (कमज़ोर) हो गई।</div>
       </div>
     </div>
 
-    <div class="kathavachak-box">
-      <h3>कथावाचक निर्देश (मंच के लिए मुख्य बिंदु)</h3>
-      <ul>
-        <li>कथा के आरंभ में <b>सच्चिदानन्दरूपाय</b> का उच्चारण शांत और गंभीर स्वर में करें।</li>
-        <li>कलियुग में जीव केवल बाहरी साधनों से सुखी नहीं हो सकता; भक्ति के बिना ज्ञान और वैराग्य निष्प्राण हो जाते हैं—इस भाव को श्रोताओं से जोड़ें।</li>
-      </ul>
+    <div class="katha-note">
+      <h4>कथावाचक निर्देश</h4>
+      <p>कथा आरंभ करते समय शांत स्वर में मंगलाचरण बोलें और समझाएँ कि भक्ति के बिना ज्ञान और वैराग्य निष्प्राण हो जाते हैं।</p>
     </div>
   </section>
 
   <!-- अध्याय २ -->
-  <section class="chapter-card" data-chapter="2">
-    <div class="chapter-header">
-      <span class="chapter-badge">अध्याय २ • नारद-सनकादि संवाद</span>
-      <h2>ज्ञान-वैराग्य की अचेतना एवं वेद-पुराण के प्रयास</h2>
+  <section id="ch2" class="section-card">
+    <div class="section-header">
+      <span class="badge">पद्मपुराण, उत्तरखण्ड • अध्याय २</span>
+      <h2>नारद-सनकादि संवाद एवं आकाशवाणी</h2>
+    </div>
+    <div class="story-block">
+      <h3>सम्पूर्ण कथा-प्रसंग</h3>
+      <p>नारद जी ने ज्ञान-वैराग्य के कान में वेद, वेदांग और गीता का पाठ किया। वे दोनों जम्हाई लेकर उठे पर फिर अचेत हो गए। तभी आकाशवाणी हुई—"कोई सत्कर्म करो।" सन्तों की खोज में नारद जी बदरिकाश्रम पहुँचे, जहाँ चार बालस्वरूप मुनि—सनक, सनन्दन, सनातन और सनत्कुमार—मिले। सनकादि ने बताया कि ज्ञान-वैराग्य को जगाने का एकमात्र उपाय <strong>श्रीमद्भागवत का सप्ताह-यज्ञ</strong> है।</p>
     </div>
 
-    <div class="prasang-box">
-      <h3>कथा-प्रसंग</h3>
-      <p>भक्ति को आश्वासन देकर नारद जी ने ज्ञान और वैराग्य के कान में वेद, वेदांग और गीता के मंत्र सुनाए। वे दोनों थोड़ी देर के लिए जम्हाई लेकर उठे पर फिर से सो गए। तब नारद जी ने आकाशवाणी सुनी—"देवर्षि! कोई सत्कर्म करो, जिससे यह कार्य सिद्ध हो।" सन्तों की खोज में भ्रमण करते हुए नारद जी बदरिकाश्रम पहुँचे, जहाँ उनकी भेंट चार बालस्वरूप मुनियों—सनक, सनन्दन, सनातन और सनत्कुमार—से हुई। सनकादि ने बताया कि ज्ञान-वैराग्य को जगाने का एकमात्र अमोघ उपाय <b>श्रीमद्भागवत की कथा</b> है।</p>
-    </div>
-
-    <div class="shloka-box">
-      <div class="shloka-meta">
-        <span class="shloka-tag">नारद जी का आश्वासन • श्लोक २.३</span>
-        <button class="copy-btn" onclick="copyShloka(this)">कॉपी करें</button>
+    <div class="shloka-card">
+      <div class="shloka-top">
+        <span class="shloka-ref">अध्याय २, श्लोक ३ (नारद जी का आश्वासन)</span>
+        <button class="copy-btn" onclick="copyText(this)">कॉपी करें</button>
       </div>
-      <div class="shloka-text">मा शुचः सुभद्रे त्वं कुरु धैर्यं मनोहरे ।
+      <div class="shloka-sanskrit">मा शुचः सुभद्रे त्वं कुरु धैर्यं मनोहरे ।
 कालः कलिर्भविष्यत्येष सर्वेषां सुखवर्धनः ॥</div>
-      <div class="meaning-section">
-        <p><span class="label">अन्वयः</span> हे सुभद्रे! मनोहरे! त्वं मा शुचः, धैर्यं कुरु। एषः कलिकालः सर्वेषां सुखवर्धनः भविष्यति।</p>
-        <p><span class="label">सरल अर्थ:</span> हे कल्याणमयी भक्ति! शोक मत करो, धैर्य रखो। यह कलियुग (संतों और भक्तों के लिए) सबका सुख बढ़ाने वाला होगा।</p>
-        <p><span class="label">व्याकरण टिपणी:</span> 'मा शुचः' — निषेधार्थक अव्यय 'मा' के साथ लुङ् लकार ('शुच्' धातु), अर्थ: शोक मत करो।</p>
+      <div class="analysis-grid">
+        <div class="analysis-item"><strong>अन्वय:</strong> हे सुभद्रे! मनोहरे! त्वं मा शुचः, धैर्यं कुरु। एषः कलिकालः सर्वेषां सुखवर्धनः भविष्यति।</div>
+        <div class="analysis-item"><strong>व्याकरण:</strong> 'मा शुचः' — निषेधार्थक अव्यय 'मा' के साथ लुङ् लकार ('शुच्' धातु), अर्थ: शोक मत करो।</div>
+        <div class="analysis-item"><strong>अर्थ:</strong> हे कल्याणमयी भक्ति! शोक मत करो, धैर्य रखो। यह कलियुग सबका सुख बढ़ाने वाला होगा।</div>
       </div>
     </div>
 
-    <div class="shloka-box">
-      <div class="shloka-meta">
-        <span class="shloka-tag">कथा की महिमा • श्लोक २.६७</span>
-        <button class="copy-btn" onclick="copyShloka(this)">कॉपी करें</button>
+    <div class="shloka-card">
+      <div class="shloka-top">
+        <span class="shloka-ref">अध्याय २, श्लोक ६७ (भागवत की महिमा)</span>
+        <button class="copy-btn" onclick="copyText(this)">कॉपी करें</button>
       </div>
-      <div class="shloka-text">न गङ्गा न गया काशी न पुष्करं न च नैमिषम् ।
+      <div class="shloka-sanskrit">न गङ्गा न गया काशी न पुष्करं न च नैमिषम् ।
 एतानि सन्ति तीर्थानि भागवतस्य न कलामर्हन्ति ॥</div>
-      <div class="meaning-section">
-        <p><span class="label">सरल अर्थ:</span> गंगा, गया, काशी, पुष्कर और नैमिषारण्य—ये सभी पवित्र तीर्थ भागवत की कथा के सोलहवें हिस्से की भी बराबरी नहीं कर सकते (अर्थात जहाँ भागवत कथा होती है, वहाँ सभी तीर्थ स्वयं आ जाते हैं)।</p>
+      <div class="analysis-grid">
+        <div class="analysis-item"><strong>अर्थ:</strong> गंगा, गया, काशी, पुष्कर और नैमिषारण्य—ये सभी तीर्थ भागवत की कथा के सोलहवें हिस्से की भी बराबरी नहीं कर सकते।</div>
       </div>
-    </div>
-
-    <div class="kathavachak-box">
-      <h3>कथावाचक निर्देश</h3>
-      <ul>
-        <li>विद्यार्थियों को समझाएँ कि वेद-वेदांत केवल बुद्धि को जगाते हैं, पर <b>भागवत की रसमयी कथा</b> हृदय में बैठी भक्ति को जाग्रत करती है।</li>
-        <li>बदरिकाश्रम के शांत वातावरण और सनकादि मुनियों के बाल-स्वरूप का सुंदर वर्णन करें।</li>
-      </ul>
     </div>
   </section>
 
   <!-- अध्याय ३ -->
-  <section class="chapter-card" data-chapter="3">
-    <div class="chapter-header">
-      <span class="chapter-badge">अध्याय ३ • ज्ञान-वैराग्य जागरण</span>
+  <section id="ch3" class="section-card">
+    <div class="section-header">
+      <span class="badge">पद्मपुराण, उत्तरखण्ड • अध्याय ३</span>
       <h2>हरिद्वार में सप्ताह-यज्ञ एवं भक्ति का नर्तन</h2>
     </div>
-
-    <div class="prasang-box">
-      <h3>कथा-प्रसंग</h3>
-      <p>सनकादि मुनियों ने गंगा के तट पर हरिद्वार के 'आनन्द' नामक घाट पर श्रीमद्भागवत सप्ताह यज्ञ का आयोजन किया। जब नारद जी ने शंख बजाकर कथा का आह्वान किया, तो समस्त वेद, पुराण, तीर्थ और देवर्षि वहाँ पधारे। जैसे ही सनत्कुमार जी ने कथा आरंभ की, भक्ति अपने दोनों पुत्रों—ज्ञान और वैराग्य—के साथ तरुण (युवा) अवस्था में वहाँ "श्रीकृष्ण गोविन्द हरे मुरारे" गाती हुई नृत्य करने लगी।</p>
+    <div class="story-block">
+      <h3>सम्पूर्ण कथा-प्रसंग</h3>
+      <p>सनकादि मुनियों ने हरिद्वार के गंगा तट पर 'आनन्द' नामक घाट पर श्रीमद्भागवत सप्ताह-यज्ञ किया। समस्त वेद, उपनिषद, पुराण और तीर्थ वहाँ पधारे। जैसे ही सनत्कुमार जी ने कथा आरंभ की, भक्ति अपने दोनों पुत्रों—ज्ञान और वैराग्य—के साथ युवावस्था में "श्रीकृष्ण गोविन्द हरे मुरारे" गाती हुई नृत्य करने लगी।</p>
     </div>
 
-    <div class="shloka-box">
-      <div class="shloka-meta">
-        <span class="shloka-tag">भागवत महात्म्य • श्लोक ३.१२</span>
-        <button class="copy-btn" onclick="copyShloka(this)">कॉपी करें</button>
+    <div class="shloka-card">
+      <div class="shloka-top">
+        <span class="shloka-ref">अध्याय ३, श्लोक ४० (भक्ति का आगमन)</span>
+        <button class="copy-btn" onclick="copyText(this)">कॉपी करें</button>
       </div>
-      <div class="shloka-text">श्रीमद्भागवतालापो यत्र तत्र प्रतिष्ठति ।
-तत्रैव सर्वतीर्थानि वसन्ति नात्र संशयः ॥</div>
-      <div class="meaning-section">
-        <p><span class="label">सरल अर्थ:</span> जहाँ श्रीमद्भागवत की चर्चा होती है, वहीं सभी तीर्थ निवास करते हैं—इसमें तनिक भी संदेह नहीं है।</p>
-      </div>
-    </div>
-
-    <div class="shloka-box">
-      <div class="shloka-meta">
-        <span class="shloka-tag">भक्ति का आगमन • श्लोक ३.४०</span>
-        <button class="copy-btn" onclick="copyShloka(this)">कॉपी करें</button>
-      </div>
-      <div class="shloka-text">ततो भक्तिः समभ्येत्य युवती ज्ञानवैराग्यसहिता ।
+      <div class="shloka-sanskrit">ततो भक्तिः समभ्येत्य युवती ज्ञानवैराग्यसहिता ।
 ननर्त कृतसंकीर्तना श्रीकृष्णनामघोषैः ॥</div>
-      <div class="meaning-section">
-        <p><span class="label">सरल अर्थ:</span> तत्पश्चात् युवावस्था को प्राप्त भक्ति अपने पुत्रों ज्ञान और वैराग्य के साथ वहाँ आ पहुँची और श्रीकृष्ण के नामों का कीर्तन करती हुई नृत्य करने लगी।</p>
+      <div class="analysis-grid">
+        <div class="analysis-item"><strong>अन्वय:</strong> ततः युवती भक्तिः ज्ञानवैराग्यसहिता समभ्येत्य श्रीकृष्णनामघोषैः कृतसंकीर्तना ननर्त।</div>
+        <div class="analysis-item"><strong>अर्थ:</strong> तत्पश्चात् युवावस्था को प्राप्त भक्ति अपने पुत्रों ज्ञान और वैराग्य के साथ वहाँ आ पहुँची और श्रीकृष्ण के नामों का कीर्तन करती हुई नृत्य करने लगी।</div>
       </div>
-    </div>
-
-    <div class="kathavachak-box">
-      <h3>कथावाचक निर्देश</h3>
-      <ul>
-        <li>इस अध्याय में 'श्रीकृष्ण गोविन्द हरे मुरारे, हे नाथ नारायण वासुदेव' की मधुर धुन श्रोताओं से सामूहिक रूप से गवाएँ।</li>
-        <li>समझाएँ कि सप्ताह यज्ञ क्यों किया जाता है—सात दिनों में कलियुग के सातों दिन शुद्ध होते हैं और मन की एकाग्रता बनती है।</li>
-      </ul>
     </div>
   </section>
 
   <!-- अध्याय ४ -->
-  <section class="chapter-card" data-chapter="4">
-    <div class="chapter-header">
-      <span class="chapter-badge">अध्याय ४ • आत्मदेव और धुन्धुकारी (भाग १)</span>
-      <h2>आत्मदेव की संतान-इच्छा और धुन्धुकारी का पतन</h2>
+  <section id="ch4" class="section-card">
+    <div class="section-header">
+      <span class="badge">पद्मपुराण, उत्तरखण्ड • अध्याय ४</span>
+      <h2>आत्मदेव का उपाख्यान एवं धुन्धुकारी का पतन</h2>
+    </div>
+    <div class="story-block">
+      <h3>सम्पूर्ण कथा-प्रसंग</h3>
+      <p>तुंगभद्रा नदी के तट पर <strong>आत्मदेव</strong> नामक ब्राह्मण रहते थे। उनकी पत्नी धुन्धुली झगड़ालू थी। संतान न होने पर एक संन्यासी ने आत्मदेव को फल दिया। धुन्धुली ने वह फल गाय को खिला दिया और अपनी बहन के पुत्र को गोद लेकर <strong>धुन्धुकारी</strong> नाम रखा। गाय के गर्भ से दिव्य बालक <strong>गोकर्ण</strong> का जन्म हुआ। गोकर्ण परम ज्ञानी हुए, पर धुन्धुकारी महापापी बन गया और अंततः वेश्याओं द्वारा मारा जाकर प्रेत बन गया।</p>
     </div>
 
-    <div class="prasang-box">
-      <h3>कथा-प्रसंग</h3>
-      <p>तुंगभद्रा नदी के तट पर एक उत्तम ब्राह्मण <b>आत्मदेव</b> रहते थे। उनकी पत्नी धुन्धुली झगड़ालू और लोभी थी। संतान न होने के कारण आत्मदेव वन में गए, जहाँ एक संन्यासी ने उन्हें एक फल दिया। धुन्धुली ने वह फल स्वयं न खाकर गाय को खिला दिया और अपनी बहन के नवजात पुत्र को गोद लेकर <b>धुन्धुकारी</b> नाम रखा। उधर गाय के गर्भ से जो तेजस्वी बालक जन्मा, उसके कान गाय जैसे थे, अतः उसका नाम <b>गोकर्ण</b> पड़ा। गोकर्ण परम ज्ञानी हुए, जबकि धुन्धुकारी महापापी, दुराचारी और चोर बन गया। अंततः वेश्याओं ने ही धुन्धुकारी को बाँधकर उसके मुख में जलते अंगारे डालकर मार डाला, जिससे वह भयानक प्रेत बन गया।</p>
-    </div>
-
-    <div class="shloka-box">
-      <div class="shloka-meta">
-        <span class="shloka-tag">आत्मदेव की व्यथा • श्लोक ४.१४</span>
-        <button class="copy-btn" onclick="copyShloka(this)">कॉपी करें</button>
+    <div class="shloka-card">
+      <div class="shloka-top">
+        <span class="shloka-ref">अध्याय ४, श्लोक १४ (आत्मदेव की व्यथा)</span>
+        <button class="copy-btn" onclick="copyText(this)">कॉपी करें</button>
       </div>
-      <div class="shloka-text">धिक् जीवितमपुत्रस्य धिग्गृहं तच्च निस्सुखम् ।
+      <div class="shloka-sanskrit">धिक् जीवितमपुत्रस्य धिग्गृहं तच्च निस्सुखम् ।
 धिक् धनं दानहीनस्य धिक् कुलम् च सुतात् बिना ॥</div>
-      <div class="meaning-section">
-        <p><span class="label">सरल अर्थ:</span> पुत्रहीन मनुष्य का जीवन व्यर्थ है, सुखहीन घर व्यर्थ है, दान न देने वाले का धन व्यर्थ है और संतान के बिना कुल की शोभा भी नहीं होती।</p>
+      <div class="analysis-grid">
+        <div class="analysis-item"><strong>अर्थ:</strong> पुत्रहीन का जीवन व्यर्थ है, सुखहीन घर व्यर्थ है, दान से रहित धन व्यर्थ है और सुपुत्र के बिना कुल की शोभा भी नहीं होती।</div>
       </div>
-    </div>
-
-    <div class="kathavachak-box">
-      <h3>कथावाचक निर्देश</h3>
-      <ul>
-        <li>आत्मदेव की कथा में <b>संस्कारों का महत्व</b> रेखांकित करें—एक ही घर में पले दो भाई (गोकर्ण और धुन्धुकारी) संगति और संस्कार के कारण बिल्कुल भिन्न मार्ग पर चले।</li>
-        <li>धन के प्रति अत्यधिक आसक्ति और कुसंगति का परिणाम कितना भयानक होता है, इसे सरल उदाहरण से समझाएँ।</li>
-      </ul>
     </div>
   </section>
 
   <!-- अध्याय ५ -->
-  <section class="chapter-card" data-chapter="5">
-    <div class="chapter-header">
-      <span class="chapter-badge">अध्याय ५ • धुन्धुकारी की प्रेत-मुक्ति</span>
-      <h2>सात गाँठ के बाँस में बैठकर भागवत श्रवण</h2>
+  <section id="ch5" class="section-card">
+    <div class="section-header">
+      <span class="badge">पद्मपुराण, उत्तरखण्ड • अध्याय ५</span>
+      <h2>धुन्धुकारी की प्रेत-मुक्ति (सात गाँठ का बाँस)</h2>
+    </div>
+    <div class="story-block">
+      <h3>सम्पूर्ण कथा-प्रसंग</h3>
+      <p>एक रात प्रेत बना हुआ धुन्धुकारी अपने भाई गोकर्ण के सामने प्रकट हुआ। गया-श्राद्ध से भी मुक्ति न मिली, तब सूर्यनारायण की आज्ञा से गोकर्ण ने श्रीमद्भागवत सप्ताह का पाठ किया। धुन्धुकारी <strong>सात गाँठ वाले बाँस</strong> में बैठकर कथा सुनने लगा। प्रतिदिन एक-एक गाँठ फूटती गई और सातवें दिन सभी गाँठें फूटने पर वह वैकुण्ठ चला गया।</p>
     </div>
 
-    <div class="prasang-box">
-      <h3>कथा-प्रसंग</h3>
-      <p>एक रात प्रेत बना हुआ धुन्धुकारी अपने भाई गोकर्ण के सामने प्रकट हुआ और मुक्ति की याचना की। गोकर्ण ने गया-श्राद्ध किया, फिर भी उसे मुक्ति नहीं मिली। तब सूर्यनारायण से पूछने पर आकाशवाणी हुई—"श्रीमद्भागवत सप्ताह का पाठ करो।" गोकर्ण ने कथा आरंभ की। प्रेत धुन्धुकारी एक <b>सात गाँठ वाले बाँस</b> के भीतर बैठकर कथा सुनने लगा। प्रतिदिन एक-एक गाँठ फूट
+    <div class="shloka-card">
+      <div class="shloka-top">
+        <span class="shloka-ref">अध्याय ५, श्लोक ३२ (सप्ताह श्रवण की महिमा)</span>
+        <button class="copy-btn" onclick="copyText(this)">कॉपी करें</button>
+      </div>
+      <div class="shloka-sanskrit">सप्ताहश्रवणादेव मुक्तोऽयं प्रेतकश्मलात् ।
+तस्माद्भागवती वार्ता कलौ पापप्रणाशिनी ॥</div>
+      <div class="analysis-grid">
+        <div class="analysis-item"><strong>अर्थ:</strong> केवल सप्ताह-कथा के श्रवण मात्र से ही वह प्रेत-दोष से मुक्त हो गया। अतः कलियुग में श्रीमद्भागवत की कथा ही समस्त पापों का नाश करने वाली है।</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- अध्याय ६ -->
+  <section id="ch6" class="section-card">
+    <div class="section-header">
+      <span class="badge">पद्मपुराण, उत्तरखण्ड • अध्याय ६</span>
+      <h2>सप्ताह-यज्ञ की विधि, नियम एवं फलश्रुति</h2>
+    </div>
+    <div class="story-block">
+      <h3>सम्पूर्ण कथा-प्रसंग</h3>
+      <p>सनकादि मुनियों ने नारद जी को श्रीमद्भागवत सप्ताह-यज्ञ की पूर्ण विधि, वक्ता-श्रोता के नियम, संयम, ब्रह्मचर्य और उद्यापन का विधान बताया। जिस प्रकार गोकर्ण जी की कथा में एकाग्र मन से श्रवण और मनन करने वालों को ही वैकुण्ठ मिला, उसी प्रकार श्रद्धापूर्वक सुनने वाला ही पूर्ण फल का अधिकारी होता है।</p>
+    </div>
+
+    <div class="shloka-card">
+      <div class="shloka-top">
+        <span class="shloka-ref">अध्याय ६, श्लोक १९ (श्रोता के नियम)</span>
+        <button class="copy-btn" onclick="copyText(this)">कॉपी करें</button>
+      </div>
+      <div class="shloka-sanskrit">व्रती ब्रह्मचर्यवान् शान्तः क्रोधलोभविवर्जितः ।
+शृणुयाद्भागवतं नित्यं श्रद्धया सह भक्तितः ॥</div>
+      <div class="analysis-grid">
+        <div class="analysis-item"><strong>अर्थ:</strong> श्रोता को संयम, ब्रह्मचर्य, शांति और क्रोध-लोभ के त्याग के साथ नित्य श्रद्धा और भक्तिपूर्वक श्रीमद्भागवत का श्रवण करना चाहिए।</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast">श्लोक कॉपी हो गया!</div>
+
+<footer>
+  © २०२६ Bhaktirangam Global Sanatan Digital Library | श्रीमद्भागवत महात्म्य
+</footer>
+
+<script>
+  let showDetails = true;
+
+  function openTab(id, btn) {
+    document.querySelectorAll('.section-card').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showAll() {
+    document.querySelectorAll('.section-card').forEach(el => el.classList.add('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  function toggleAnalysis() {
+    showDetails = !showDetails;
+    document.querySelectorAll('.analysis-grid').forEach(g => {
+      g.style.display = showDetails ? 'grid' : 'none';
+    });
+    document.getElementById('toggleBtn').innerText = showDetails ? 'अर्थ छिपाएँ' : 'अर्थ दिखाएँ';
+  }
+
+  function filterContent() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.section-card');
+    if (!q) {
+      openTab('ch1', document.querySelector('.tab-btn'));
+      return;
+    }
+    cards.forEach(c => {
+      c.classList.toggle('active', c.innerText.toLowerCase().includes(q));
+    });
+  }
+
+  function copyText(btn) {
+    const text = btn.closest('.shloka-card').querySelector('.shloka-sanskrit').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const t = document.getElementById('toast');
+      t.className = 'show';
+      setTimeout(() => t.className = '', 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
