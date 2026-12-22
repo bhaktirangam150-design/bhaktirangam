@@ -1,448 +1,155 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>श्रीमद्भागवत महात्म्य — अध्याय २ (श्लोक एवं मानस चौपाई सहित) | Bhaktirangam</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy-deep: #091220;
-      --navy: #0f1b2d;
-      --navy-card: #15253d;
-      --gold: #d4af37;
-      --gold-light: #f3e5ab;
-      --text-light: #eef2f6;
-      --text-muted: #c2ccd9;
-      --saffron: #e67e22;
-      --border-gold: rgba(212, 175, 55, 0.45);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Noto Serif Devanagari', serif;
-      background-color: var(--navy-deep);
-      color: var(--text-light);
-      line-height: 1.9;
-    }
-
-    header {
-      background: linear-gradient(180deg, #060d17 0%, var(--navy) 100%);
-      text-align: center;
-      padding: 2.3rem 1.2rem 1.8rem;
-      border-bottom: 3px solid var(--gold);
-    }
-    .brand {
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.82rem;
-      letter-spacing: 2.5px;
-      color: var(--gold-light);
-      text-transform: uppercase;
-      margin-bottom: 0.45rem;
-    }
-    header h1 { font-size: 2.05rem; color: var(--gold); margin-bottom: 0.35rem; }
-    header p { max-width: 850px; margin: 0 auto; color: var(--text-muted); font-size: 0.96rem; }
-
-    .nav-bar {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1.1rem;
-    }
-    .nav-link {
-      color: var(--gold-light);
-      text-decoration: none;
-      border: 1px solid var(--border-gold);
-      padding: 0.3rem 0.85rem;
-      border-radius: 5px;
-      font-size: 0.85rem;
-      transition: 0.2s;
-    }
-    .nav-link:hover { background: var(--gold); color: var(--navy-deep); font-weight: 600; }
-
-    .control-bar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(9, 18, 32, 0.96);
-      border-bottom: 1px solid var(--border-gold);
-      backdrop-filter: blur(6px);
-      padding: 0.7rem 1rem;
-    }
-    .controls-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .search-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 0.48rem 0.9rem;
-      background: var(--navy-card);
-      color: var(--text-light);
-      border: 1px solid var(--border-gold);
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.94rem;
-    }
-    .btn {
-      background: var(--navy-card);
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-      padding: 0.42rem 0.85rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.85rem;
-      transition: 0.2s;
-    }
-    .btn:hover { background: var(--gold); color: var(--navy-deep); font-weight: 600; }
-
-    main { max-width: 1020px; margin: 1.8rem auto 3.5rem; padding: 0 1rem; }
-
-    .prasang-header {
-      border-left: 5px solid var(--saffron);
-      background: rgba(230, 126, 34, 0.12);
-      padding: 0.75rem 1.15rem;
-      margin: 2.1rem 0 1rem;
-      border-radius: 0 8px 8px 0;
-    }
-    .prasang-header h2 { color: #f5b041; font-size: 1.32rem; }
-
-    .katha-text {
-      font-size: 1.07rem;
-      margin-bottom: 1rem;
-      text-align: justify;
-    }
-
-    .cue {
-      display: inline-block;
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--gold-light);
-      border-left: 3px solid var(--gold);
-      padding: 0.35rem 0.85rem;
-      margin: 0.45rem 0 1rem;
-      font-size: 0.9rem;
-      border-radius: 4px;
-    }
-
-    /* Manas Chaupai Box */
-    .manas-box {
-      background: rgba(230, 126, 34, 0.08);
-      border: 1px dashed rgba(230, 126, 34, 0.65);
-      border-radius: 8px;
-      padding: 0.95rem 1.2rem;
-      margin: 1.2rem 0;
-      text-align: center;
-    }
-    .manas-label {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #f5b041;
-      letter-spacing: 0.5px;
-      margin-bottom: 0.35rem;
-    }
-    .manas-text {
-      font-size: 1.15rem;
-      color: #fdebd0;
-      font-weight: 600;
-      white-space: pre-line;
-    }
-    .manas-meaning {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-top: 0.4rem;
-    }
-
-    .shloka-box {
-      background: var(--navy-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 10px;
-      padding: 1.25rem 1.4rem;
-      margin: 1.3rem 0;
-      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.25);
-    }
-    .shloka-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.6rem;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .shloka-ref {
-      background: rgba(212, 175, 55, 0.16);
-      color: var(--gold-light);
-      padding: 0.18rem 0.65rem;
-      border-radius: 4px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      border: 1px solid var(--border-gold);
-    }
-    .copy-btn {
-      background: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.8rem;
-    }
-    .copy-btn:hover { background: var(--gold); color: var(--navy-deep); }
-    .shloka-sanskrit {
-      font-size: 1.28rem;
-      color: var(--gold);
-      text-align: center;
-      padding: 0.85rem;
-      background: rgba(9, 18, 32, 0.72);
-      border-radius: 6px;
-      border: 1px dashed var(--border-gold);
-      margin-bottom: 0.9rem;
-      white-space: pre-line;
-      font-weight: 600;
-    }
-    .study-details {
-      font-size: 0.95rem;
-      border-top: 1px dashed var(--border-gold);
-      padding-top: 0.75rem;
-    }
-    .study-details p { margin-bottom: 0.4rem; }
-    .study-details strong { color: var(--gold-light); }
-
-    .summary-box {
-      background: var(--navy);
-      border: 1px solid var(--gold);
-      border-radius: 10px;
-      padding: 1.3rem 1.5rem;
-      margin-top: 2.2rem;
-    }
-    .summary-box h3 { color: var(--gold); margin-bottom: 0.5rem; }
-    .summary-box ul { padding-left: 1.4rem; }
-    .summary-box li { margin-bottom: 0.4rem; }
-
-    #toast {
-      visibility: hidden;
-      background: var(--gold);
-      color: var(--navy-deep);
-      font-weight: 700;
-      padding: 10px 20px;
-      border-radius: 6px;
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 999;
-    }
-    #toast.show { visibility: visible; }
-
-    footer {
-      text-align: center;
-      padding: 1.4rem;
-      background: #060d17;
-      border-top: 2px solid var(--gold);
-      color: var(--text-muted);
-      font-size: 0.86rem;
-    }
-
-    @media print {
-      body { background: #fff; color: #000; }
-      .control-bar, .nav-bar, .copy-btn, footer { display: none !important; }
-      .shloka-box, .summary-box, .cue, .manas-box, .prasang-header { background: #fff !important; border: 1px solid #aaa; color: #000 !important; }
-      .shloka-sanskrit, .study-details strong, .prasang-header h2, .summary-box h3, .manas-text { color: #000 !important; }
-    }
-  </style>
-</head>
-<body>
-
-<header>
-  <div class="brand">BHAKTIRANGAM • GLOBAL SANATAN DIGITAL LIBRARY</div>
-  <h1>श्रीमद्भागवत महात्म्य — अध्याय २</h1>
-  <p>पद्मपुराण (उत्तरखण्ड) • नारद-भक्ति संवाद, आकाशवाणी, बदरिकाश्रम में सनकादि समागम (संस्कृत श्लोक एवं श्रीरामचरितमानस चौपाई सहित)</p>
-  <div class="nav-bar">
-    <a class="nav-link" href="mahatmya-adhyaya-01.html">← पिछला अध्याय (१)</a>
-    <a class="nav-link" href="bhagwat.html">भागवत हब</a>
-    <a class="nav-link" href="mahatmya-adhyaya-03.html">अगला अध्याय (३) →</a>
-  </div>
-</header>
-
-<div class="control-bar">
-  <div class="controls-inner">
-    <input type="text" id="searchInput" class="search-input" placeholder="श्लोक, चौपाई, शब्द या प्रसंग खोजें..." oninput="filterContent()" />
-    <div>
-      <button class="btn" onclick="toggleStudy()" id="studyToggleBtn">अन्वय/व्याकरण छिपाएँ</button>
-      <button class="btn" onclick="window.print()">प्रिंट / PDF</button>
-    </div>
-  </div>
-</div>
-
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091220">
+<title>श्रीमद्भागवत महात्म्य अध्याय २ | Bhaktirangam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091220;--navy:#0f1b2d;--card:#15253d;--gold:#d4af37;--pale:#f3e5ab;--text:#eef2f6;--muted:#c2ccd9;--saffron:#e67e22;--line:#806b36}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Noto Serif Devanagari',serif;background:var(--bg);color:var(--text);line-height:1.9}
+header{text-align:center;padding:2rem 1rem;background:linear-gradient(#060d17,var(--navy));border-bottom:3px solid var(--gold)}
+.brand{font:600 .8rem Poppins,sans-serif;letter-spacing:2px;color:var(--pale)}h1{color:var(--gold);font-size:clamp(1.5rem,5vw,2.1rem)}header p{color:var(--muted);max-width:850px;margin:.5rem auto}
+nav{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}nav a,.btn{color:var(--pale);background:var(--card);border:1px solid var(--line);padding:.35rem .8rem;border-radius:5px;text-decoration:none;font:inherit;font-size:.85rem}
+.toolbar{position:sticky;top:0;background:#091220f5;padding:.7rem;border-bottom:1px solid var(--line);z-index:5}.tools{max-width:1000px;margin:auto;display:flex;gap:.5rem;flex-wrap:wrap}input{flex:1;min-width:180px;padding:.55rem;background:var(--card);color:white;border:1px solid var(--line);border-radius:5px;font:inherit}
+main{max-width:980px;margin:1.5rem auto 3rem;padding:0 1rem}.note,.section,.card,.summary,.manas{border-radius:8px;margin:1rem 0;padding:1rem}.note{background:#172b3e;border-left:5px solid var(--saffron);border-top:1px solid var(--line)}.note strong,.details strong{color:var(--pale)}
+.section{background:#e67e221c;border-left:5px solid var(--saffron);margin-top:2rem}.section h2{color:#f5b041;font-size:1.2rem}
+.katha{margin:.8rem 0;text-align:justify}.cue{display:block;color:var(--pale);background:#d4af3718;padding:.5rem .8rem;border-left:3px solid var(--gold);margin:.8rem 0}
+.card{background:var(--card);border:1px solid var(--line);box-shadow:0 5px 16px #0004}.top{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem}.ref{color:var(--pale);font-weight:bold;font-size:.85rem}.copy{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:4px;padding:.2rem .6rem}
+.sanskrit{white-space:pre-line;text-align:center;color:var(--gold);background:var(--bg);border:1px dashed var(--line);border-radius:6px;padding:.85rem;font-size:1.15rem;font-weight:600}
+.details{border-top:1px dashed var(--line);margin-top:.8rem;padding-top:.7rem;font-size:.94rem}.details p{margin:.35rem 0}.meaning{background:#d4af3710;padding:.6rem;border-radius:5px}
+.manas{text-align:center;border:1px dashed #c58b37;background:#e67e2210}.manas b{color:#f5b041}.manas p{color:var(--pale);font-weight:600}
+.summary{background:var(--navy);border:1px solid var(--gold)}.summary h3{color:var(--gold)}.summary ul{padding-left:1.3rem}.source{font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}
+footer{text-align:center;background:#060d17;border-top:2px solid var(--gold);padding:1rem;color:var(--muted);font-size:.85rem}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#091220;padding:.5rem 1rem;border-radius:5px;visibility:hidden}#toast.show{visibility:visible}
+@media print{body{background:white;color:black}.toolbar,nav,.copy,footer{display:none}.card,.summary,.note,.manas,.section{background:white;color:black;box-shadow:none}.sanskrit,.section h2,.details strong,.summary h3{color:black}}
+</style></head><body>
+<header><div class="brand">BHAKTIRANGAM • GLOBAL SANATAN DIGITAL LIBRARY</div><h1>श्रीमद्भागवत-माहात्म्यम् — द्वितीयोऽध्यायः</h1>
+<p>पद्मपुराण • उत्तरखण्ड • भक्तेः क्लेशनिवृत्तये नारदस्य उद्योगः • कुमार-नारद संवाद</p>
+<nav><a href="index.html">मुख्य पृष्ठ</a><a href="bhagwat.html">भागवत हब</a><a href="bhagwat-mahatmya.html">अध्याय १</a><a href="mahatmya-adhyaya-03.html">अगला अध्याय ३ →</a></nav></header>
+<div class="toolbar"><div class="tools"><input id="q" placeholder="श्लोक, शब्द या प्रसंग खोजें…" oninput="filterText()"><button class="btn" onclick="toggleStudy()" id="toggle">अन्वय/व्याकरण छिपाएँ</button><button class="btn" onclick="print()">प्रिंट / PDF</button></div></div>
 <main>
+<div class="note"><strong>पाठ-सुधार:</strong> पद्मपुराण के इस अध्याय में ७६ श्लोक हैं। नीचे कथा-वाचन के लिए चुने हुए प्रमुख श्लोक मूल क्रमांक सहित हैं। आपके पहले मसौदे में दिए गए “मा शुचः सुभद्रे…”, “वेदान्तघोषं श्रुत्वापि…” और “न गङ्गा न गया…” इस अध्याय के इन क्रमांकों के मूल श्लोक नहीं हैं; इसलिए उन्हें हटाकर प्रमाणित अध्याय-पाठ के श्लोक रखे गए हैं।</div>
 
-  <!-- प्रसंग १ -->
-  <div class="prasang-header">
-    <h2>प्रसंग १: अध्याय १ से जुड़ाव एवं नारद जी का भक्ति को आश्वासन</h2>
-  </div>
-  <div class="cue">🎤 मंच-निर्देश: शांत एवं करुणामय स्वर में भक्ति की पीड़ा से कथा जोड़ते हुए आरंभ करें।</div>
-  <p class="katha-text">बोलिए वृन्दावन बिहारी लाल की जय! प्रेमी सज्जनों, प्रथम अध्याय के अंत में हमने सुना कि वृन्दावन में यमुना तट पर भक्ति अपने दोनों अचेत और वृद्ध पुत्रों—ज्ञान और वैराग्य—को गोद में लेकर विलाप कर रही थी। उसकी करुण पुकार सुनकर देवर्षि नारद का हृदय द्रवित हो उठा। उन्होंने अत्यंत वात्सल्य और प्रेम से भक्ति को धैर्य बंधाते हुए कहा—</p>
+<div class="section"><h2>प्रसंग १ — नारद जी का भक्ति को आश्वासन</h2></div>
+<span class="cue">व्यासपीठ संकेत: भक्ति के विलाप के बाद करुणा और आश्वासन के स्वर में कथा आरम्भ करें।</span>
+<p class="katha">प्रेमी श्रोताजनों! प्रथम अध्याय के अंत में भक्ति अपने वृद्ध और शिथिल पुत्रों—ज्ञान तथा वैराग्य—के कारण व्याकुल थीं। देवर्षि नारद उनके पास पहुँचे और उन्हें श्रीकृष्ण के चरणकमलों का स्मरण कराते हुए समझाया कि भगवान भक्तों के रक्षक हैं।</p>
+<article class="card"><div class="top"><span class="ref">श्लोक १ — नारद जी का सांत्वना-वचन</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">वृथा खेदयसे बाले अहो चिन्तातुरा कथम् ।
+श्रीकृष्णचरणाम्भोजं स्मर दुःखं गमिष्यति ॥</div><div class="details">
+<p><strong>पदच्छेद:</strong> वृथा | खेदयसे | बाले | अहो | चिन्ता-आतुरा | कथम् | श्रीकृष्ण-चरण-अम्भोजम् | स्मर | दुःखम् | गमिष्यति।</p>
+<p><strong>अन्वय:</strong> हे बाले! त्वं कथं वृथा चिन्तातुरा (सती) खेदयसे? श्रीकृष्णचरणाम्भोजं स्मर; (ते) दुःखं गमिष्यति।</p>
+<p><strong>शब्दार्थ:</strong> वृथा—व्यर्थ; खेदयसे—अपने को दुःखी करती हो; चरणाम्भोजम्—चरणकमल; स्मर—स्मरण करो।</p>
+<p><strong>व्याकरण:</strong> खेदयसे—खिद् धातु का णिजन्त रूप, लट् लकार, मध्यम पुरुष, एकवचन, आत्मनेपद; स्मर—स्मृ धातु, लोट् लकार, मध्यम पुरुष, एकवचन।</p>
+<p class="meaning"><strong>भावार्थ:</strong> हे भक्ति! व्यर्थ चिंता करके अपने को कष्ट क्यों देती हो? श्रीकृष्ण के चरणकमलों का स्मरण करो; तुम्हारा दुःख दूर होगा।</p>
+<p><strong>कथा-विस्तार:</strong> भक्ति का आश्रय संसार की परिस्थिति नहीं, भगवान हैं। स्मरण से साधक के भीतर धैर्य और आशा जागती है।</p></div></article>
 
-  <article class="shloka-box">
-    <div class="shloka-top">
-      <span class="shloka-ref">अध्याय २, श्लोक ३ • नारद जी का आश्वासन</span>
-      <button class="copy-btn" onclick="copyShloka(this)">कॉपी करें</button>
-    </div>
-    <div class="shloka-sanskrit">मा शुचः सुभद्रे त्वं कुरु धैर्यं मनोहरे ।
-कालः कलिर्भविष्यत्येष सर्वेषां सुखवर्धनः ॥</div>
-    <div class="study-details">
-      <p><strong>पदच्छेद:</strong> मा | शुचः | सुभद्रे | त्वम् | कुरु | धैर्यम् | मनोहरे | कालः | कलिः | भविष्यति | एषः | सर्वेषाम् | सुख-वर्धनः ।</p>
-      <p><strong>अन्वय:</strong> हे सुभद्रे! मनोहरे! त्वं मा शुचः, धैर्यं कुरु। एषः कलिकालः सर्वेषां सुखवर्धनः भविष्यति।</p>
-      <p><strong>व्याकरण:</strong> <strong>मा शुचः</strong> — निषेधार्थक अव्यय ‘मा’ के योग में ‘शुच्’ धातु लुङ् लकार मध्यम पुरुष एकवचन (अर्थ: शोक मत करो)।</p>
-      <p><strong>सरल अर्थ:</strong> हे कल्याणमयी मनोहारी भक्ति! तुम शोक मत करो, धैर्य रखो। यह कलियुग भगवद्भक्तों के लिए सबका सुख बढ़ाने वाला होगा।</p>
-    </div>
-  </article>
+<article class="card"><div class="top"><span class="ref">श्लोक २ — द्रौपदी और गोपियों के रक्षक श्रीकृष्ण</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">द्रौपदी च परित्राता येन कौरवकश्मलात् ।
+पालिता गोपसुन्दर्यः स कृष्णः क्वापि नो गतः ॥</div><div class="details">
+<p><strong>पदच्छेद:</strong> द्रौपदी | च | परित्राता | येन | कौरव-कश्मलात् | पालिताः | गोप-सुन्दर्यः | सः | कृष्णः | क्व | अपि | नः | गतः।</p>
+<p><strong>अन्वय:</strong> येन द्रौपदी कौरवकश्मलात् परित्राता, गोपसुन्दर्यः च पालिताः, सः कृष्णः क्व अपि नः गतः (नास्ति)।</p>
+<p><strong>शब्दार्थ:</strong> परित्राता—रक्षा की; कौरवकश्मलात्—कौरवों के अन्याय/संकट से; पालिताः—रक्षित; क्वापि—कहीं भी।</p>
+<p><strong>व्याकरण:</strong> येन—यद् सर्वनाम, तृतीया एकवचन; परित्राता—पुल्लिंग प्रथमा एकवचन; पालिताः—क्त-प्रत्ययान्त स्त्रीलिंग प्रथमा बहुवचन।</p>
+<p class="meaning"><strong>भावार्थ:</strong> जिन श्रीकृष्ण ने द्रौपदी को कौरवों के संकट से बचाया और गोपियों की रक्षा की, वे भगवान कहीं चले नहीं गए हैं; वे आज भी भक्तों के रक्षक हैं।</p></div></article>
 
-  <p class="katha-text">यही बात गोस्वामी तुलसीदास जी ने श्रीरामचरितमानस के उत्तरकाण्ड में कलियुग की महिमा गाते हुए अत्यंत सुंदर ढंग से कही है—</p>
+<article class="card"><div class="top"><span class="ref">श्लोक ३ — भक्ति भगवान को प्राणों से भी प्रिय</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">त्वं तु भक्तिः प्रिया तस्य सततं प्राणतोऽधिका ।
+त्वयाऽऽहूतस्तु भगवान् याति नीचगृहेष्वपि ॥</div><div class="details">
+<p><strong>पदच्छेद:</strong> त्वम् | तु | भक्तिः | प्रिया | तस्य | सततम् | प्राणतः | अधिका | त्वया | आहूतः | भगवान् | याति | नीच-गृहेषु | अपि।</p>
+<p><strong>अन्वय:</strong> त्वं तु तस्य (श्रीकृष्णस्य) सततं प्राणतः अधिका प्रिया (असि); त्वया आहूतः भगवान् नीचगृहेषु अपि याति।</p>
+<p><strong>शब्दार्थ:</strong> प्रिया—प्रिय; प्राणतः अधिका—प्राणों से भी बढ़कर; आहूतः—बुलाए जाने पर; नीचगृहेषु—साधारण/दरिद्र समझे जाने वाले घरों में।</p>
+<p><strong>व्याकरण:</strong> त्वम्—युष्मद् सर्वनाम, प्रथमा एकवचन; प्रिया—स्त्रीलिंग प्रथमा एकवचन; आहूतः—क्त-प्रत्ययान्त पुल्लिंग प्रथमा एकवचन।</p>
+<p class="meaning"><strong>भावार्थ:</strong> हे भक्ति! तुम भगवान को प्राणों से भी अधिक प्रिय हो। तुम्हारे प्रेमपूर्वक बुलाने पर भगवान साधारण भक्त के घर भी चले आते हैं।</p>
+<p><strong>कथा-विस्तार:</strong> भगवान बाहरी वैभव नहीं, निष्कपट प्रेम देखते हैं। भक्ति का मूल्य धन, पद या प्रतिष्ठा से नहीं मापा जाता।</p></div></article>
 
-  <div class="manas-box">
-    <span class="manas-label">॥ श्रीरामचरितमानस • उत्तरकाण्ड ॥</span>
-    <div class="manas-text">कलिजुग केवल हरि गुन गाहा । गावत नर पावहिं भव थाहा ॥
-कलिजुग जोग न जग्य न ग्याना । एक अधार राम गुन गाना ॥</div>
-    <div class="manas-meaning">भावार्थ: कलियुग में केवल भगवान के गुणों का गान ही भवसागर से पार उतारने वाला है। इसमें योग, यज्ञ या कठिन ज्ञान नहीं, केवल भगवन्नाम का गुणगान ही एकमात्र आधार है।</div>
-  </div>
+<article class="card"><div class="top"><span class="ref">श्लोक ४ — कलियुग में भक्ति का महत्त्व</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">सत्यादित्रियुगे बोधवैराग्यौ मुक्तिसाधकौ ।
+कलौ तु केवला भक्तिर्ब्रह्मसायुज्यकारिणी ॥</div><div class="details">
+<p><strong>पदच्छेद:</strong> सत्य-आदि-त्रि-युगे | बोध-वैराग्यौ | मुक्ति-साधकौ | कलौ | तु | केवला | भक्तिः | ब्रह्म-सायुज्य-कारिणी।</p>
+<p><strong>अन्वय:</strong> सत्यादित्रियुगे बोधवैराग्यौ मुक्तिसाधकौ (स्तः); कलौ तु केवला भक्तिः ब्रह्मसायुज्यकारिणी (अस्ति)।</p>
+<p><strong>शब्दार्थ:</strong> बोध—ज्ञान; वैराग्य—अनासक्ति; साधकौ—साधन; केवला—एकमात्र/प्रधान; कारिणी—कराने वाली।</p>
+<p><strong>व्याकरण:</strong> बोधवैराग्यौ—द्वन्द्व समास, प्रथमा द्विवचन; साधकौ—पुल्लिंग प्रथमा द्विवचन; भक्तिः—स्त्रीलिंग प्रथमा एकवचन; कारिणी—स्त्रीलिंग प्रथमा एकवचन।</p>
+<p class="meaning"><strong>भावार्थ:</strong> पूर्व युगों में ज्ञान और वैराग्य मुक्ति के साधन माने गए; कलियुग में भक्ति को विशेष रूप से मुक्ति का समर्थ साधन कहा गया है। इसका अर्थ ज्ञान-वैराग्य का निषेध नहीं—वे भक्ति के आश्रय में पुष्ट होते हैं।</p></div></article>
 
-  <!-- प्रसंग २ -->
-  <div class="prasang-header">
-    <h2>प्रसंग २: ज्ञान-वैराग्य को जगाने का प्रयास एवं आकाशवाणी</h2>
-  </div>
-  <p class="katha-text">भक्ति को ढाँढस बँधाकर देवर्षि नारद ने सोए हुए ज्ञान और वैराग्य के पास जाकर उन्हें धीरे-धीरे हाथ से हिलाया और उनके कानों में वेदों के मंत्र, उपनिषदों के सूत्र तथा श्रीमद्भगवद्गीता के श्लोक सुनाए। किंतु वे दोनों थोड़ी देर जम्हाई लेकर उठे, आँखें खोलीं, और तुरंत फिर अचेत होकर गिर पड़े। उसी क्षण आकाश में एक दिव्य वाणी गूँजी—</p>
+<div class="section"><h2>प्रसंग २ — भक्ति का आग्रह और ज्ञान-वैराग्य को जगाने का प्रयास</h2></div>
+<p class="katha">नारद जी भक्ति की महिमा बताते हैं। भक्ति उनसे प्रसन्न होकर कहती हैं कि आपने मेरा दुःख दूर किया, अब मेरे दोनों पुत्रों को भी जगाइए। नारद जी ज्ञान और वैराग्य को सहलाकर, पुकारकर तथा वेद-वेदान्त और गीता-पाठ सुनाकर जगाने का प्रयास करते हैं। वे किसी प्रकार उठते हैं, पर फिर शिथिल हो जाते हैं।</p>
+<article class="card"><div class="top"><span class="ref">श्लोक १८ — भगवान की प्राप्ति का साधन</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">न तपोभिर्न वेदैश्च न ज्ञानेनापि कर्मणा ।
+हरिर्हि साध्यते भक्त्या प्रमाणं तत्र गोपिकाः ॥</div><div class="details">
+<p><strong>पदच्छेद:</strong> न | तपोभिः | न | वेदैः | च | न | ज्ञानेन | अपि | कर्मणा | हरिः | हि | साध्यते | भक्त्या | प्रमाणम् | तत्र | गोपिकाः।</p>
+<p><strong>अन्वय:</strong> हरिः तपोभिः न, वेदैः च न, ज्ञानेन अपि न, कर्मणा (केवलम्) न साध्यते; भक्त्या हि साध्यते। तत्र गोपिकाः प्रमाणम्।</p>
+<p><strong>शब्दार्थ:</strong> तपोभिः—तपस्याओं से; वेदैः—वेदों से; साध्यते—प्राप्त किए जाते हैं; प्रमाणम्—उदाहरण।</p>
+<p><strong>व्याकरण:</strong> तपोभिः/वेदैः—तृतीया बहुवचन; भक्त्या—तृतीया एकवचन; साध्यते—साध् धातु, कर्मवाच्य, लट् लकार, प्रथम पुरुष, एकवचन।</p>
+<p class="meaning"><strong>भावार्थ:</strong> भगवान हरि केवल तप, वेदाध्ययन, ज्ञान या कर्म से वश में नहीं होते; वे भक्ति से प्राप्त होते हैं। गोपियाँ इसका प्रमाण हैं।</p></div></article>
+<article class="card"><div class="top"><span class="ref">श्लोक १९ — कलियुग में भक्ति</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">नृणां जन्मसहस्रेण भक्तौ प्रीतिर्हि जायते ।
+कलौ भक्तिः कलौ भक्तिः भक्त्या कृष्णः पुरः स्थितः ॥</div><div class="details">
+<p><strong>पदच्छेद:</strong> नृणाम् | जन्म-सहस्रेण | भक्तौ | प्रीतिः | हि | जायते | कलौ | भक्तिः | कलौ | भक्तिः | भक्त्या | कृष्णः | पुरः | स्थितः।</p>
+<p><strong>अन्वय:</strong> नृणां जन्मसहस्रेण भक्तौ प्रीतिः जायते; कलौ भक्तिः, कलौ भक्तिः; भक्त्या कृष्णः पुरः स्थितः (भवति)।</p>
+<p><strong>शब्दार्थ:</strong> जन्मसहस्रेण—अनेक जन्मों के पुण्य-संस्कार से; प्रीतिः—प्रेम; पुरः स्थितः—सामने/सुलभ।</p>
+<p><strong>व्याकरण:</strong> नृणाम्—षष्ठी बहुवचन; भक्तौ—सप्तमी एकवचन; जायते—जन् धातु, लट् लकार, प्रथम पुरुष, एकवचन, आत्मनेपद।</p>
+<p class="meaning"><strong>भावार्थ:</strong> अनेक जन्मों के पुण्य-संस्कार से मनुष्य में भक्ति के प्रति प्रेम जागता है। कलियुग में भक्ति विशेष आश्रय है; भक्ति से श्रीकृष्ण भक्त को सुलभ होते हैं।</p></div></article>
+<article class="card"><div class="top"><span class="ref">श्लोक २१ — भक्ति की मुक्ति-दायिनी महिमा</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">अलं व्रतैरलं तीर्थैरलं योगैरलं मखैः ।
+अलं ज्ञानकथालापैर्भक्तिरेकैव मुक्तिदा ॥</div><div class="details">
+<p><strong>पदच्छेद:</strong> अलम् | व्रतैः | अलम् | तीर्थैः | अलम् | योगैः | अलम् | मखैः | अलम् | ज्ञान-कथा-आलापैः | भक्तिः | एका | एव | मुक्ति-दा।</p>
+<p><strong>अन्वय:</strong> व्रतैः अलम्, तीर्थैः अलम्, योगैः अलम्, मखैः अलम्, ज्ञानकथालापैः अलम्; भक्तिः एका एव मुक्तिदा (अस्ति)।</p>
+<p><strong>शब्दार्थ:</strong> अलम्—पर्याप्त/बस; मख—यज्ञ; मुक्तिदा—मुक्ति देने वाली।</p>
+<p><strong>व्याकरण:</strong> व्रतैः, तीर्थैः, योगैः, मखैः—तृतीया बहुवचन; एका—स्त्रीलिंग प्रथमा एकवचन; मुक्तिदा—स्त्रीलिंग प्रथमा एकवचन।</p>
+<p class="meaning"><strong>भावार्थ:</strong> व्रत, तीर्थ, योग, यज्ञ और ज्ञान-चर्चा का अपना महत्त्व है; पर भगवान की प्रेममयी भक्ति मुक्ति प्रदान करने वाली परम साधना है। इसे अन्य साधनों की निन्दा नहीं, भक्ति की प्रधानता समझना चाहिए।</p></div></article>
+<article class="card"><div class="top"><span class="ref">श्लोक २४ — भक्ति की प्रार्थना</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">कृपालुना त्वया साधो मद्बाधा ध्वंसिता क्षणात् ।
+पुत्रयोश्चेतना नास्ति ततो बोधय बोधय ॥</div><div class="details">
+<p><strong>पदच्छेद:</strong> कृपालुना | त्वया | साधो | मत्-बाधा | ध्वंसिता | क्षणात् | पुत्रयोः | चेतना | न | अस्ति | ततः | बोधय | बोधय।</p>
+<p><strong>अन्वय:</strong> हे साधो! कृपालुना त्वया क्षणात् मद्बाधा ध्वंसिता। पुत्रयोः चेतना न अस्ति; ततः तौ बोधय, बोधय।</p>
+<p><strong>शब्दार्थ:</strong> मद्बाधा—मेरा कष्ट; ध्वंसिता—नष्ट की गई; चेतना—जागृति; बोधय—जगाइए।</p>
+<p><strong>व्याकरण:</strong> त्वया—तृतीया एकवचन; पुत्रयोः—षष्ठी द्विवचन; बोधय—बुध् धातु का णिजन्त, लोट् लकार, मध्यम पुरुष, एकवचन।</p>
+<p class="meaning"><strong>भावार्थ:</strong> हे साधो! आपने मेरा कष्ट दूर कर दिया, पर मेरे दोनों पुत्रों में चेतना नहीं आई; कृपा करके उन्हें भी जगाइए।</p></div></article>
+<article class="card"><div class="top"><span class="ref">श्लोक २७ — वेद-वेदान्त और गीता-पाठ</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">वेदवेदान्तघोषैश्च गीतापाठैर्मुहुर्मुहुः ।
+बोध्यमानौ तदा तेन कथंचिच्चोत्थितौ बलात् ॥</div><div class="details">
+<p><strong>पदच्छेद:</strong> वेद-वेदान्त-घोषैः | च | गीता-पाठैः | मुहुः-मुहुः | बोध्यमानौ | तदा | तेन | कथंचित् | उत्थितौ | बलात्।</p>
+<p><strong>अन्वय:</strong> तदा तेन वेदवेदान्तघोषैः गीतापाठैः च मुहुर्मुहुः बोध्यमानौ तौ कथंचित् बलात् उत्थितौ।</p>
+<p><strong>शब्दार्थ:</strong> घोषैः—ध्वनियों से; बोध्यमानौ—जगाए जाते हुए; कथंचित्—किसी प्रकार; बलात्—प्रयासपूर्वक।</p>
+<p><strong>व्याकरण:</strong> बोध्यमानौ—कर्मवाच्य वर्तमान कृदन्त, पुल्लिंग प्रथमा द्विवचन; उत्थितौ—उत् + स्था धातु का क्त-प्रत्ययान्त रूप, प्रथमा द्विवचन।</p>
+<p class="meaning"><strong>भावार्थ:</strong> नारद जी बार-बार वेद-वेदान्त की ध्वनि और गीता-पाठ सुनाकर उन्हें जगाते रहे; वे कठिनाई से उठे, पर पूर्ण जागृत न हो सके।</p></div></article>
 
-  <article class="shloka-box">
-    <div class="shloka-top">
-      <span class="shloka-ref">अध्याय २, श्लोक २० • आकाशवाणी का संदेश</span>
-      <button class="copy-btn" onclick="copyShloka(this)">कॉपी करें</button>
-    </div>
-    <div class="shloka-sanskrit">वेदान्तघोषं श्रुत्वापि न तौ जागृतताङ्गतौ ।
-आकाशवाणी तत्राभूत् सत्कर्म क्रियतां मुने ॥</div>
-    <div class="study-details">
-      <p><strong>पदच्छेद:</strong> वेदान्त-घोषम् | श्रुत्वा | अपि | न | तौ | जागृतताम् | गतौ | आकाशवाणी | तत्र | अभूत् | सत्कर्म | क्रियताम् | मुने ।</p>
-      <p><strong>अन्वय:</strong> वेदान्तघोषं श्रुत्वा अपि तौ (ज्ञानवैराग्यौ) जागृततां न गतौ। तत्र आकाशवाणी अभूत्—हे मुने! सत्कर्म क्रियताम्।</p>
-      <p><strong>व्याकरण:</strong> <strong>श्रुत्वा</strong> (‘श्रु’ + क्त्वा — सुनकर), <strong>क्रियताम्</strong> (‘कृ’ धातु कर्मवाच्य लोट् लकार — किया जाए)।</p>
-      <p><strong>सरल अर्थ:</strong> वेद और वेदांत की ध्वनि सुनकर भी वे दोनों (ज्ञान और वैराग्य) नहीं जागे। तब आकाशवाणी हुई—"हे मुनि! कोई सत्कर्म करो।"</p>
-    </div>
-  </article>
+<div class="section"><h2>प्रसंग ३ — आकाशवाणी और सत्कर्म का निर्देश</h2></div>
+<p class="katha">ज्ञान और वैराग्य को फिर सोता देखकर नारद जी चिंतित हुए। उसी समय आकाशवाणी ने उन्हें धैर्य दिया कि उनका प्रयत्न सफल होगा। पर इसके लिए एक विशेष सत्कर्म करना होगा, जिसका निर्देश श्रेष्ठ संत करेंगे।</p>
+<article class="card"><div class="top"><span class="ref">श्लोक ३१–३३ — आकाशवाणी का संदेश</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">व्योमवाणी तदैवाभूद् मा ऋषे खिद्यतामिति ।
+उद्यमः सफलस्तेऽयं भविष्यति न संशयः ॥ ३१ ॥
 
-  <div class="manas-box">
-    <span class="manas-label">॥ श्रीरामचरितमानस • बालकाण्ड ॥</span>
-    <div class="manas-text">जाने बिनु न होइ परतीती । बिनु परतीति होइ नहिं प्रीती ॥
-प्रीति बिना नहिं भगति दिढ़ाई । जिमि खगपति जल कै चिकनाई ॥</div>
-    <div class="manas-meaning">भावार्थ: जैसे केवल ऊपर से देखने से काम नहीं चलता, उसी प्रकार बिना सच्ची श्रद्धा और प्रेम (भक्ति) के केवल कोरा ज्ञान मन को नहीं जगा सकता।</div>
-  </div>
+एतदर्थं तु सत्कर्म सुरर्षे त्वं समाचर ।
+तत्ते कर्माभिधास्यन्ति साधवः साधुभूषणाः ॥ ३२ ॥
 
-  <!-- प्रसंग ३ -->
-  <div class="prasang-header">
-    <h2>प्रसंग ३: बदरिकाश्रम में सनकादि मुनियों से भेंट एवं ज्ञान-यज्ञ का उपदेश</h2>
-  </div>
-  <p class="katha-text">आकाशवाणी सुनकर नारद जी उस अमोघ 'सत्कर्म' की खोज में पृथ्वी के अनेक तीर्थों में घूमे। अंततः वे हिमालय के पावन तीर्थ <strong>बदरिकाश्रम</strong> पहुँचे, जहाँ चार दिव्य बालस्वरूप मुनि—<strong>सनक, सनन्दन, सनातन और सनत्कुमार</strong>—मिले। नारद जी ने प्रणाम करके पूछा कि कौन-सा सत्कर्म ज्ञान और वैराग्य को जगा सकता है? तब सनकादि ने मुस्कुराकर उत्तर दिया—</p>
+सत्कर्मणि कृते तस्मिन् सनिद्रा वृद्धतानयोः ।
+गमिष्यति क्षणाद्भक्तिः सर्वतः प्रसरिष्यति ॥ ३३ ॥</div><div class="details">
+<p><strong>अन्वय ३१:</strong> तदा एव व्योमवाणी अभूत्—हे ऋषे! मा खिद्यताम्; ते अयं उद्यमः सफलः भविष्यति, न संशयः।</p>
+<p><strong>अन्वय ३२:</strong> हे सुरर्षे! एतदर्थं त्वं सत्कर्म समाचर; साधुभूषणाः साधवः ते तत् कर्म अभिधास्यन्ति।</p>
+<p><strong>अन्वय ३३:</strong> तस्मिन् सत्कर्मणि कृते अनयोः (ज्ञानवैराग्ययोः) निद्रा तथा वृद्धता क्षणात् गमिष्यति; भक्तिः सर्वतः प्रसरिष्यति।</p>
+<p><strong>शब्दार्थ:</strong> व्योमवाणी—आकाशवाणी; उद्यमः—प्रयत्न; समाचर—सम्यक् करो; सत्कर्मणि कृते—सत्कर्म किए जाने पर; प्रसरिष्यति—फैलेगी।</p>
+<p><strong>व्याकरण:</strong> खिद्यताम्—खिद् धातु, लोट् लकार, प्रथम पुरुष, एकवचन; भविष्यति—भू धातु, लृट् लकार, प्रथम पुरुष, एकवचन; समाचर—लोट् लकार, मध्यम पुरुष, एकवचन; गमिष्यति—गम् धातु, लृट् लकार, प्रथम पुरुष, एकवचन।</p>
+<p class="meaning"><strong>भावार्थ:</strong> नारद जी का प्रयत्न व्यर्थ नहीं जाएगा। उन्हें भागवत-प्रसार के लिए निर्दिष्ट सत्कर्म करना है। उसके प्रभाव से ज्ञान-वैराग्य की जड़ता मिटेगी और भक्ति घर-घर पहुँचेगी।</p></div></article>
 
-  <article class="shloka-box">
-    <div class="shloka-top">
-      <span class="shloka-ref">अध्याय २, श्लोक ६० • ज्ञान-यज्ञ का उपदेश</span>
-      <button class="copy-btn" onclick="copyShloka(this)">कॉपी करें</button>
-    </div>
-    <div class="shloka-sanskrit">ज्ञानयज्ञं कुरु त्वं हि श्रीमद्भागवतस्य च ।
-ततः क्लेशो विनश्येत भक्तिरपि प्रवर्धते ॥</div>
-    <div class="study-details">
-      <p><strong>पदच्छेद:</strong> ज्ञान-यज्ञम् | कुरु | त्वम् | हि | श्रीमद्भागवतस्य | च | ततः | क्लेशः | विनश्येत | भक्तिः | अपि | प्रवर्धते ।</p>
-      <p><strong>अन्वय:</strong> त्वं हि श्रीमद्भागवतस्य ज्ञानयज्ञं कुरु। ततः क्लेशः विनश्येत, भक्तिः अपि प्रवर्धते।</p>
-      <p><strong>सरल अर्थ:</strong> हे नारद! तुम श्रीमद्भागवत का ज्ञान-यज्ञ (सप्ताह-कथा) करो। इससे समस्त क्लेश नष्ट हो जाएँगे और भक्ति भी निरंतर बढ़ेगी।</p>
-    </div>
-  </article>
+<div class="section"><h2>प्रसंग ४ — बदरिकाश्रम में सनकादि मुनियों से भेंट</h2></div>
+<p class="katha">नारद जी अनेक तीर्थों में उपाय पूछते हुए अंततः बदरिकाश्रम पहुँचे। वहाँ सनक, सनन्दन, सनातन और सनत्कुमार को देखकर उन्होंने विनयपूर्वक अपनी समस्या रखी। कुमारों ने उन्हें चिंता छोड़ने और प्रसन्न होने का उपदेश दिया।</p>
+<article class="card"><div class="top"><span class="ref">श्लोक ४५ — नारद जी का निवेदन</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">इदानीं भूरिभाग्येन भवद्भिः संगमोऽभवत् ।
+कुमारा ब्रुवतां शीघ्रं कृपां कृत्वा ममोपरि ॥</div><div class="details">
+<p><strong>पदच्छेद:</strong> इदानीम् | भूरि-भाग्येन | भवद्भिः | संगमः | अभवत् | कुमाराः | ब्रुवताम् | शीघ्रम् | कृपाम् | कृत्वा | मम | उपरि।</p>
+<p><strong>अन्वय:</strong> इदानीं भूरिभाग्येन भवद्भिः संगमः अभवत्। हे कुमाराः! मम उपरि कृपां कृत्वा शीघ्रं ब्रुवताम्।</p>
+<p><strong>शब्दार्थ:</strong> भूरिभाग्येन—बड़े सौभाग्य से; संगमः—मिलन; ब्रुवताम्—कहिए; कृपां कृत्वा—कृपा करके।</p>
+<p><strong>भावार्थ:</strong> आज बड़े सौभाग्य से आप सबका संग मिला है। कृपा करके मुझे वह उपाय बताइए जिससे भक्ति, ज्ञान और वैराग्य पुष्ट हों।</p></div></article>
+<article class="card"><div class="top"><span class="ref">श्लोक ५३ — कुमारों का आश्वासन</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">मा चिन्तां कुरु देवर्षे हर्षं चित्ते समावह ।
+उपायः सुखसाध्योऽत्र वर्तते पूर्व एव हि ॥</div><div class="details">
+<p><strong>पदच्छेद:</strong> मा | चिन्ताम् | कुरु | देवर्षे | हर्षम् | चित्ते | समावह | उपायः | सुख-साध्यः | अत्र | वर्तते | पूर्वः | एव | हि।</p>
+<p><strong>अन्वय:</strong> हे देवर्षे! चिन्तां मा कुरु, चित्ते हर्षं समावह। अत्र सुखसाध्यः उपायः पूर्वः एव वर्तते।</p>
+<p><strong>शब्दार्थ:</strong> मा कुरु—मत करो; समावह—धारण करो; सुखसाध्यः—सरलता से सम्पन्न होने योग्य।</p>
+<p><strong>व्याकरण:</strong> कुरु—कृ धातु, लोट् लकार, मध्यम पुरुष, एकवचन; समावह—सम् + आ + वह् धातु, लोट् लकार, मध्यम पुरुष, एकवचन।</p>
+<p class="meaning"><strong>भावार्थ:</strong> हे देवर्षि! चिंता छोड़कर प्रसन्न हो जाइए। इसका सरल उपाय यहाँ उपलब्ध है।</p></div></article>
 
-  <div class="manas-box">
-    <span class="manas-label">॥ श्रीरामचरितमानस • बालकाण्ड (सत्संग महिमा) ॥</span>
-    <div class="manas-text">बिनु सतसंग बिबेक न होई । राम कृपा बिनु सुलभ न सोई ॥
-सतसंगत मुद मंगल मूला । सोइ फल सिधि सब साधन फूला ॥</div>
-    <div class="manas-meaning">भावार्थ: सत्संग और संतों के बिना विवेक उत्पन्न नहीं होता; और यही सत्संग (कथा-यज्ञ) समस्त आनंद और मंगल की जड़ है।</div>
-  </div>
-
-  <!-- प्रसंग ४ -->
-  <div class="prasang-header">
-    <h2>प्रसंग ४: श्रीमद्भागवत की सर्वोत्तम महिमा</h2>
-  </div>
-  <p class="katha-text">सनकादि मुनियों ने स्पष्ट किया कि वेद-वेदांत केवल बुद्धि को जगाते हैं, किंतु हृदय में सोई भक्ति, ज्ञान और वैराग्य को जीवनदान देने वाला एकमात्र अमोघ उपाय <strong>श्रीमद्भागवत सप्ताह-यज्ञ</strong> है। उन्होंने समस्त तीर्थों से भागवत की तुलना करते हुए कहा—</p>
-
-  <article class="shloka-box">
-    <div class="shloka-top">
-      <span class="shloka-ref">अध्याय २, श्लोक ६७ • श्रीमद्भागवत की महिमा</span>
-      <button class="copy-btn" onclick="copyShloka(this)">कॉपी करें</button>
-    </div>
-    <div class="shloka-sanskrit">न गङ्गा न गया काशी न पुष्करं न च नैमिषम् ।
-एतानि सन्ति तीर्थानि भागवतस्य न कलामर्हन्ति ॥</div>
-    <div class="study-details">
-      <p><strong>पदच्छेद:</strong> न | गङ्गा | न | गया | काशी | न | पुष्करम् | न | च | नैमिषम् | एतानि | सन्ति | तीर्थानि | भागवतस्य | न | कलाम् | अर्हन्ति ।</p>
-      <p><strong>अन्वय:</strong> गङ्गा न, गया न, काशी न, पुष्करं न, नैमिषं च न—एतानि तीर्थानि सन्ति, भागवतस्य कलां न अर्हन्ति।</p>
-      <p><strong>व्याकरण:</strong> <strong>अर्हन्ति</strong> (‘अर्ह्’ धातु लट् लकार प्रथम पुरुष बहुवचन — बराबरी करते हैं)।</p>
-      <p><strong>सरल अर्थ:</strong> गंगा, गया, काशी, पुष्कर और नैमिषारण्य—ये सभी अत्यंत पवित्र तीर्थ हैं, किंतु श्रीमद्भागवत की कथा के सोलहवें हिस्से (एक कला) की भी बराबरी नहीं कर सकते।</p>
-    </div>
-  </article>
-
-  <div class="manas-box">
-    <span class="manas-label">॥ श्रीरामचरितमानस • बालकाण्ड (कथा-प्रभाव) ॥</span>
-    <div class="manas-text">राम कथा सुंदर कर तारी । संसय बिहग उड़ावनिहारी ॥
-राम कथा कलि बिटप कुठारी । सादर सुनु गिरिराजकुमारी ॥</div>
-    <div class="manas-meaning">भावार्थ: भगवत्कथा उस सुंदर ताली के समान है जो मन के संदेह रूपी पक्षियों को उड़ा देती है और कलियुग के समस्त पाप-वृक्षों को काटने वाली कुल्हाड़ी है।</div>
-  </div>
-
-  <!-- कथावाचक समापन -->
-  <section class="summary-box">
-    <h3>अध्याय २ — कथावाचक समापन एवं अगले अध्याय से जुड़ाव</h3>
-    <ul>
-      <li><strong>मुख्य शिक्षा:</strong> केवल शुष्क वेदाध्ययन से हृदय में भक्ति और वैराग्य नहीं जागते; इसके लिए संतों का संग और रसमयी भगवत्कथा आवश्यक है।</li>
-      <li><strong>अगला प्रसंग:</strong> सनकादि मुनियों के मार्गदर्शन के बाद अब <strong>अध्याय ३</strong> में नारद जी और सनकादि हरिद्वार में गंगा के 'आनन्द' घाट पर श्रीमद्भागवत सप्ताह-यज्ञ का आयोजन करते हैं, जहाँ भक्ति अपने दोनों पुत्रों के साथ युवावस्था में नृत्य करती हुई प्रकट होती है।</li>
-    </ul>
-  </section>
-
-</main>
-
-<div id="toast">श्लोक कॉपी हो गया!</div>
-
-<footer>
-  © २०२६ Bhaktirangam Global Sanatan Digital Library | श्रीमद्भागवत महात्म्य — अध्याय २
-</footer>
-
-<script>
-  let showStudy = true;
-
-  function toggleStudy() {
-    showStudy = !showStudy;
-    document.querySelectorAll('.study-details').forEach(d => {
-      d.style.display = showStudy ? 'block' : 'none';
-    });
-    document.getElementById('studyToggleBtn').innerText = showStudy ? 'अन्वय/व्याकरण छिपाएँ' : 'अन्वय/व्याकरण दिखाएँ';
-  }
-
-  function filterContent() {
-    const q = document.getElementById('searchInput').value.toLowerCase().trim();
-    document.querySelectorAll('.shloka-box, .prasang-header, .katha-text, .manas-box').forEach(el => {
-      el.style.display = (!q || el.innerText.toLowerCase().includes(q)) ? 'block' : 'none';
-    });
-  }
-
-  function copyShloka(btn) {
-    const text = btn.closest('.shloka-box').querySelector('.shloka-sanskrit').innerText;
-    navigator.clipboard.writeText(text).then(() => {
-      const t = document.getElementById('toast');
-      t.className = 'show';
-      setTimeout(() => t.className = '', 2000);
-    });
-  }
-</script>
-
-</body>
-</html>
+<div class="section"><h2>प्रसंग ५ — श्रीमद्भागवत ज्ञानयज्ञ का उपदेश</h2></div>
+<p class="katha">सनकादि बताते हैं कि द्रव्ययज्ञ, तपोयज्ञ, योगयज्ञ और स्वाध्याय आदि अनेक यज्ञ हैं; पर इस प्रसंग में जिस सत्कर्म की बात कही गई है, वह श्रीमद्भागवत का ज्ञानयज्ञ है—वह कथा जिसे शुकदेव आदि महात्माओं ने गाया। भागवत-ध्वनि से ज्ञान और वैराग्य को बल मिलेगा तथा भक्ति प्रेमरस से परिपूर्ण होकर घर-घर में प्रसारित होगी।</p>
+<article class="card"><div class="top"><span class="ref">श्लोक ५९–६० — ज्ञानयज्ञ का स्वरूप</span><button class="copy" onclick="copyVerse(this)">कॉपी</button></div>
+<div class="sanskrit">द्रव्ययज्ञास्तपोयज्ञा योगयज्ञास्तथापरे ।
+स्वाध्यायज्ञानयज्ञाश्च ते तु कर्म
