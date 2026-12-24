@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="hi">
 <head>
@@ -6,54 +7,459 @@
 <meta name="theme-color" content="#091321">
 <meta name="description" content="Bhaktirangam Global Sanatan Digital Library — वेद, उपनिषद्, श्रीमद्भगवद्गीता, भागवत महात्म्य, पुराण, रामायण, दर्शन, ज्योतिष और भक्ति साहित्य का सुव्यवस्थित डिजिटल पुस्तकालय।">
 <title>Bhaktirangam | Global Sanatan Digital Library</title>
+
 <style>
-:root{color-scheme:dark;--bg:#091321;--panel:#101f31;--panel2:#172a40;--gold:#d8b46a;--gold2:#f2dda9;--text:#f7f3e9;--muted:#b9c4d1;--line:rgba(216,180,106,.25);--green:#a9d6b3;--shadow:0 18px 45px rgba(0,0,0,.22)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#263b55 0,#101d2e 42%,var(--bg) 78%);color:var(--text);font-family:system-ui,"Noto Sans Devanagari","Mangal",sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}button,input{font:inherit}
-.hero{position:relative;overflow:hidden;text-align:center;padding:52px 18px 42px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(16,31,49,.94),rgba(9,19,33,.2))}.hero:before,.hero:after{content:"✦";position:absolute;color:rgba(216,180,106,.2);font-size:100px;top:12px}.hero:before{left:7%}.hero:after{right:7%}.om{font-size:42px;color:var(--gold2);line-height:1.2;text-shadow:0 0 28px rgba(216,180,106,.25)}.brand{font-family:Georgia,serif;letter-spacing:3px;font-size:clamp(30px,6vw,52px);font-weight:700;color:#fff}.subbrand{color:var(--gold2);font-size:clamp(11px,2.4vw,15px);letter-spacing:2px;margin-top:3px}.tagline{max-width:780px;margin:15px auto 0;color:var(--muted);font-size:15px}.pill{display:inline-block;margin-top:19px;padding:7px 16px;border:1px solid var(--line);border-radius:99px;color:var(--gold2);font-size:12px;letter-spacing:.7px}
-nav{position:sticky;top:0;z-index:20;background:rgba(9,19,33,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.navinner{max-width:1180px;margin:auto;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:9px 12px}.navinner a{font-size:13px;color:var(--muted);padding:7px 12px;border-radius:30px;transition:.2s}.navinner a:hover,.navinner a:focus{background:var(--panel2);color:var(--gold2);outline:none}
-main{max-width:1180px;margin:auto;padding:25px 16px 58px}.welcome{padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,rgba(23,42,64,.96),rgba(16,31,49,.78));box-shadow:var(--shadow)}.welcome h1{font-size:clamp(21px,3vw,27px);color:var(--gold2);margin:0 0 7px}.welcome p{margin:0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:18px}.stat{border:1px solid var(--line);background:rgba(9,19,33,.38);padding:12px;border-radius:13px;text-align:center}.stat strong{display:block;color:var(--gold2);font-size:22px}.stat span{font-size:11px;color:var(--muted)}
-.tools{margin:20px 0 10px;padding:15px;border:1px solid var(--line);border-radius:16px;background:rgba(16,31,49,.78)}.searchrow{display:flex;gap:9px}.searchrow input{width:100%;min-width:0;padding:13px 15px;border-radius:11px;border:1px solid var(--line);background:#0c1929;color:#fff;font-size:16px;outline:none}.searchrow input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,180,106,.12)}.clearbtn{border:1px solid var(--line);background:var(--panel2);color:var(--gold2);padding:0 15px;border-radius:11px;cursor:pointer}.hint{font-size:12px;color:var(--muted);margin:8px 3px 0}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.filter{border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--muted);padding:6px 12px;font-size:12px;cursor:pointer}.filter[aria-pressed="true"],.filter:hover{background:rgba(216,180,106,.15);color:var(--gold2);border-color:var(--gold)}
-.section{margin-top:30px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 13px}.sectionhead h2{font-size:clamp(19px,3vw,23px);color:var(--gold2);margin:0}.sectionhead span{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:13px}.card{height:100%;padding:17px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--panel2),var(--panel));transition:transform .18s,border-color .18s,background .18s;box-shadow:0 8px 24px rgba(0,0,0,.10)}a.cardlink{display:block}.cardlink:hover .card,.cardlink:focus .card{transform:translateY(-3px);border-color:var(--gold);background:#1a3049}.card .icon{font-size:26px;margin-bottom:7px}.card h3{font-size:17px;color:#fff;margin:0 0 5px}.card p{font-size:13px;color:var(--muted);margin:0 0 12px}.status{display:inline-block;font-size:11px;padding:4px 10px;border-radius:30px;background:rgba(154,198,165,.12);color:#b8e0c1;border:1px solid rgba(154,198,165,.22)}.status.soon{background:rgba(216,180,106,.1);color:var(--gold2);border-color:var(--line)}.chaptergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:9px}.chapter{display:block;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(16,31,49,.92);transition:.18s}.chapter:hover,.chapter:focus{border-color:var(--gold);background:var(--panel2);outline:none}.chapter strong{display:block;color:#fff;font-size:13px}.chapter small{color:var(--muted);font-size:11px}.chapter .num{color:var(--gold2);font-weight:700;margin-right:5px}.feature{border:1px solid rgba(216,180,106,.38);background:linear-gradient(135deg,rgba(38,48,61,.96),rgba(16,31,49,.96));border-radius:18px;padding:19px;margin-top:30px}.featurehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.feature h2{margin:0;color:var(--gold2);font-size:21px}.feature p{color:var(--muted);font-size:13px;margin:6px 0 14px}.featuretag{font-size:11px;color:var(--gold2);border:1px solid var(--line);padding:4px 9px;border-radius:30px}.notice{margin-top:28px;padding:16px 18px;border-left:3px solid var(--gold);background:rgba(216,180,106,.07);border-radius:0 12px 12px 0;color:var(--muted);font-size:13px}#empty{display:none;text-align:center;padding:24px;color:var(--muted);border:1px dashed var(--line);border-radius:14px;margin-top:15px}.countline{font-size:12px;color:var(--muted);margin:8px 3px}footer{border-top:1px solid var(--line);text-align:center;padding:25px 15px;color:var(--muted);font-size:12px;background:#070e18}footer strong{color:var(--gold2)}
-@media(max-width:560px){.hero{padding-top:37px}.hero:before,.hero:after{font-size:55px;top:8px}.stats{gap:6px}.stat{padding:9px 4px}.stat strong{font-size:18px}.stat span{font-size:10px}.sectionhead{align-items:start;flex-direction:column;gap:2px}.searchrow{gap:6px}.clearbtn{padding:0 11px}.chaptergrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+:root{
+ color-scheme:dark;
+ --bg:#091321;
+ --panel:#101f31;
+ --panel2:#172a40;
+ --gold:#d8b46a;
+ --gold2:#f2dda9;
+ --text:#f7f3e9;
+ --muted:#b9c4d1;
+ --line:rgba(216,180,106,.25);
+ --shadow:0 18px 45px rgba(0,0,0,.22)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at 50% -15%,#263b55 0,#101d2e 42%,var(--bg) 78%);
+ color:var(--text);
+ font-family:system-ui,"Noto Sans Devanagari","Mangal",sans-serif;
+ line-height:1.65
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ padding:52px 18px 42px;
+ border-bottom:1px solid var(--line);
+ background:linear-gradient(180deg,rgba(16,31,49,.94),rgba(9,19,33,.2))
+}
+.hero:before,.hero:after{
+ content:"✦";
+ position:absolute;
+ color:rgba(216,180,106,.2);
+ font-size:100px;
+ top:12px
+}
+.hero:before{left:7%}
+.hero:after{right:7%}
+.om{
+ font-size:42px;
+ color:var(--gold2);
+ line-height:1.2;
+ text-shadow:0 0 28px rgba(216,180,106,.25)
+}
+.brand{
+ font-family:Georgia,serif;
+ letter-spacing:3px;
+ font-size:clamp(30px,6vw,52px);
+ font-weight:700;
+ color:#fff
+}
+.subbrand{
+ color:var(--gold2);
+ font-size:clamp(11px,2.4vw,15px);
+ letter-spacing:2px;
+ margin-top:3px
+}
+.tagline{
+ max-width:780px;
+ margin:15px auto 0;
+ color:var(--muted);
+ font-size:15px
+}
+.pill{
+ display:inline-block;
+ margin-top:19px;
+ padding:7px 16px;
+ border:1px solid var(--line);
+ border-radius:99px;
+ color:var(--gold2);
+ font-size:12px;
+ letter-spacing:.7px
+}
+
+nav{
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:rgba(9,19,33,.96);
+ backdrop-filter:blur(14px);
+ border-bottom:1px solid var(--line)
+}
+.navinner{
+ max-width:1180px;
+ margin:auto;
+ display:flex;
+ gap:7px;
+ justify-content:center;
+ flex-wrap:wrap;
+ padding:9px 12px
+}
+.navinner a{
+ font-size:13px;
+ color:var(--muted);
+ padding:7px 12px;
+ border-radius:30px;
+ transition:.2s
+}
+.navinner a:hover,.navinner a:focus{
+ background:var(--panel2);
+ color:var(--gold2);
+ outline:none
+}
+
+main{
+ max-width:1180px;
+ margin:auto;
+ padding:25px 16px 58px
+}
+.welcome{
+ padding:24px;
+ border:1px solid var(--line);
+ border-radius:20px;
+ background:linear-gradient(135deg,rgba(23,42,64,.96),rgba(16,31,49,.78));
+ box-shadow:var(--shadow)
+}
+.welcome h1{
+ font-size:clamp(21px,3vw,27px);
+ color:var(--gold2);
+ margin:0 0 7px
+}
+.welcome p{margin:0;color:var(--muted)}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:11px;
+ margin-top:18px
+}
+.stat{
+ border:1px solid var(--line);
+ background:rgba(9,19,33,.38);
+ padding:12px;
+ border-radius:13px;
+ text-align:center
+}
+.stat strong{
+ display:block;
+ color:var(--gold2);
+ font-size:22px
+}
+.stat span{font-size:11px;color:var(--muted)}
+
+.tools{
+ margin:20px 0 10px;
+ padding:15px;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:rgba(16,31,49,.78)
+}
+.searchrow{display:flex;gap:9px}
+.searchrow input{
+ width:100%;
+ min-width:0;
+ padding:13px 15px;
+ border-radius:11px;
+ border:1px solid var(--line);
+ background:#0c1929;
+ color:#fff;
+ font-size:16px;
+ outline:none
+}
+.searchrow input:focus{
+ border-color:var(--gold);
+ box-shadow:0 0 0 3px rgba(216,180,106,.12)
+}
+.clearbtn{
+ border:1px solid var(--line);
+ background:var(--panel2);
+ color:var(--gold2);
+ padding:0 15px;
+ border-radius:11px;
+ cursor:pointer
+}
+.hint{font-size:12px;color:var(--muted);margin:8px 3px 0}
+.filters{
+ display:flex;
+ gap:7px;
+ flex-wrap:wrap;
+ margin-top:12px
+}
+.filter{
+ border:1px solid var(--line);
+ border-radius:30px;
+ background:transparent;
+ color:var(--muted);
+ padding:6px 12px;
+ font-size:12px;
+ cursor:pointer
+}
+.filter[aria-pressed="true"],.filter:hover{
+ background:rgba(216,180,106,.15);
+ color:var(--gold2);
+ border-color:var(--gold)
+}
+
+.section{margin-top:30px}
+.sectionhead{
+ display:flex;
+ align-items:end;
+ justify-content:space-between;
+ gap:12px;
+ margin:0 2px 13px
+}
+.sectionhead h2{
+ font-size:clamp(19px,3vw,23px);
+ color:var(--gold2);
+ margin:0
+}
+.sectionhead span{font-size:12px;color:var(--muted)}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(225px,1fr));
+ gap:13px
+}
+.card{
+ height:100%;
+ padding:17px;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:linear-gradient(145deg,var(--panel2),var(--panel));
+ transition:transform .18s,border-color .18s,background .18s;
+ box-shadow:0 8px 24px rgba(0,0,0,.10)
+}
+a.cardlink{display:block}
+.cardlink:hover .card,.cardlink:focus .card{
+ transform:translateY(-3px);
+ border-color:var(--gold);
+ background:#1a3049
+}
+.card .icon{font-size:26px;margin-bottom:7px}
+.card h3{font-size:17px;color:#fff;margin:0 0 5px}
+.card p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.status{
+ display:inline-block;
+ font-size:11px;
+ padding:4px 10px;
+ border-radius:30px;
+ background:rgba(154,198,165,.12);
+ color:#b8e0c1;
+ border:1px solid rgba(154,198,165,.22)
+}
+.status.soon{
+ background:rgba(216,180,106,.1);
+ color:var(--gold2);
+ border-color:var(--line)
+}
+.chaptergrid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+ gap:9px
+}
+.chapter{
+ display:block;
+ padding:12px 13px;
+ border-radius:12px;
+ border:1px solid var(--line);
+ background:rgba(16,31,49,.92);
+ transition:.18s
+}
+.chapter:hover,.chapter:focus{
+ border-color:var(--gold);
+ background:var(--panel2);
+ outline:none
+}
+.chapter strong{display:block;color:#fff;font-size:13px}
+.chapter small{color:var(--muted);font-size:11px}
+.chapter .num{color:var(--gold2);font-weight:700;margin-right:5px}
+.feature{
+ border:1px solid rgba(216,180,106,.38);
+ background:linear-gradient(135deg,rgba(38,48,61,.96),rgba(16,31,49,.96));
+ border-radius:18px;
+ padding:19px;
+ margin-top:30px
+}
+.featurehead{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap
+}
+.feature h2{margin:0;color:var(--gold2);font-size:21px}
+.feature p{color:var(--muted);font-size:13px;margin:6px 0 14px}
+.featuretag{
+ font-size:11px;
+ color:var(--gold2);
+ border:1px solid var(--line);
+ padding:4px 9px;
+ border-radius:30px
+}
+.notice{
+ margin-top:28px;
+ padding:16px 18px;
+ border-left:3px solid var(--gold);
+ background:rgba(216,180,106,.07);
+ border-radius:0 12px 12px 0;
+ color:var(--muted);
+ font-size:13px
+}
+#empty{
+ display:none;
+ text-align:center;
+ padding:24px;
+ color:var(--muted);
+ border:1px dashed var(--line);
+ border-radius:14px;
+ margin-top:15px
+}
+.countline{font-size:12px;color:var(--muted);margin:8px 3px}
+footer{
+ border-top:1px solid var(--line);
+ text-align:center;
+ padding:25px 15px;
+ color:var(--muted);
+ font-size:12px;
+ background:#070e18
+}
+footer strong{color:var(--gold2)}
+
+@media(max-width:560px){
+ .hero{padding-top:37px}
+ .hero:before,.hero:after{font-size:55px;top:8px}
+ .stats{gap:6px}
+ .stat{padding:9px 4px}
+ .stat strong{font-size:18px}
+ .stat span{font-size:10px}
+ .sectionhead{align-items:start;flex-direction:column;gap:2px}
+ .searchrow{gap:6px}
+ .clearbtn{padding:0 11px}
+ .chaptergrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *{transition:none!important}
+}
 </style>
 </head>
+
 <body>
+
 <header class="hero" id="top">
- <div class="om">ॐ</div><div class="brand">BHAKTIRANGAM</div><div class="subbrand">GLOBAL SANATAN DIGITAL LIBRARY</div>
+ <div class="om">ॐ</div>
+ <div class="brand">BHAKTIRANGAM</div>
+ <div class="subbrand">GLOBAL SANATAN DIGITAL LIBRARY</div>
  <p class="tagline">वेदों से पुराणों तक, उपनिषदों से भक्त-चरित्रों तक — सनातन ज्ञान के अध्ययन, मनन और संरक्षण हेतु एक सुव्यवस्थित डिजिटल पुस्तकालय।</p>
  <span class="pill">॥ ज्ञान • भक्ति • दर्शन • संस्कृति ॥</span>
 </header>
-<nav aria-label="मुख्य नेविगेशन"><div class="navinner">
- <a href="#granth">प्रमुख ग्रंथ</a><a href="#geeta">गीता अध्याय</a><a href="#mahatmya">भागवत महात्म्य</a><a href="#veda">चार वेद</a><a href="#darshan">दर्शन व अध्ययन</a><a href="#about">परिचय</a>
-</div></nav>
+
+<nav aria-label="मुख्य नेविगेशन">
+ <div class="navinner">
+  <a href="#granth">प्रमुख ग्रंथ</a>
+  <a href="#geeta">गीता अध्याय</a>
+  <a href="#mahatmya">भागवत महात्म्य</a>
+  <a href="#veda">चार वेद</a>
+  <a href="#darshan">दर्शन व अध्ययन</a>
+  <a href="#about">परिचय</a>
+ </div>
+</nav>
+
 <main>
+
 <section class="welcome">
  <h1>स्वागत है — सनातन ज्ञानकोश में</h1>
  <p>यह पुस्तकालय मूल शास्त्र-पाठ, सरल हिन्दी अर्थ, अन्वय, प्रसंग-विस्तार और प्रमाणिक अध्ययन-सामग्री को क्रमशः एक स्थान पर प्रस्तुत करने का प्रयास है। जिन ग्रंथों के पृष्ठ अभी उपलब्ध नहीं हैं, उन्हें स्पष्ट रूप से आगामी विभाग बताया गया है।</p>
- <div class="stats"><div class="stat"><strong>१८</strong><span>गीता अध्याय लिंक</span></div><div class="stat"><strong>६</strong><span>रसामय महात्म्य अध्याय</span></div><div class="stat"><strong>२४</strong><span>इन दोनों के अध्ययन-पृष्ठ</span></div></div>
-</section>
-<section class="tools" aria-label="पुस्तकालय खोज">
- <div class="searchrow"><input id="search" type="search" placeholder="🔎 ग्रंथ, अध्याय, योग, प्रसंग या विषय खोजें…" aria-label="पुस्तकालय में खोजें"><button class="clearbtn" id="clearSearch" type="button">साफ़ करें</button></div>
- <div class="hint">उदाहरण: कर्मयोग, भक्तियोग, विश्वरूपदर्शन, धुन्धुकारी, नारद, भागवत महात्म्य</div>
- <div class="filters" aria-label="विभाग फ़िल्टर"><button class="filter" type="button" data-filter="all" aria-pressed="true">सभी</button><button class="filter" type="button" data-filter="geeta" aria-pressed="false">गीता</button><button class="filter" type="button" data-filter="mahatmya" aria-pressed="false">भागवत महात्म्य</button><button class="filter" type="button" data-filter="granth" aria-pressed="false">अन्य ग्रंथ</button><button class="filter" type="button" data-filter="study" aria-pressed="false">अध्ययन विभाग</button></div>
- <div class="countline" id="countline" aria-live="polite">सभी उपलब्ध लिंक और विभाग दिखाए जा रहे हैं।</div>
-</section>
-<div id="catalog">
-<section class="section" id="granth" data-section="granth">
- <div class="sectionhead"><h2>प्रमुख धर्मग्रंथ</h2><span>शास्त्र-अध्ययन विभाग</span></div>
- <div class="grid">
-  <a class="cardlink searchable" data-category="granth" href="geeta.html"><article class="card"><div class="icon">📖</div><h3>श्रीमद्भगवद्गीता</h3><p>अठारह अध्यायों का क्रमबद्ध अध्ययन, संस्कृत श्लोक और हिन्दी अर्थ।</p><span class="status">मुख्य पृष्ठ खोलें</span></article></a>
-  <a class="cardlink searchable" data-category="mahatmya" href="bhagwat-mahatmya.html"><article class="card"><div class="icon">🕉️</div><h3>श्रीमद्भागवत महात्म्य</h3><p>महात्म्य-कथा का विस्तृत अध्ययन और पारंपरिक प्रसंग।</p><span class="status">मुख्य पृष्ठ खोलें</span></article></a>
-  <article class="card searchable" data-category="granth"><div class="icon">🏹</div><h3>वाल्मीकि रामायण</h3><p>बालकाण्ड से उत्तरकाण्ड तक सर्ग, श्लोक और अर्थ।</p><span class="status soon">आगामी विभाग</span></article>
-  <article class="card searchable" data-category="granth"><div class="icon">📜</div><h3>महाभारत</h3><p>पर्वानुसार कथा, श्लोक, संवाद और हिन्दी अर्थ।</p><span class="status soon">आगामी विभाग</span></article>
-  <article class="card searchable" data-category="granth"><div class="icon">🌺</div><h3>श्रीरामचरितमानस</h3><p>काण्ड, दोहा, चौपाई, छन्द और भावार्थ।</p><span class="status soon">आगामी विभाग</span></article>
-  <article class="card searchable" data-category="granth"><div class="icon">🪔</div><h3>भक्तमाल</h3><p>भक्तों के चरित्र, छप्पय, पद और भावार्थ।</p><span class="status soon">आगामी विभाग</span></article>
+ <div class="stats">
+  <div class="stat"><strong>१८</strong><span>गीता अध्याय लिंक</span></div>
+  <div class="stat"><strong>६</strong><span>रसामय महात्म्य अध्याय</span></div>
+  <div class="stat"><strong>२४</strong><span>इन दोनों के अध्ययन-पृष्ठ</span></div>
  </div>
 </section>
+
+<section class="tools" aria-label="पुस्तकालय खोज">
+ <div class="searchrow">
+  <input id="search" type="search" placeholder="🔎 ग्रंथ, अध्याय, योग, प्रसंग या विषय खोजें…" aria-label="पुस्तकालय में खोजें">
+  <button class="clearbtn" id="clearSearch" type="button">साफ़ करें</button>
+ </div>
+ <div class="hint">उदाहरण: कर्मयोग, भक्तियोग, विश्वरूपदर्शन, धुन्धुकारी, नारद, भागवत महात्म्य</div>
+ <div class="filters" aria-label="विभाग फ़िल्टर">
+  <button class="filter" type="button" data-filter="all" aria-pressed="true">सभी</button>
+  <button class="filter" type="button" data-filter="geeta" aria-pressed="false">गीता</button>
+  <button class="filter" type="button" data-filter="mahatmya" aria-pressed="false">भागवत महात्म्य</button>
+  <button class="filter" type="button" data-filter="granth" aria-pressed="false">अन्य ग्रंथ</button>
+  <button class="filter" type="button" data-filter="study" aria-pressed="false">अध्ययन विभाग</button>
+ </div>
+ <div class="countline" id="countline" aria-live="polite">सभी उपलब्ध लिंक और विभाग दिखाए जा रहे हैं।</div>
+</section>
+
+<div id="catalog">
+
+<section class="section" id="granth" data-section="granth">
+ <div class="sectionhead">
+  <h2>प्रमुख धर्मग्रंथ</h2>
+  <span>शास्त्र-अध्ययन विभाग</span>
+ </div>
+ <div class="grid">
+
+  <a class="cardlink searchable" data-category="granth" href="geeta.html">
+   <article class="card">
+    <div class="icon">📖</div>
+    <h3>श्रीमद्भगवद्गीता</h3>
+    <p>अठारह अध्यायों का क्रमबद्ध अध्ययन, संस्कृत श्लोक और हिन्दी अर्थ।</p>
+    <span class="status">मुख्य पृष्ठ खोलें</span>
+   </article>
+  </a>
+
+  <a class="cardlink searchable" data-category="mahatmya" href="bhagwat-mahatmya.html">
+   <article class="card">
+    <div class="icon">🕉️</div>
+    <h3>श्रीमद्भागवत महात्म्य</h3>
+    <p>महात्म्य-कथा का विस्तृत अध्ययन और पारंपरिक प्रसंग।</p>
+    <span class="status">मुख्य पृष्ठ खोलें</span>
+   </article>
+  </a>
+
+  <article class="card searchable" data-category="granth">
+   <div class="icon">🏹</div><h3>वाल्मीकि रामायण</h3>
+   <p>बालकाण्ड से उत्तरकाण्ड तक सर्ग, श्लोक और अर्थ।</p>
+   <span class="status soon">आगामी विभाग</span>
+  </article>
+
+  <article class="card searchable" data-category="granth">
+   <div class="icon">📜</div><h3>महाभारत</h3>
+   <p>पर्वानुसार कथा, श्लोक, संवाद और हिन्दी अर्थ।</p>
+   <span class="status soon">आगामी विभाग</span>
+  </article>
+
+  <article class="card searchable" data-category="granth">
+   <div class="icon">🌺</div><h3>श्रीरामचरितमानस</h3>
+   <p>काण्ड, दोहा, चौपाई, छन्द और भावार्थ।</p>
+   <span class="status soon">आगामी विभाग</span>
+  </article>
+
+  <article class="card searchable" data-category="granth">
+   <div class="icon">🪔</div><h3>भक्तमाल</h3>
+   <p>भक्तों के चरित्र, छप्पय, पद और भावार्थ।</p>
+   <span class="status soon">आगामी विभाग</span>
+  </article>
+
+ </div>
+</section>
+
 <section class="section" id="geeta" data-section="geeta">
- <div class="sectionhead"><h2>श्रीमद्भगवद्गीता — अठारह अध्याय</h2><span>अध्यायवार सीधे लिंक</span></div>
+ <div class="sectionhead">
+  <h2>श्रीमद्भगवद्गीता — अठारह अध्याय</h2>
+  <span>अध्यायवार सीधे लिंक</span>
+ </div>
  <div class="chaptergrid">
+
   <a class="chapter searchable" data-category="geeta" href="adhyay1.html"><strong><span class="num">०१</span>अर्जुनविषादयोग</strong><small>४७ श्लोक • अध्याय खोलें</small></a>
   <a class="chapter searchable" data-category="geeta" href="adhyay2.html"><strong><span class="num">०२</span>सांख्ययोग</strong><small>७२ श्लोक • अध्याय खोलें</small></a>
   <a class="chapter searchable" data-category="geeta" href="adhyay3.html"><strong><span class="num">०३</span>कर्मयोग</strong><small>४३ श्लोक • अध्याय खोलें</small></a>
@@ -72,58 +478,76 @@ main{max-width:1180px;margin:auto;padding:25px 16px 58px}.welcome{padding:24px;b
   <a class="chapter searchable" data-category="geeta" href="adhyay16.html"><strong><span class="num">१६</span>दैवासुरसम्पद्विभागयोग</strong><small>अध्याय खोलें</small></a>
   <a class="chapter searchable" data-category="geeta" href="adhyay17.html"><strong><span class="num">१७</span>श्रद्धात्रयविभागयोग</strong><small>अध्याय खोलें</small></a>
   <a class="chapter searchable" data-category="geeta" href="adhyay18.html"><strong><span class="num">१८</span>मोक्षसंन्यासयोग</strong><small>अध्याय खोलें</small></a>
+
  </div>
 </section>
+
 <section class="feature" id="mahatmya" data-section="mahatmya">
- <div class="featurehead"><h2>श्रीमद्भागवत महात्म्य — रसामय कथावाचक अध्ययन</h2><span class="featuretag">६ अध्याय • विशेष अध्ययन</span></div>
+ <div class="featurehead">
+  <h2>श्रीमद्भागवत महात्म्य — रसामय कथावाचक अध्ययन</h2>
+  <span class="featuretag">६ अध्याय • विशेष अध्ययन</span>
+ </div>
  <p>कथा-वाचन की तैयारी के लिए क्रमबद्ध अध्याय-पाठ। प्रत्येक अध्याय को अलग पृष्ठ पर खोलें। पुराने भागवत महात्म्य का मुख्य पृष्ठ भी यथावत उपलब्ध है।</p>
  <div class="chaptergrid">
+
   <a class="chapter searchable" data-category="mahatmya" href="bhagwat-mahatmya-rasamay-adhyay-01.html"><strong><span class="num">०१</span>रसामय अध्याय १</strong><small>कथावाचक अध्ययन • खोलें</small></a>
   <a class="chapter searchable" data-category="mahatmya" href="bhagwat-mahatmya-rasamay-adhyay-02.html"><strong><span class="num">०२</span>रसामय अध्याय २</strong><small>कथावाचक अध्ययन • खोलें</small></a>
   <a class="chapter searchable" data-category="mahatmya" href="bhagwat-mahatmya-rasamay-adhyay-03.html"><strong><span class="num">०३</span>रसामय अध्याय ३</strong><small>कथावाचक अध्ययन • खोलें</small></a>
   <a class="chapter searchable" data-category="mahatmya" href="bhagwat-mahatmya-rasamay-adhyay-04.html"><strong><span class="num">०४</span>रसामय अध्याय ४</strong><small>कथावाचक अध्ययन • खोलें</small></a>
   <a class="chapter searchable" data-category="mahatmya" href="bhagwat-mahatmya-rasamay-adhyay-05.html"><strong><span class="num">०५</span>रसामय अध्याय ५</strong><small>कथावाचक अध्ययन • खोलें</small></a>
   <a class="chapter searchable" data-category="mahatmya" href="bhagwat-mahatmya-rasamay-adhyay-06.html"><strong><span class="num">०६</span>रसामय अध्याय ६</strong><small>कथावाचक अध्ययन • खोलें</small></a>
+
  </div>
 </section>
+
 <section class="section" id="veda" data-section="study">
- <div class="sectionhead"><h2>चतुर्वेद विभाग</h2><span>मन्त्र, ऋषि, देवता, छन्द एवं अर्थ</span></div>
+ <div class="sectionhead">
+  <h2>चतुर्वेद विभाग</h2>
+  <span>मन्त्र, ऋषि, देवता, छन्द एवं अर्थ</span>
+ </div>
  <div class="grid">
+
   <article class="card searchable" data-category="study"><div class="icon">🔥</div><h3>ऋग्वेद</h3><p>मण्डल, सूक्त, ऋचा, देवता, ऋषि, छन्द और हिन्दी अर्थ।</p><span class="status soon">आगामी संकलन</span></article>
   <article class="card searchable" data-category="study"><div class="icon">🎶</div><h3>सामवेद</h3><p>पूर्वार्चिक, उत्तरार्चिक, गान और मन्त्रार्थ।</p><span class="status soon">आगामी संकलन</span></article>
   <article class="card searchable" data-category="study"><div class="icon">🪷</div><h3>यजुर्वेद</h3><p>शुक्ल एवं कृष्ण यजुर्वेद की शाखा-परंपरा और मन्त्रार्थ।</p><span class="status soon">आगामी संकलन</span></article>
   <article class="card searchable" data-category="study"><div class="icon">🌿</div><h3>अथर्ववेद</h3><p>काण्ड, सूक्त, मन्त्र और सरल हिन्दी अर्थ।</p><span class="status soon">आगामी संकलन</span></article>
+
  </div>
 </section>
+
 <section class="section" id="darshan" data-section="study">
- <div class="sectionhead"><h2>दर्शन, साधना एवं अन्य अध्ययन</h2><span>विषय-आधारित विभाग</span></div>
+ <div class="sectionhead">
+  <h2>दर्शन, साधना एवं अन्य अध्ययन</h2>
+  <span>विषय-आधारित विभाग</span>
+ </div>
  <div class="grid">
+
   <article class="card searchable" data-category="study"><div class="icon">🌼</div><h3>उपनिषद् एवं वेदान्त</h3><p>प्रमुख उपनिषद्, मन्त्र, भाष्य-परंपरा और अर्थ।</p><span class="status soon">आगामी विभाग</span></article>
   <article class="card searchable" data-category="study"><div class="icon">🧭</div><h3>षड्दर्शन</h3><p>न्याय, वैशेषिक, सांख्य, योग, मीमांसा और वेदान्त।</p><span class="status soon">आगामी विभाग</span></article>
   <article class="card searchable" data-category="study"><div class="icon">🔭</div><h3>ज्योतिष शास्त्र</h3><p>सिद्धान्त, होरा, संहिता, गणित और मुहूर्त।</p><span class="status soon">आगामी विभाग</span></article>
   <article class="card searchable" data-category="study"><div class="icon">🪔</div><h3>कर्मकाण्ड एवं संस्कार</h3><p>वैदिक विधि, संस्कार, पूजा और अनुष्ठान के संदर्भ।</p><span class="status soon">आगामी विभाग</span></article>
   <article class="card searchable" data-category="study"><div class="icon">🙏</div><h3>स्तोत्र एवं सहस्रनाम</h3><p>स्तोत्र, अष्टक, कवच, सहस्रनाम और अर्थ।</p><span class="status soon">आगामी विभाग</span></article>
   <article class="card searchable" data-category="study"><div class="icon">📚</div><h3>१८ महापुराण</h3><p>पुराण-परिचय, विषय-सूची, आख्यान और प्रमाण।</p><span class="status soon">आगामी विभाग</span></article>
-  <article class="card searchable" data-category="study"><div class="icon">🎙️</div><h3>कथा एवं प्रवचन अध्ययन</h3><p>कथा-विषय, प्रसंग, श्लोक, सन्दर्भ और भाव-विस्तार।</p><span class="status soon">आगामी विभाग</span></article>
+
+  <!-- कथा एवं प्रवचन कार्ड अब सक्रिय लिंक है -->
+  <a class="cardlink searchable" data-category="study" href="katha-pravachan.html">
+   <article class="card">
+    <div class="icon">🎙️</div>
+    <h3>कथा एवं प्रवचन अध्ययन</h3>
+    <p>कथा-विषय, मूल श्लोक, अन्वय, अर्थ, प्रसंग-विस्तार और वाचन-कला।</p>
+    <span class="status">अध्ययन प्रारम्भ करें →</span>
+   </article>
+  </a>
+
   <article class="card searchable" data-category="study"><div class="icon">💐</div><h3>भक्त-चरित्र</h3><p>ध्रुव, प्रह्लाद, अम्बरीष, मीरा और संत-आचार्य।</p><span class="status soon">आगामी विभाग</span></article>
   <article class="card searchable" data-category="study"><div class="icon">✍️</div><h3>संस्कृत व्याकरण</h3><p>सूत्र, उदाहरण, रूप-सिद्धि और अभ्यास।</p><span class="status soon">आगामी विभाग</span></article>
+
  </div>
 </section>
+
 </div>
+
 <p id="empty">इस खोज या चुने हुए विभाग में कोई परिणाम नहीं मिला। दूसरा शब्द लिखें या “सभी” चुनें।</p>
-<section id="about" class="notice"><strong style="color:var(--gold2)">पुस्तकालय सम्बन्धी सूचना</strong><br>सक्रिय लिंक उन्हीं HTML पृष्ठों के लिए दिए गए हैं जिनकी फाइलें रिपॉज़िटरी में जाँची गई हैं। “आगामी विभाग” अभी परिचय हेतु हैं, उन्हें सक्रिय ग्रंथ-पाठ न समझें। शास्त्रीय सामग्री प्रकाशित करने से पहले पाठ, संस्करण, श्लोक-संख्या और अर्थ की जाँच आवश्यक है।</section>
-</main>
-<footer><strong>BHAKTIRANGAM GLOBAL SANATAN DIGITAL LIBRARY</strong><p>सनातन ज्ञान के अध्ययन, संरक्षण और प्रसार हेतु समर्पित प्रयास।</p><p>॥ हरिः ॐ तत्सत् ॥</p></footer>
-<script>
-(()=>{
- const input=document.getElementById('search');
- const clear=document.getElementById('clearSearch');
- const items=[...document.querySelectorAll('.searchable')];
- const empty=document.getElementById('empty');
- const countline=document.getElementById('countline');
- const filters=[...document.querySelectorAll('.filter')];
- let active='all';
- function update(){
-  const q=input.value.trim().toLocaleLowerCase('hi');let shown=0;
-  items.forEach(item=>{
-   const category=item.da
+
+<section id="about" class="notice">
+ <strong style="color:var(--gold2)">पुस्तकालय सम्बन्धी सूचना<
