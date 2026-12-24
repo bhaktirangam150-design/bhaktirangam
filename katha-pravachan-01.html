@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>भक्तिरंगम् | कथा एवं प्रवचन अध्ययन — श्रीमद्भागवत माहात्म्य (अध्याय १)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0e1e38;
+      --navy-light: #1a3157;
+      --gold: #c99a2e;
+      --gold-light: #e8c76d;
+      --cream: #fcf8ee;
+      --cream-card: #fffdf7;
+      --text-dark: #241e16;
+      --text-muted: #5a4f40;
+      --border: #e5d8b8;
+      --shadow: 0 10px 30px rgba(14, 30, 56, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Serif Devanagari', Georgia, serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.85;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--cream);
+      border-bottom: 3px solid var(--gold);
+      padding: 1.25rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(14, 30, 56, 0.25);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 1.65rem;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      font-size: 0.85rem;
+      color: #dce4f0;
+      letter-spacing: 0.4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+      background-color: transparent;
+      color: var(--gold-light);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--gold-light);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background-color: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--gold));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Slide Card */
+    .section-card {
+      display: none;
+      background-color: var(--cream-card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 12px;
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .section-card.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 1.75rem;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    h3.sub-heading {
+      font-size: 1.15rem;
+      color: var(--navy-light);
+      margin: 1.5rem 0 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    h3.sub-heading::before {
+      content: "✦";
+      color: var(--gold);
+    }
+
+    p {
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+      text-align: justify;
+    }
+
+    /* Sanskrit Shloka Box */
+    .shloka-box {
+      background: linear-gradient(135deg, #0e1e38 0%, #162b4d 100%);
+      color: var(--gold-light);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 1.75rem 1.25rem;
+      margin: 1.5rem 0;
+      text-align: center;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .shloka-text {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 1.55rem;
+      line-height: 2;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .shloka-ref {
+      font-size: 0.9rem;
+      color: #e4ebf5;
+      font-style: italic;
+    }
+
+    /* Chaupai / Quote Box */
+    .quote-box {
+      background-color: #f7f0de;
+      border-left: 4px solid var(--gold);
+      padding: 1.1rem 1.4rem;
+      margin: 1.25rem 0;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+
+    .quote-box .ref {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* Meaning / Word List */
+    .word-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .word-list li {
+      background: #faf5e8;
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.98rem;
+    }
+
+    .word-list strong {
+      color: var(--navy);
+    }
+
+    .styled-list {
+      margin: 0.75rem 0 1.25rem 1.4rem;
+    }
+
+    .styled-list li {
+      margin-bottom: 0.6rem;
+      font-size: 1.03rem;
+    }
+
+    /* Home TOC Grid */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .toc-item {
+      background-color: #faf4e6;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .toc-item:hover {
+      border-left-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(14, 30, 56, 0.1);
+    }
+
+    .toc-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .toc-name {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* Bottom Navigation */
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.75rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-footer .btn {
+      color: var(--navy);
+      border-color: var(--navy);
+      padding: 0.65rem 1.35rem;
+    }
+
+    .nav-footer .btn:hover:not(:disabled) {
+      background-color: var(--navy);
+      color: var(--gold-light);
+    }
+
+    .nav-footer .btn-primary {
+      background-color: var(--navy);
+      color: var(--gold-light);
+      border-color: var(--navy);
+    }
+
+    .nav-footer .btn-primary:hover:not(:disabled) {
+      background-color: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    /* Drawer TOC */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 30, 56, 0.6);
+      display: none;
+      z-index: 200;
+      justify-content: flex-end;
+    }
+
+    .drawer-overlay.open {
+      display: flex;
+    }
+
+    .drawer {
+      background: var(--cream-card);
+      width: 100%;
+      max-width: 360px;
+      height: 100%;
+      padding: 1.5rem;
+      overflow-y: auto;
+      border-left: 4px solid var(--gold);
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .drawer-header h2 {
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .drawer-list {
+      list-style: none;
+    }
+
+    .drawer-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .drawer-link {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.65rem 0.85rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .drawer-link:hover,
+    .drawer-link.active {
+      background: #f3e9d2;
+      border-color: var(--gold);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--navy);
+      color: #d6dfec;
+      text-align: center;
+      padding: 1.25rem 1rem;
+      margin-top: 2.5rem;
+      border-top: 3px solid var(--gold);
+      font-size: 0.92rem;
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+
+    @media (max-width: 640px) {
+      .section-card {
+        padding: 1.5rem 1.2rem;
+      }
+      .shloka-text {
+        font-size: 1.28rem;
+      }
+      .section-title {
+        font-size: 1.4rem;
+      }
+      p {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>भक्तिरंगम्</h1>
+        <span>कथा एवं प्रवचन अध्ययन • श्रीमद्भागवत माहात्म्य</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="homeBtn" type="button">🏠 मुख्य पृष्ठ</button>
+        <button class="btn btn-primary" id="tocToggleBtn" type="button">☰ विषय-सूची</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="sectionCounter">मुख्य पृष्ठ</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- 0: Home / Cover -->
+    <section class="section-card active" data-title="मुख्य पृष्ठ (अध्याय परिचय)">
+      <div class="eyebrow">पद्मपुराण, उत्तरखण्ड • भागवत माहात्म्य</div>
+      <h2 class="section-title">अध्याय १ (भाग १): मंगलाचरण, नैमिषारण्य-संवाद एवं देवर्षि नारद का कलिकाल-दर्शन</h2>
+      <p>
+        एक सच्चा भागवत कथा-वाचक केवल शब्दों का संकलनकर्ता नहीं, अपितु शब्द-ब्रह्म का संवाहक होता है। इस अध्ययन-प्रभाग का उद्देश्य भावी कथा-वाचकों एवं जिज्ञासु पाठकों को प्रामाणिक शास्त्रीय सामग्री, शुद्ध संस्कृत पाठ, सरल हिन्दी भावार्थ तथा मंच-वाचन योग्य गहन कथा-विस्तार प्रदान करना है।
+      </p>
+      <div class="toc-grid" id="homeTocGrid"></div>
+    </section>
+
+    <!-- 1: मंगलाचरण -->
+    <section class="section-card" data-title="१. मंगलाचरण एवं प्रसंगानुकूल स्तुति">
+      <div class="eyebrow">अनुभाग १</div>
+      <h2 class="section-title">मंगलाचरण एवं प्रसंगानुकूल स्तुति</h2>
+      <p>
+        व्यासपीठ पर विराजने से पूर्व कथा-वाचक का हृदय सर्वथा निरहंकार और भगवद्-आश्रित होना चाहिए। भागवत कथा के आरंभ में सबसे प्रथम उस <strong>सच्चिदानन्दस्वरूप परब्रह्म श्रीकृष्ण</strong> की वंदना की जाती है, जो इस संपूर्ण जगत के उद्गम, स्थिति और लय के कारण हैं तथा जीव के तीनों तापों का समूल नाश करने वाले हैं।
+      </p>
+
+      <div class="shloka-box">
+        <div class="shloka-text">
+          सच्चिदानन्दरूपाय विश्वोत्पत्त्यादिहेतवे ।<br />
+          तापत्रयविनाशाय श्रीकृष्णाय वयं नुमः ॥
+        </div>
+        <div class="shloka-ref">— (पद्मपुराण, उत्तरखण्ड, भागवत माहात्म्य, अध्याय १, श्लोक १)</div>
+      </div>
+
+      <h3 class="sub-heading">पदच्छेद</h3>
+      <p>सत्-चित्-आनन्द-रूपाय । विश्व-उत्पत्ति-आदि-हेतवे । ताप-त्रय-विनाशाय । श्रीकृष्णाय । वयम् । नुमः ॥</p>
+
+      <h3 class="sub-heading">अन्वय</h3>
+      <p>सच्चिदानन्दरूपाय विश्वोत्पत्त्यादिहेतवे तापत्रयविनाशाय श्रीकृष्णाय वयं नुमः।</p>
+
+      <h3 class="sub-heading">शब्दार्थ</h3>
+      <ul class="word-list">
+        <li><strong>सत्:</strong> जो तीनों कालों में कभी नष्ट नहीं होता; अविनाशी सत्ता।</li>
+        <li><strong>चित्:</strong> जो नित्य ज्ञानस्वरूप और चैतन्यमय है।</li>
+        <li><strong>आनन्द:</strong> जो अखंड, निर्बाध और असीम सुख का सागर है।</li>
+        <li><strong>रूपाय:</strong> ऐसे स्वरूप वाले को।</li>
+        <li><strong>विश्वोत्पत्त्यादिहेतवे:</strong> विश्व की उत्पत्ति, पालन और संहार के मूल कारण।</li>
+        <li><strong>तापत्रयविनाशाय:</strong> दैहिक, दैविक और भौतिक—इन तीनों तापों का नाश करने वाले।</li>
+        <li><strong>श्रीकृष्णाय:</strong> श्री सहित (आह्लादिनी शक्ति श्रीराधा सहित) भगवान श्रीकृष्ण को।</li>
+        <li><strong>वयम् नुमः:</strong> हम सब श्रद्धापूर्वक नमस्कार करते हैं।</li>
+      </ul>
+
+      <h3 class="sub-heading">सरल एवं विस्तृत भावार्थ</h3>
+      <p>
+        जो अविनाशी सत्ता (सत्), अखंड चेतना (चित्) और परम सुख (आनन्द) के मूर्तिमंत स्वरूप हैं; जो इस चराचर जगत की उत्पत्ति, पालन और संहार के एकमात्र मूल कारण हैं; तथा जो जीव को निरंतर संतप्त करने वाले दैहिक, दैविक और भौतिक—इन तीनों तापों का पूर्णतः नाश कर देते हैं—उन साक्षात् परब्रह्म श्रीकृष्ण को हम सब (गुरु-परंपरा, वक्ता और श्रोता) श्रद्धापूर्वक नमस्कार करते हैं।
+      </p>
+    </section>
+
+    <!-- 2: कथा-विस्तार -->
+    <section class="section-card" data-title="२. श्लोक के आधार पर गहन कथा-विस्तार">
+      <div class="eyebrow">अनुभाग २</div>
+      <h2 class="section-title">श्लोक के आधार पर गहन कथा-विस्तार</h2>
+      <p>
+        <strong>सज्जनों और भगवत्प्रेमियों!</strong> जब कोई जीव संसार के बाजार से थक-हारकर किसी गुरुदेव या कथा-मण्डप की शरण में आता है, तो उसके भीतर एक ही मौन प्रश्न होता है—<em>"महाराज! जीवन में शांति कैसे मिलेगी?"</em>
+      </p>
+      <p>
+        हमारे महर्षियों ने इस मंगलाचरण के प्रथम ही श्लोक में एक अद्भुत औषधि रख दी है। यहाँ केवल 'कृष्णाय' नहीं कहा, बल्कि <strong>'श्रीकृष्णाय'</strong> कहा है। 'श्री' का अर्थ है शोभा, ऐश्वर्य और भक्ति की अधिष्ठात्री आह्लादिनी शक्ति। और उसके बाद कहा—<strong>'तापत्रयविनाशाय'</strong>!
+      </p>
+      <h3 class="sub-heading">तीनों ताप कौन से हैं?</h3>
+      <ul class="styled-list">
+        <li><strong>दैहिक ताप:</strong> अपने ही शरीर और मन का दुःख—रोग, बुढ़ापा, चिंता, क्रोध और अपूर्ण कामनाएँ।</li>
+        <li><strong>दैविक ताप:</strong> वे दुःख जो हमारे वश में नहीं हैं—अतिवृष्टि, अनावृष्टि, भूकंप, या अचानक आया हुआ कोई दैवी संकट।</li>
+        <li><strong>भौतिक ताप:</strong> अन्य प्राणियों से मिलने वाला दुःख—किसी के कटु वचन, अपमान, छल, या परिवार-समाज का कलह।</li>
+      </ul>
+      <p>
+        संसार की कोई भी भौतिक वस्तु इन तीनों तापों को एक साथ शांत नहीं कर सकती। धन से शायद दैहिक सुख के साधन मिल जाएँ, पर मन की चिंता और अपनों का छल कैसे मिटेगा? लेकिन जब <strong>सत्-चित्-आनन्द</strong> रूपी श्यामसुंदर का नाम-कीर्तन हृदय में उतरता है, तो वह मेघ के समान बरसकर इन तीनों तापों की अग्नि को शांत कर देता है।
+      </p>
+    </section>
+
+    <!-- 3: नैमिषारण्य-संवाद -->
+    <section class="section-card" data-title="३. शास्त्रीय पृष्ठभूमि एवं नैमिषारण्य
